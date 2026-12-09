@@ -8,6 +8,7 @@ import {
     getBrands,
 } from '@/lib/codes';
 import { symptoms } from '@/lib/symptoms';
+import { repairGuides } from '@/lib/repair-guides';
 import {
     applianceHref,
     brandApplianceHref,
@@ -71,6 +72,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: SITE_UPDATED,
     }));
 
+    const repairGuideUrls: MetadataRoute.Sitemap = repairGuides.map((guide) => ({
+        url: `${BASE_URL}/guides/${guide.slug}`,
+        lastModified: SITE_UPDATED,
+    }));
+
     return [
         { url: BASE_URL, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/about`, lastModified: SITE_UPDATED },
@@ -78,11 +84,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${BASE_URL}/safety`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/privacy`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/contact`, lastModified: SITE_UPDATED },
+        { url: `${BASE_URL}/guides`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/troubleshooting/front-load-washer-not-draining`, lastModified: SITE_UPDATED },
         ...brandUrls,
         ...applianceUrls,
         ...brandApplianceUrls,
         ...symptomUrls,
+        ...repairGuideUrls,
         ...codeUrls,
     ];
 }
