@@ -190,6 +190,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'microwave runs but does not heat manufacturer support safety',
         relatedSearches: ['microwave running but not heating', 'microwave turns on but food stays cold', 'microwave demo mode'],
+],
         updatedAt: '2026-12-09',
     },
     {
@@ -302,6 +303,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'air conditioner not cooling thermostat filter airflow official HVAC manufacturer support',
         relatedSearches: ['AC running but not cooling', 'air conditioner blowing warm air', 'central AC not cooling house'],
+],
         updatedAt: '2026-12-09',
     },
     {
@@ -325,6 +327,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'furnace not heating thermostat filter troubleshooting official manufacturer support',
         relatedSearches: ['furnace blowing cold air', 'heater not turning on', 'gas furnace starts then shuts off'],
+],
         updatedAt: '2026-12-09',
     },
     {
@@ -392,6 +395,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'refrigerator ice maker not making ice manufacturer support troubleshooting',
         relatedSearches: ['fridge ice maker stopped making ice', 'refrigerator not producing ice', 'ice maker no water', 'ice maker not filling',
+],
         updatedAt: '2026-12-09']
     },
     {
@@ -414,6 +418,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'dishwasher smells bad clean filter drain hose manufacturer support',
         relatedSearches: ['dishwasher smells like rotten eggs', 'dishwasher smells sour', 'dishwasher stinks after wash', 'dishwasher odor standing water',
+],
         updatedAt: '2026-12-09']
     },
     {
@@ -436,6 +441,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'oven not heating electric gas manufacturer support troubleshooting',
         relatedSearches: ['electric oven not heating up', 'gas oven not igniting', 'oven takes too long to preheat', 'oven not reaching temperature',
+],
         updatedAt: '2026-12-09']
     },
     {
@@ -521,6 +527,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'water heater no hot water electric gas manufacturer troubleshooting',
         relatedSearches: ['no hot water in house', 'water heater not heating', 'hot water runs out quickly', 'electric water heater no hot water',
+],
         updatedAt: '2026-12-09']
     },
     {
@@ -543,6 +550,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'garage door opener remote safety sensors troubleshooting manufacturer',
         relatedSearches: ['garage door opener not responding', 'garage door will not close', 'garage door reverses when closing', 'garage door remote not working',
+],
         updatedAt: '2026-12-09']
     },
     {
@@ -565,6 +573,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'vacuum cleaner low suction clean filter hose manufacturer support',
         relatedSearches: ['vacuum has no suction', 'vacuum cleaner weak suction', 'vacuum losing suction', 'vacuum brush not spinning',
+],
         updatedAt: '2026-12-09']
     },
     {
@@ -587,6 +596,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'coffee maker not brewing descaling manufacturer support',
         relatedSearches: ['coffee machine not dispensing water', 'keurig not brewing', 'espresso machine no water flow', 'coffee maker clogged',
+],
         updatedAt: '2026-12-09']
     },
     {
@@ -609,6 +619,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'air fryer not turning on basket drawer interlock manufacturer troubleshooting',
         relatedSearches: ['air fryer wont turn on', 'air fryer display not working', 'air fryer not heating', 'air fryer basket not detected',
+],
         updatedAt: '2026-12-09']
     },
     {
@@ -631,6 +642,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'sump pump not working float switch discharge line manufacturer troubleshooting',
         relatedSearches: ['sump pump not turning on', 'sump pump running but not pumping', 'sump pit water rising', 'sump pump float stuck',
+],
         updatedAt: '2026-12-09']
     },
     {
@@ -653,6 +665,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'dehumidifier running not collecting water filter humidity setting manufacturer support',
         relatedSearches: ['dehumidifier not pulling water', 'dehumidifier not working', 'dehumidifier bucket stays empty', 'dehumidifier icing up',
+],
         updatedAt: '2026-12-09']
     },
     {
@@ -675,6 +688,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'garbage disposal humming jam reset button manufacturer instructions',
         relatedSearches: ['garbage disposal humming not spinning', 'garbage disposal wont turn on', 'garbage disposal jammed', 'garbage disposal reset button'],
+],
         updatedAt: '2026-12-09'
     }
 
