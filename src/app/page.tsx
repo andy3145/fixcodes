@@ -176,14 +176,24 @@ export default async function Home({ searchParams }: HomeProps) {
                 <section id="browse-brands" className="scroll-mt-24 border-y border-slate-200 bg-[#f7f9fc] py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading eyebrow="Find your manufacturer" title="Browse appliance brands" description="Choose a brand to narrow the library to its available appliance codes and repair guides." />
-                        <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-                            {brands.map((brand) => (
-                                <Link key={brand} href={brandHref(brand)} className="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-extrabold text-slate-700 shadow-[0_2px_8px_rgba(15,23,42,.025)] transition-all hover:border-emerald-300 hover:text-emerald-800 hover:shadow-md">
-                                    <span className="truncate">{brand}</span>
-                                    <span className="shrink-0 text-[10px] font-bold text-slate-400 group-hover:text-emerald-700">{countByBrand(brand)}</span>
+                        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                            {brands.map((brand, index) => (
+                                <Link
+                                    key={brand}
+                                    href={brandHref(brand)}
+                                    className="group relative isolate flex min-h-28 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,.04)] transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_16px_34px_rgba(15,23,42,.10)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+                                >
+                                    <span aria-hidden="true" className="pointer-events-none absolute -right-5 -top-7 -z-10 h-24 w-24 rounded-full bg-gradient-to-br from-emerald-100 to-cyan-50 opacity-80 transition-transform duration-300 group-hover:scale-150" />
+                                    <span className="flex items-start justify-between gap-2">
+                                        <span className="text-[10px] font-black uppercase tracking-[.16em] text-emerald-700">Appliance brand</span>
+                                        <span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-extrabold tabular-nums text-slate-600 group-hover:bg-emerald-100 group-hover:text-emerald-800">{countByBrand(brand)} codes</span>
+                                    </span>
+                                    <span className="mt-4 block text-base font-black leading-tight tracking-[-.025em] text-slate-900 transition-colors group-hover:text-emerald-800 sm:text-lg">{brand}</span>
+                                    <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 transition-colors group-hover:text-emerald-700">Browse diagnostics <span aria-hidden="true">→</span></span>
                                 </Link>
                             ))}
                         </div>
+                        <p className="mt-5 text-xs leading-5 text-slate-500">FixCodeDB is an independent informational resource and is not affiliated with or endorsed by the appliance manufacturers listed.</p>
                     </div>
                 </section>
 
