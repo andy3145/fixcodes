@@ -14,11 +14,11 @@ export default function SiteHeader() {
                 </Link>
 
                 <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
-                    <Link href="/#diagnostic-search" className="nav-link">Search Codes</Link>
+                    <Link href="/#diagnostic-search" className="nav-link">Search</Link>
                     <Link href="/#browse-brands" className="nav-link">Brands</Link>
                     <Link href="/#browse-appliances" className="nav-link">Appliances</Link>
                     <Link href="/#common-problems" className="nav-link">Symptoms</Link>
-                    <Link href="/model-number" className="nav-link">Find Model Number</Link>
+                    <Link href="/model-number" className="nav-link">Model lookup</Link>
                     <Link href="/about" className="nav-link">About</Link>
                 </nav>
 
@@ -27,7 +27,7 @@ export default function SiteHeader() {
                         href="/#diagnostic-search"
                         className="hidden items-center gap-2 rounded-xl bg-slate-950 px-4 py-2 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-md sm:inline-flex"
                     >
-                        Diagnose a problem
+                        Find a code
                         <span aria-hidden="true">→</span>
                     </Link>
 
@@ -38,12 +38,12 @@ export default function SiteHeader() {
                             </svg>
                         </summary>
                         <div className="absolute right-0 top-12 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
-                            <MobileLink href="/#diagnostic-search" strong>Search error codes</MobileLink>
+                            <MobileLink href="/#diagnostic-search" strong>Search codes</MobileLink>
                             <MobileLink href="/#browse-brands">Browse brands</MobileLink>
                             <MobileLink href="/#browse-appliances">Browse appliances</MobileLink>
                             <MobileLink href="/#common-problems">Browse symptoms</MobileLink>
-                            <MobileLink href="/model-number">Find model number</MobileLink>
-                            <MobileLink href="/about">About FixCodeDB</MobileLink>
+                            <MobileLink href="/model-number">Model lookup</MobileLink>
+                            <MobileLink href="/about">About</MobileLink>
                             <div className="my-1 border-t border-slate-100" />
                             <MobileLink href="/safety">Safety</MobileLink>
                         </div>
