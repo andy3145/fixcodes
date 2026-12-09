@@ -627,7 +627,7 @@ export const repairGuides: RepairGuide[] = [
         stopWhen: 'Never stand in water to reach a pump, plug, or electrical panel. If the pit is flooded around electrical equipment, keep away and contact an electrician or water-damage professional. Do not enter a sump pit or confined space.',
         faqs: [
             { question: 'Should a sump pump run all the time during rain?', answer: 'Run frequency depends on groundwater conditions and pump capacity. Continuous operation, unusual noise, or failure to lower water can indicate a problem that needs prompt attention.' },
-            { question: 'Can I pour water into the sump pit to test the pump?', answer: 'Only follow the manufacturer's test procedure and only if the area is dry and electrically safe. Never perform a test while standing in water or if wiring is damaged.' }
+            { question: 'Can I pour water into the sump pit to test the pump?', answer: 'Only follow the manufacturer’s test procedure and only if the area is dry and electrically safe. Never perform a test while standing in water or if wiring is damaged.' }
         ],
         videoSearch: 'sump pump not working float switch discharge line manufacturer troubleshooting',
         relatedSearches: ['sump pump not turning on', 'sump pump running but not pumping', 'sump pit water rising', 'sump pump float stuck',
@@ -665,7 +665,7 @@ export const repairGuides: RepairGuide[] = [
         checks: [
             { title: 'Check the wall switch and power source', detail: 'Confirm the switch is off before inspecting. If the unit is plug-connected, check the outlet only from a dry location; do not touch wet electrical connections.', result: 'A tripped GFCI, breaker, or loose plug can cause a silent disposal.' },
             { title: 'Use the reset button only as directed', detail: 'With the switch off, locate the external reset button described in the manual. Allow the motor to cool before resetting; do not repeatedly reset a unit that trips again.', result: 'An overload protector may have shut the motor down after a jam or overheating.' },
-            { title: 'Check for a jam using the specified tool', detail: 'Disconnect power at the breaker or unplug the unit. Use only the correct hex wrench or jam tool at the designated bottom access point, following the manual. Keep hands and tools out of the drain opening.', result: 'A jammed flywheel may be freed using the manufacturer's external tool procedure.' }
+            { title: 'Check for a jam using the specified tool', detail: 'Disconnect power at the breaker or unplug the unit. Use only the correct hex wrench or jam tool at the designated bottom access point, following the manual. Keep hands and tools out of the drain opening.', result: 'A jammed flywheel may be freed using the manufacturer’s external tool procedure.' }
         ],
         causes: ['Tripped GFCI or breaker', 'Overload protector activated', 'Foreign object or food waste jam', 'Worn motor or internal switch', 'Drain blockage downstream'],
         stopWhen: 'Never place your hand inside the disposal. Stop if the unit leaks, has damaged wiring, repeatedly trips the breaker, or cannot be cleared with the manufacturer procedure. Call a plumber or electrician as appropriate.',
