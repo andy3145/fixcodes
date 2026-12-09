@@ -9,7 +9,7 @@ export default function SiteFooter() {
                         FixCode<span className="text-emerald-400">DB</span>
                     </Link>
                     <p className="mt-4 max-w-sm text-sm leading-6 text-slate-400">
-                        A fast, practical appliance diagnostic database built to help homeowners understand error codes, troubleshoot safely, and identify the right next step.
+                        Clear appliance error-code guides, practical checks, and repair references.
                     </p>
                 </div>
 
@@ -35,9 +35,9 @@ export default function SiteFooter() {
                 </div>
 
                 <div>
-                    <p className="footer-heading">Before repairing</p>
+                    <p className="footer-heading">Repair safely</p>
                     <p className="text-sm leading-6 text-slate-400">
-                        Disconnect power before opening panels. Gas, refrigerant, and live high-voltage work should be handled by qualified professionals.
+                        Disconnect power before opening panels. Leave gas, refrigerant, and live high-voltage repairs to qualified professionals.
                     </p>
                 </div>
             </div>
@@ -45,7 +45,7 @@ export default function SiteFooter() {
             <div className="border-t border-slate-800">
                 <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
                     <p>© {new Date().getFullYear()} FixCodeDB. All rights reserved.</p>
-                    <p>Independent diagnostic reference. Not affiliated with appliance manufacturers.</p>
+                    <p>Independent reference. Not affiliated with appliance manufacturers.</p>
                 </div>
             </div>
         </footer>
