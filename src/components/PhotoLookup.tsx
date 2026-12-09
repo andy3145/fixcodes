@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 type Match = { type: 'code' | 'guide'; label: string; detail: string; href: string };
 type LookupResult = {
@@ -59,7 +59,7 @@ export default function PhotoLookup() {
         return blob;
     };
 
-    const analyze = async (event: React.FormEvent<HTMLFormElement>) => {
+    const analyze = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (!file || !consented || loading) return;
         setLoading(true);
