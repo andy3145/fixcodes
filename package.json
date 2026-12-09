@@ -12,7 +12,9 @@
     "audit:strict": "node scripts/audit-codes.mjs --strict",
     "verify:sources": "node scripts/verify-sources.mjs",
     "symptoms:assign": "node scripts/assign-symptoms.mjs",
-    "symptoms:preview": "node scripts/assign-symptoms.mjs --dry"
+    "symptoms:preview": "node scripts/assign-symptoms.mjs --dry",
+    "audit:affiliates": "node scripts/audit-affiliates.mjs",
+    "prebuild": "node scripts/audit-affiliates.mjs && node scripts/audit-codes.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.3",

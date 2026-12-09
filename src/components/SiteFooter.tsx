@@ -36,6 +36,8 @@ export default function SiteFooter() {
                         <Link href="/about">About FixCodeDB</Link>
                         <Link href="/contact">Contact</Link>
                         <Link href="/privacy">Privacy policy</Link>
+                        <Link href="/affiliate-disclosure">Affiliate disclosure</Link>
+                        <Link href="/terms">Terms of use</Link>
                     </div>
                 </div>
 

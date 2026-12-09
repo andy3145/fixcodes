@@ -293,8 +293,8 @@ export default async function ErrorCodePage({ params }: PageProps) {
                                         >
                                             Search this replacement part on eBay →
                                         </a>
-                                        <p className="mt-3 max-w-2xl text-[11px] leading-5 text-slate-400">
-                                            {item.affiliateDisclosure || 'FixCodeDB may earn a commission from qualifying purchases made through affiliate links.'}
+                                        <p className="mt-3 max-w-2xl text-xs font-medium leading-5 text-slate-600">
+                                            <strong>Affiliate disclosure:</strong> {item.affiliateDisclosure || 'FixCodeDB may earn a commission from qualifying purchases made through affiliate links.'} <Link href="/affiliate-disclosure" className="font-bold text-emerald-700 underline">Learn more</Link>.
                                         </p>
                                     </>
                                 )}
