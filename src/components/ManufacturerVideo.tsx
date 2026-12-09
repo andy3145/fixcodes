@@ -1,5 +1,3 @@
-import Link from 'next/link';
-
 interface ManufacturerVideoProps {
     brand: string;
     appliance: string;
@@ -8,7 +6,6 @@ interface ManufacturerVideoProps {
     videoTitle?: string;
     videoUrl?: string;
     supportUrl?: string;
-    mode?: 'code' | 'guide';
 }
 
 const OFFICIAL_VIDEO_LIBRARIES: Record<string, { label: string; url: string; note: string }> = {
@@ -39,11 +36,11 @@ export default function ManufacturerVideo({
     videoTitle,
     videoUrl,
     supportUrl,
-    mode = 'code',
 }: ManufacturerVideoProps) {
     const library = getOfficialLibrary(brand);
     const officialUrl = videoUrl || (videoId ? `https://www.youtube.com/watch?v=${videoId}` : undefined);
-    const verifiedEmbed = Boolean(videoId && officialUrl);
+    const hasVerifiedVideo = Boolean(videoId || videoUrl);
+    const verifiedEmbed = Boolean(videoId);
 
     if (!verifiedEmbed && !library && !supportUrl) return null;
 
@@ -51,10 +48,10 @@ export default function ManufacturerVideo({
         <section className="surface-card overflow-hidden p-5 sm:p-7" aria-labelledby="manufacturer-video-heading">
             <p className="text-xs font-black uppercase tracking-[0.15em] text-blue-700">Official video resources</p>
             <h2 id="manufacturer-video-heading" className="mt-2 text-xl font-black tracking-tight text-slate-950">
-                {verifiedEmbed ? (videoTitle || `${brand} ${appliance} troubleshooting video`) : 'Watch the manufacturer’s guidance'}
+                {hasVerifiedVideo ? (videoTitle || `${brand} ${appliance} troubleshooting video`) : 'Watch the manufacturer’s guidance'}
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-                {verifiedEmbed
+                {hasVerifiedVideo
                     ? `This video is listed as a manufacturer-published resource. Confirm it applies to your exact model${code ? ` and ${code} fault` : ''} before following any repair procedure.`
                     : `We only embed videos after verifying that they were published by the manufacturer. No exact video is currently verified for this ${appliance.toLowerCase()}${code ? ` ${code} code` : ' repair topic'}, so use the official resource below rather than an unrelated video.`}
             </p>
@@ -91,7 +88,6 @@ export default function ManufacturerVideo({
                 )}
             </div>
             {library && !verifiedEmbed && <p className="mt-3 text-xs leading-5 text-slate-500">{library.note} Always match the video to the model number and follow the manual’s safety instructions.</p>}
-            {mode === 'guide' && !library && !supportUrl && <p className="mt-3 text-xs text-slate-500">Choose your appliance manufacturer’s official support site for model-specific video tutorials.</p>}
         </section>
     );
 }
