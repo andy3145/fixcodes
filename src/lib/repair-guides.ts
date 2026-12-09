@@ -190,7 +190,6 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'microwave runs but does not heat manufacturer support safety',
         relatedSearches: ['microwave running but not heating', 'microwave turns on but food stays cold', 'microwave demo mode'],
-],
         updatedAt: '2026-12-09',
     },
     {
@@ -303,7 +302,6 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'air conditioner not cooling thermostat filter airflow official HVAC manufacturer support',
         relatedSearches: ['AC running but not cooling', 'air conditioner blowing warm air', 'central AC not cooling house'],
-],
         updatedAt: '2026-12-09',
     },
     {
@@ -327,7 +325,6 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'furnace not heating thermostat filter troubleshooting official manufacturer support',
         relatedSearches: ['furnace blowing cold air', 'heater not turning on', 'gas furnace starts then shuts off'],
-],
         updatedAt: '2026-12-09',
     },
     {
@@ -688,7 +685,6 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'garbage disposal humming jam reset button manufacturer instructions',
         relatedSearches: ['garbage disposal humming not spinning', 'garbage disposal wont turn on', 'garbage disposal jammed', 'garbage disposal reset button'],
-],
         updatedAt: '2026-12-09'
     }
 
