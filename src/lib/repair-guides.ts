@@ -190,7 +190,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'microwave runs but does not heat manufacturer support safety',
         relatedSearches: ['microwave running but not heating', 'microwave turns on but food stays cold', 'microwave demo mode'],
-        updatedAt: '2026-12-09',
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'gas-stove-burner-wont-light',
@@ -302,7 +302,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'air conditioner not cooling thermostat filter airflow official HVAC manufacturer support',
         relatedSearches: ['AC running but not cooling', 'air conditioner blowing warm air', 'central AC not cooling house'],
-        updatedAt: '2026-12-09',
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'furnace-not-heating',
@@ -325,7 +325,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'furnace not heating thermostat filter troubleshooting official manufacturer support',
         relatedSearches: ['furnace blowing cold air', 'heater not turning on', 'gas furnace starts then shuts off'],
-        updatedAt: '2026-12-09',
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'garbage-disposal-humming',
@@ -393,7 +393,7 @@ export const repairGuides: RepairGuide[] = [
         videoSearch: 'refrigerator ice maker not making ice manufacturer support troubleshooting',
         relatedSearches: ['fridge ice maker stopped making ice', 'refrigerator not producing ice', 'ice maker no water', 'ice maker not filling',
 ],
-        updatedAt: '2026-12-09',
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'dishwasher-smells-bad',
@@ -416,7 +416,7 @@ export const repairGuides: RepairGuide[] = [
         videoSearch: 'dishwasher smells bad clean filter drain hose manufacturer support',
         relatedSearches: ['dishwasher smells like rotten eggs', 'dishwasher smells sour', 'dishwasher stinks after wash', 'dishwasher odor standing water',
 ],
-        updatedAt: '2026-12-09',
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'oven-not-heating',
@@ -439,70 +439,7 @@ export const repairGuides: RepairGuide[] = [
         videoSearch: 'oven not heating electric gas manufacturer support troubleshooting',
         relatedSearches: ['electric oven not heating up', 'gas oven not igniting', 'oven takes too long to preheat', 'oven not reaching temperature',
 ],
-        updatedAt: '2026-12-09',
-    },
-    {
-        slug: 'microwave-not-heating',
-        title: 'Microwave Not Heating: Safe Troubleshooting',
-        appliance: 'Microwave',
-        summary: 'Check power level, settings, door closure, and turntable operation without opening the microwave cabinet.',
-        intro: 'A microwave that runs but does not warm food may be set to a low power level, have a door-latch problem, or have an internal high-voltage component fault. Microwave ovens can retain dangerous electrical energy even after unplugging, so internal repairs are not a DIY task.',
-        quickAnswer: 'Verify the power level is set correctly, use a microwave-safe cup of water for a brief test, and confirm the door closes normally. If the unit runs but does not heat, stop using it and arrange qualified service. Never remove the outer cover.',
-        checks: [
-            { title: 'Check the selected power level', detail: 'Make sure the control is not set to defrost, keep-warm, or a reduced power level. Consult the manual for the correct setting.', result: 'A low-power or special mode can make heating seem weak or inconsistent.' },
-            { title: 'Check the door and latch area', detail: 'Look for visible food debris around the door edge and confirm the door closes evenly. Do not bend hinges or defeat safety switches.', result: 'A door that does not close correctly may prevent normal operation.' },
-            { title: 'Run a brief water test', detail: 'Place a microwave-safe cup of water inside and run a short heating cycle while observing from outside. Do not run the microwave empty.', result: 'If the oven runs normally but the water stays cold, an internal heating-system fault is likely.' }
-        ],
-        causes: ['Incorrect power or cooking mode', 'Door latch or interlock problem', 'Internal high-voltage component failure', 'Control or sensor fault'],
-        stopWhen: 'Stop using the microwave if it sparks, smells burnt, makes unusual buzzing noises, or runs without heating. Never remove the cabinet or attempt capacitor, magnetron, or interlock repairs. Have a qualified appliance technician handle internal service.',
-        faqs: [
-            { question: 'Is it safe to use a microwave that runs but does not heat?', answer: 'Do not continue using it if it behaves abnormally. Stop the cycle and arrange service; internal components can be hazardous.' },
-            { question: 'Can I replace a microwave fuse myself?', answer: 'Internal microwave service is not recommended as a DIY repair because hazardous voltage may remain after unplugging. Use a qualified technician.' }
-        ],
-        videoSearch: 'microwave runs but does not heat manufacturer support safety',
-        relatedSearches: ['microwave runs but food stays cold', 'microwave not warming food', 'microwave no heat']
-    },
-    {
-        slug: 'air-conditioner-not-cooling',
-        title: 'Air Conditioner Not Cooling: Simple Checks First',
-        appliance: 'Air conditioner',
-        summary: 'Check thermostat settings, filters, airflow, outdoor-unit clearance, and warning signs that require HVAC service.',
-        intro: 'An air conditioner can run without cooling effectively when airflow is restricted, settings are incorrect, the outdoor unit cannot reject heat, or the refrigeration system needs service. Start with accessible maintenance and do not open refrigerant lines or electrical compartments.',
-        quickAnswer: 'Set the thermostat to Cool, choose a temperature below the room temperature, and check that the filter is clean and supply vents are open. Make sure the outdoor unit has clear space around it. If the system ices up, shut cooling off and call an HVAC professional if it does not recover after the manufacturer-recommended thaw period.',
-        checks: [
-            { title: 'Verify thermostat mode and settings', detail: 'Confirm the system is set to Cool rather than Fan or Heat, the schedule is not overriding the setpoint, and the batteries are good if applicable.', result: 'Incorrect settings can make the fan run without calling for cooling.' },
-            { title: 'Inspect the air filter and vents', detail: 'Check the filter and replace or clean it as directed. Make sure return grilles and supply vents are not blocked by furniture or curtains.', result: 'Restricted airflow can reduce cooling and contribute to coil icing.' },
-            { title: 'Check outdoor-unit airflow', detail: 'From a safe distance, look for leaves or objects blocking the outdoor unit. Do not remove panels, spray electrical parts, or reach through the grille.', result: 'Blocked airflow around the condenser can reduce heat transfer and cooling capacity.' }
-        ],
-        causes: ['Thermostat mode or schedule issue', 'Dirty air filter or blocked vents', 'Outdoor unit airflow obstruction', 'Frozen indoor coil or condensate issue', 'Refrigerant leak, compressor, or electrical fault'],
-        stopWhen: 'Turn the system off and seek HVAC service if you see ice on refrigerant lines or coils, hear electrical buzzing, smell burning, or suspect a refrigerant leak. Do not handle refrigerant or open electrical panels.',
-        faqs: [
-            { question: 'Why is my AC running but blowing warm air?', answer: 'Check thermostat mode, filter condition, and outdoor-unit clearance. If these are correct, the system may have a refrigerant, compressor, or electrical fault that needs professional diagnosis.' },
-            { question: 'Should I run my AC if the indoor coil is frozen?', answer: 'No. Turn cooling off and follow the manufacturer guidance. Continued operation can worsen the problem; have the cause checked if icing returns.' }
-        ],
-        videoSearch: 'air conditioner not cooling thermostat filter outdoor unit HVAC troubleshooting',
-        relatedSearches: ['central air conditioner blowing warm air', 'AC running but not cooling', 'air conditioner frozen coil', 'AC weak airflow']
-    },
-    {
-        slug: 'furnace-not-heating',
-        title: 'Furnace Not Heating: Thermostat and Safe First Checks',
-        appliance: 'Furnace',
-        summary: 'Check thermostat settings, the air filter, supply vents, and visible status indicators before calling an HVAC technician.',
-        intro: 'A furnace may fail to heat because of thermostat settings, restricted airflow, a power interruption, or a safety/control fault. Gas furnaces involve combustion and venting, so keep troubleshooting to user-level checks and never bypass a safety switch.',
-        quickAnswer: 'Set the thermostat to Heat, raise the setpoint a few degrees, and check the furnace switch and breaker. Replace a dirty filter with the correct size and confirm supply vents are open. If you smell gas or a carbon-monoxide alarm sounds, leave the building and contact emergency services or the gas utility from outside.',
-        checks: [
-            { title: 'Check thermostat mode and batteries', detail: 'Confirm Heat mode, a setpoint above room temperature, and a working schedule. Replace thermostat batteries if the model uses them.', result: 'A setting or power issue can prevent a call for heat.' },
-            { title: 'Check the air filter and vents', detail: 'Inspect the filter and replace it if dirty, using the size and type specified for the system. Make sure return and supply grilles are unobstructed.', result: 'Poor airflow can cause some furnaces to shut down on a safety limit.' },
-            { title: 'Observe the status light without opening panels', detail: 'If the manufacturer provides an exterior viewing window, note the flash pattern and compare it with the manual. Do not remove safety panels while the furnace operates.', result: 'A diagnostic light code can help a technician identify the affected system.' }
-        ],
-        causes: ['Thermostat setting or power issue', 'Dirty filter or restricted airflow', 'Ignition or flame-sensing fault', 'Blocked venting or condensate drain', 'Control, blower, or safety-limit fault'],
-        stopWhen: 'If you smell gas, hear a carbon-monoxide alarm, see soot, or suspect exhaust fumes, leave immediately and call for help from a safe location. Do not open gas components, bypass switches, or attempt combustion adjustments.',
-        faqs: [
-            { question: 'Why does my furnace start and then shut off?', answer: 'Restricted airflow, flame-sensing, venting, or safety-limit issues can cause short cycling. Check the filter and thermostat, then arrange service if it continues.' },
-            { question: 'Can a dirty filter stop a furnace from heating?', answer: 'Yes. A severely restricted filter can reduce airflow and cause some systems to shut down to protect themselves.' }
-        ],
-        videoSearch: 'furnace not heating thermostat filter manufacturer HVAC safety troubleshooting',
-        relatedSearches: ['gas furnace not turning on', 'furnace blowing cold air', 'furnace starts then stops', 'heater not working']
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'water-heater-no-hot-water',
@@ -525,7 +462,7 @@ export const repairGuides: RepairGuide[] = [
         videoSearch: 'water heater no hot water electric gas manufacturer troubleshooting',
         relatedSearches: ['no hot water in house', 'water heater not heating', 'hot water runs out quickly', 'electric water heater no hot water',
 ],
-        updatedAt: '2026-12-09',
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'garage-door-opener-not-working',
@@ -548,7 +485,7 @@ export const repairGuides: RepairGuide[] = [
         videoSearch: 'garage door opener remote safety sensors troubleshooting manufacturer',
         relatedSearches: ['garage door opener not responding', 'garage door will not close', 'garage door reverses when closing', 'garage door remote not working',
 ],
-        updatedAt: '2026-12-09',
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'vacuum-cleaner-lost-suction',
@@ -571,7 +508,7 @@ export const repairGuides: RepairGuide[] = [
         videoSearch: 'vacuum cleaner low suction clean filter hose manufacturer support',
         relatedSearches: ['vacuum has no suction', 'vacuum cleaner weak suction', 'vacuum losing suction', 'vacuum brush not spinning',
 ],
-        updatedAt: '2026-12-09',
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'coffee-maker-not-brewing',
@@ -594,7 +531,7 @@ export const repairGuides: RepairGuide[] = [
         videoSearch: 'coffee maker not brewing descaling manufacturer support',
         relatedSearches: ['coffee machine not dispensing water', 'keurig not brewing', 'espresso machine no water flow', 'coffee maker clogged',
 ],
-        updatedAt: '2026-12-09',
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'air-fryer-not-turning-on',
@@ -617,7 +554,7 @@ export const repairGuides: RepairGuide[] = [
         videoSearch: 'air fryer not turning on basket drawer interlock manufacturer troubleshooting',
         relatedSearches: ['air fryer wont turn on', 'air fryer display not working', 'air fryer not heating', 'air fryer basket not detected',
 ],
-        updatedAt: '2026-12-09',
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'sump-pump-not-working',
@@ -640,7 +577,7 @@ export const repairGuides: RepairGuide[] = [
         videoSearch: 'sump pump not working float switch discharge line manufacturer troubleshooting',
         relatedSearches: ['sump pump not turning on', 'sump pump running but not pumping', 'sump pit water rising', 'sump pump float stuck',
 ],
-        updatedAt: '2026-12-09',
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'dehumidifier-not-collecting-water',
@@ -663,7 +600,7 @@ export const repairGuides: RepairGuide[] = [
         videoSearch: 'dehumidifier running not collecting water filter humidity setting manufacturer support',
         relatedSearches: ['dehumidifier not pulling water', 'dehumidifier not working', 'dehumidifier bucket stays empty', 'dehumidifier icing up',
 ],
-        updatedAt: '2026-12-09',
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'garbage-disposal-not-working',
@@ -685,7 +622,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'garbage disposal humming jam reset button manufacturer instructions',
         relatedSearches: ['garbage disposal humming not spinning', 'garbage disposal wont turn on', 'garbage disposal jammed', 'garbage disposal reset button'],
-        updatedAt: '2026-12-09'
+        updatedAt: '2026-12-08'
     }
 
 ];
