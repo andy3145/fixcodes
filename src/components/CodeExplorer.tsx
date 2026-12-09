@@ -21,6 +21,7 @@ interface IndexedCodeItem {
 
 const ALL = '__all__';
 const INITIAL_RESULT_LIMIT = 18;
+const HOMEPAGE_RESULT_LIMIT = 5;
 const RESULT_INCREMENT = 18;
 
 function normalize(value: string): string {
@@ -45,7 +46,7 @@ export default function CodeExplorer({
     const [brandFilter, setBrandFilter] = useState(initialBrand || ALL);
     const [applianceFilter, setApplianceFilter] = useState(initialAppliance || ALL);
     const [codeFilter, setCodeFilter] = useState(ALL);
-    const [visibleCount, setVisibleCount] = useState(INITIAL_RESULT_LIMIT);
+    const [visibleCount, setVisibleCount] = useState(compact ? HOMEPAGE_RESULT_LIMIT : INITIAL_RESULT_LIMIT);
     const deferredQuery = useDeferredValue(query);
     const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -104,7 +105,7 @@ export default function CodeExplorer({
     }, [applianceFilter, brandFilter, codeFilter, deferredQuery, indexedItems]);
 
     useEffect(() => {
-        setVisibleCount(INITIAL_RESULT_LIMIT);
+        setVisibleCount(compact ? HOMEPAGE_RESULT_LIMIT : INITIAL_RESULT_LIMIT);
     }, [query, brandFilter, applianceFilter, codeFilter]);
 
 
@@ -280,7 +281,7 @@ export default function CodeExplorer({
                 )}
 
                 {visibleItems.length > 0 ? (
-                    <div className="divide-y divide-slate-100">
+                    <div className={`divide-y divide-slate-100 ${compact ? "max-h-[25rem] overflow-y-auto" : ""}`}>
                         {visibleItems.map((item) => (
                             <Link
                                 key={item.id}
@@ -327,7 +328,7 @@ export default function CodeExplorer({
                 <div className="mt-6 text-center">
                     <button
                         type="button"
-                        onClick={() => setVisibleCount((count) => count + RESULT_INCREMENT)}
+                        onClick={() => setVisibleCount((count) => count + (compact ? HOMEPAGE_RESULT_LIMIT : RESULT_INCREMENT))}
                         className="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md"
                     >
                         Show more guides
