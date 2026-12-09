@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'FixCodeDB | Appliance Error Code Diagnostics',
+        title: 'FixCodeDB | Appliance Error Codes & Repair Help',
         description: siteDescription,
     },
     robots: {
