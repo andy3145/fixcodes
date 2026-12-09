@@ -158,6 +158,7 @@ export default async function RepairGuidePage({ params }: { params: Promise<{ sl
                         videoTitle={guide.officialVideoTitle}
                         videoUrl={guide.officialVideoUrl}
                         supportUrl={guide.manufacturerSupportUrl}
+                        showGeneralLibraries
                     />
 
                     {relatedCodes.length > 0 && (
