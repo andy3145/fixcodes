@@ -19,7 +19,9 @@ const categories = [
     { title: 'Home & cleaning equipment', terms: ['Garage door opener', 'Vacuum cleaner'] },
 ];
 
-export default function GuidesPage() {
+export default async function GuidesPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+    const params = await searchParams;
+    const initialQuery = typeof params.q === 'string' ? params.q : '';
     const items: GuideCardItem[] = [
         ...symptoms.map((topic) => ({
             title: topic.shortTitle,
@@ -99,7 +101,7 @@ export default function GuidesPage() {
                                         {category.terms.map((term) => {
                                             const count = items.filter((item) => item.appliance.toLowerCase().includes(term.toLowerCase())).length;
                                             if (!count) return null;
-                                            return <Link key={term} href={`/guides?q=${encodeURIComponent(term)}`} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800">{term} <span className="text-slate-400">{count}</span></Link>;
+                                            return <Link key={term} href={`/guides?q=${encodeURIComponent(term)}#all-guides`} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-800">{term} <span className="text-slate-400">{count}</span></Link>;
                                         })}
                                     </div>
                                     <p className="mt-3 text-[11px] text-slate-500">{matches.length} related troubleshooting {matches.length === 1 ? 'guide' : 'guides'}</p>
@@ -113,7 +115,7 @@ export default function GuidesPage() {
                     <p className="section-kicker">Search all topics</p>
                     <h2 id="all-guides-heading" className="mt-1 text-xl font-black tracking-tight text-slate-950 sm:text-2xl">Find a specific problem or appliance</h2>
                     <p className="mt-2 mb-4 max-w-2xl text-sm leading-6 text-slate-600">Search by appliance, symptom, or the way you would describe the problem. You can narrow the results by appliance type.</p>
-                    <GuideExplorer items={items} />
+                    <GuideExplorer items={items} initialQuery={initialQuery} />
                 </section>
 
                 <section className="mt-9 rounded-xl border border-amber-200 bg-amber-50 p-5">
