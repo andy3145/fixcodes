@@ -39,7 +39,7 @@ function makeMatches(result: {
         ? canonicalCodes.filter((item) => {
             const codeMatch = normalized(item.code) === normalized(result.errorCode!) ||
                 (item.aliasCodes ?? []).some((alias) => normalized(alias) === normalized(result.errorCode!));
-            const brandMatch = !result.brand || normalized(item.brand) === normalized(result.brand);
+            const brandMatch = !result.brand || normalized(item.brand).includes(normalized(result.brand)) || normalized(result.brand).includes(normalized(item.brand));
             const applianceMatch = !result.appliance || normalized(item.appliance).includes(normalized(result.appliance)) ||
                 normalized(result.appliance).includes(normalized(item.appliance));
             return codeMatch && brandMatch && applianceMatch;
@@ -186,7 +186,7 @@ export async function POST(request: Request) {
             : [];
 
         const matches = makeMatches({ appliance, brand, errorCode, searchTerms });
-        const query = [errorCode, brand, appliance, ...searchTerms].filter(Boolean).join(' ').slice(0, 180);
+        const query = [errorCode, brand, appliance, modelNumber, ...searchTerms].filter(Boolean).join(' ').slice(0, 180);
         const searchUrl = query ? `/?q=${encodeURIComponent(query)}#diagnostic-search` : null;
 
         return NextResponse.json({
