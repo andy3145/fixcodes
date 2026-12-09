@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import FeedbackWidget from '@/components/FeedbackWidget';
+import ManufacturerVideo from '@/components/ManufacturerVideo';
 import {
     canonicalCodes,
     codes,
@@ -332,6 +333,16 @@ export default async function ErrorCodePage({ params }: PageProps) {
                                 </a>
                             </section>
                         )}
+
+                        <ManufacturerVideo
+                            brand={item.brand}
+                            appliance={item.appliance}
+                            code={item.code}
+                            videoId={item.officialVideoId}
+                            videoTitle={item.officialVideoTitle}
+                            videoUrl={item.officialVideoUrl}
+                            supportUrl={item.sourceUrl}
+                        />
 
                         <FeedbackWidget brand={item.brand} code={item.code} />
 
