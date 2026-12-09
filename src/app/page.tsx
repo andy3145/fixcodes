@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CodeExplorer from '@/components/CodeExplorer';
+import BrandLogo from '@/components/BrandLogo';
 import PhotoLookup from '@/components/PhotoLookup';
 import { canonicalCodes, getAppliances, getBrands, toSearchableCodes } from '@/lib/codes';
 import { applianceHref, brandHref, codeHref, symptomHref } from '@/lib/slug';
@@ -215,19 +216,19 @@ export default async function Home({ searchParams }: HomeProps) {
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading eyebrow="Find your manufacturer" title="Browse appliance brands" description="Choose a brand to narrow the library to its available appliance codes and repair guides." />
                         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-                            {brands.map((brand, index) => (
+                            {brands.map((brand) => (
                                 <Link
                                     key={brand}
                                     href={brandHref(brand)}
-                                    className="group relative isolate flex min-h-28 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,.04)] transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_16px_34px_rgba(15,23,42,.10)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+                                    aria-label={`Browse ${brand} appliance codes and diagnostics`}
+                                    className="group flex min-h-28 items-center gap-3 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3.5 shadow-[0_4px_16px_rgba(15,23,42,.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-[0_16px_34px_rgba(15,23,42,.09)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 sm:p-4"
                                 >
-                                    <span aria-hidden="true" className="pointer-events-none absolute -right-5 -top-7 -z-10 h-24 w-24 rounded-full bg-gradient-to-br from-emerald-100 to-cyan-50 opacity-80 transition-transform duration-300 group-hover:scale-150" />
-                                    <span className="flex items-start justify-between gap-2">
-                                        <span className="text-[10px] font-black uppercase tracking-[.16em] text-emerald-700">Appliance brand</span>
-                                        <span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-extrabold tabular-nums text-slate-600 group-hover:bg-emerald-100 group-hover:text-emerald-800">{countByBrand(brand)} codes</span>
+                                    <BrandLogo brand={brand} />
+                                    <span className="min-w-0 flex-1">
+                                        <span className="block break-words text-sm font-black leading-tight tracking-[-.025em] text-slate-900 transition-colors group-hover:text-orange-800 sm:text-base">{brand}</span>
+                                        <span className="mt-1 block text-[11px] font-semibold text-slate-500">{countByBrand(brand)} diagnostic codes</span>
+                                        <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-extrabold text-orange-700">Browse diagnostics <span aria-hidden="true">→</span></span>
                                     </span>
-                                    <span className="mt-4 block text-base font-black leading-tight tracking-[-.025em] text-slate-900 transition-colors group-hover:text-emerald-800 sm:text-lg">{brand}</span>
-                                    <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 transition-colors group-hover:text-emerald-700">Browse diagnostics <span aria-hidden="true">→</span></span>
                                 </Link>
                             ))}
                         </div>
