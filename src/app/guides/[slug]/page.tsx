@@ -54,7 +54,7 @@ export default async function RepairGuidePage({ params }: { params: Promise<{ sl
     const videoUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(guide.videoSearch)}`;
 
     return (
-        <main className="bg-[#f7f9fc]">
+        <main id="top" className="bg-[#f7f9fc]">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
             <section className="hub-hero">
