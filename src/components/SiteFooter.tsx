@@ -20,6 +20,7 @@ export default function SiteFooter() {
                         <Link href="/#browse-brands">Browse brands</Link>
                         <Link href="/#browse-appliances">Browse appliances</Link>
                         <Link href="/model-number">Find model number</Link>
+                        <Link href="/troubleshooting/front-load-washer-not-draining">Washer not draining guide</Link>
                     </div>
                 </div>
 
