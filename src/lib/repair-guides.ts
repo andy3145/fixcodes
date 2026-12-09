@@ -367,6 +367,8 @@ export const repairGuides: RepairGuide[] = [
         videoSearch: 'washer dryer combo not drying condenser filter official manufacturer support',
         relatedSearches: ['washer dryer combo clothes still wet', 'all in one washer dryer not drying', 'ventless washer dryer drying slowly'],
     },
-];\n\nexport function getRepairGuide(slug: string): RepairGuide | undefined {
+];
+
+export function getRepairGuide(slug: string): RepairGuide | undefined {
     return repairGuides.find((guide) => guide.slug === slug);
 }
