@@ -11,6 +11,7 @@ export interface RepairGuide {
     faqs: { question: string; answer: string }[];
     videoSearch: string;
     relatedSearches: string[];
+    updatedAt?: string;
 }
 
 export const repairGuides: RepairGuide[] = [
@@ -189,6 +190,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'microwave runs but does not heat manufacturer support safety',
         relatedSearches: ['microwave running but not heating', 'microwave turns on but food stays cold', 'microwave demo mode'],
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'gas-stove-burner-wont-light',
@@ -300,6 +302,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'air conditioner not cooling thermostat filter airflow official HVAC manufacturer support',
         relatedSearches: ['AC running but not cooling', 'air conditioner blowing warm air', 'central AC not cooling house'],
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'furnace-not-heating',
@@ -322,6 +325,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'furnace not heating thermostat filter troubleshooting official manufacturer support',
         relatedSearches: ['furnace blowing cold air', 'heater not turning on', 'gas furnace starts then shuts off'],
+        updatedAt: '2026-12-08',
     },
     {
         slug: 'garbage-disposal-humming',
@@ -367,6 +371,260 @@ export const repairGuides: RepairGuide[] = [
         videoSearch: 'washer dryer combo not drying condenser filter official manufacturer support',
         relatedSearches: ['washer dryer combo clothes still wet', 'all in one washer dryer not drying', 'ventless washer dryer drying slowly'],
     },
+
+    {
+        slug: 'refrigerator-ice-maker-not-working',
+        title: 'Refrigerator Ice Maker Not Working: Safe Checks',
+        appliance: 'Refrigerator ice maker',
+        summary: 'Check the ice maker settings, water supply, filter, freezer temperature, and signs that service may be needed.',
+        intro: 'An ice maker can stop producing ice because it is switched off, the freezer is too warm, water flow is restricted, or the ice maker itself has a fault. Start with settings and accessible water components before assuming an internal part has failed.',
+        quickAnswer: 'Confirm the ice maker is switched on, the freezer is at the manufacturer-recommended temperature, and the water supply valve is open. Check whether the dispenser still provides water and replace an overdue filter with the correct model. Do not remove panels or work on water lines while the refrigerator is energized.',
+        checks: [
+            { title: 'Confirm the ice maker is turned on', detail: 'Check the control panel, wire shutoff arm, or ice maker switch described in the owner manual. Make sure a storage bin is seated correctly.', result: 'A disabled ice maker or mis-seated bin can stop production without a mechanical failure.' },
+            { title: 'Check freezer temperature and airflow', detail: 'Use the display or an appliance thermometer and compare the reading with the manual. Avoid blocking freezer air vents with food.', result: 'A freezer that is too warm may not freeze water quickly enough to harvest ice.' },
+            { title: 'Check water dispensing and the filter', detail: 'If the refrigerator has a water dispenser, see whether flow is normal. Check filter age and install only the specified replacement, following the manual.', result: 'Weak or absent water flow can point to a closed supply valve, clogged filter, frozen line, or water inlet issue.' }
+        ],
+        causes: ['Ice maker switched off or bin not seated', 'Freezer temperature too warm', 'Restricted water supply or overdue filter', 'Frozen fill tube or water inlet valve fault', 'Ice maker module or sensor failure'],
+        stopWhen: 'Stop if you find a leaking water line, need to remove sealed panels, or suspect a frozen internal water line. Do not use sharp tools or heat guns to thaw components. Electrical and sealed-system repairs require a qualified technician.',
+        faqs: [
+            { question: 'Why does my refrigerator still dispense water but not make ice?', answer: 'The ice maker can have a separate shutoff, temperature, fill-tube, or module issue even when the dispenser works. Check the ice maker settings and freezer temperature first.' },
+            { question: 'How long should a refrigerator take to make ice?', answer: 'Recovery time varies by model, temperature, and how often the door is opened. Consult the owner manual for the expected first harvest after installation or service.' }
+        ],
+        videoSearch: 'refrigerator ice maker not making ice manufacturer support troubleshooting',
+        relatedSearches: ['fridge ice maker stopped making ice', 'refrigerator not producing ice', 'ice maker no water', 'ice maker not filling',
+],
+        updatedAt: '2026-12-08',
+    },
+    {
+        slug: 'dishwasher-smells-bad',
+        title: 'Dishwasher Smells Bad: Remove Odors and Find the Cause',
+        appliance: 'Dishwasher',
+        summary: 'Track down sour or rotten odors by checking the filter, spray arms, door seal, drain area, and sink connection.',
+        intro: 'Persistent dishwasher odors usually come from trapped food soil, standing water, a dirty filter, or a drainage issue. A hot cleaning cycle can help after the source is removed, but fragrance products alone will not solve a blocked drain or plumbing problem.',
+        quickAnswer: 'Remove dishes, clean the user-removable filter according to the manual, wipe the door gasket, and check for visible debris around the drain. If water remains in the tub after a completed cycle, troubleshoot drainage rather than repeatedly running cleaner.',
+        checks: [
+            { title: 'Clean the removable filter', detail: 'Follow the manual to remove and rinse the filter assembly. Use a soft brush and avoid damaging fine mesh or seals.', result: 'Food residue in the filter is a common source of sour or rotten smells.' },
+            { title: 'Inspect the spray arms and door seal', detail: 'Look for food particles in accessible spray-arm openings and wipe the door gasket and lower door edge with a damp cloth.', result: 'Debris around spray arms and seals can hold moisture and odor-causing residue.' },
+            { title: 'Check for standing water and drain clues', detail: 'After a cycle, note whether water remains in the bottom. Check only the accessible sink air gap or disposal connection if your installation has one.', result: 'Standing water can indicate a clogged filter, kinked drain hose, blocked air gap, or drain pump issue.' }
+        ],
+        causes: ['Dirty or incorrectly seated filter', 'Food debris in spray arms or door gasket', 'Drain hose or air gap restriction', 'Dishwasher not reaching an effective wash temperature', 'Plumbing odor entering through an incorrect drain connection'],
+        stopWhen: 'Stop if water leaks onto the floor, you smell burning or electrical odor, or clearing the drain requires removing panels or handling wiring. Persistent sewer-like odors may need a plumber to inspect the drain installation.',
+        faqs: [
+            { question: 'Can I use vinegar to clean my dishwasher?', answer: 'Check the manufacturer instructions first. Some manufacturers discourage vinegar because repeated use can affect rubber parts or finishes. Use a dishwasher cleaner approved for your model.' },
+            { question: 'Why does my dishwasher smell like sewage?', answer: 'A drain connection, air gap, or plumbing trap issue may allow odors to enter. If filter cleaning does not resolve it, have the drain installation checked.' }
+        ],
+        videoSearch: 'dishwasher smells bad clean filter drain hose manufacturer support',
+        relatedSearches: ['dishwasher smells like rotten eggs', 'dishwasher smells sour', 'dishwasher stinks after wash', 'dishwasher odor standing water',
+],
+        updatedAt: '2026-12-08',
+    },
+    {
+        slug: 'oven-not-heating',
+        title: 'Oven Not Heating: Check Settings, Power, and Common Faults',
+        appliance: 'Oven and range',
+        summary: 'Find out why an electric or gas oven is not reaching temperature, while avoiding unsafe burner and electrical repairs.',
+        intro: 'An oven that stays cold, heats slowly, or never reaches the set temperature may have a setting, power, igniter, heating element, sensor, or control issue. The safe first checks differ between electric and gas models, so identify the fuel type before troubleshooting.',
+        quickAnswer: 'Confirm the oven is not in demo, Sabbath, delay-start, or self-clean mode, and verify the clock and selected cooking mode. For an electric range, check whether the home breaker has tripped. For a gas oven that will not ignite, do not attempt to light it manually; stop if you smell gas.',
+        checks: [
+            { title: 'Confirm the cooking mode and controls', detail: 'Check the clock, timer, delay-start, lock, and demo settings in the owner manual. Select a standard bake mode and a moderate temperature.', result: 'An unintended mode or delayed start can make a working oven appear unresponsive.' },
+            { title: 'Check the household breaker safely', detail: 'If the oven is electric and the display or heating is abnormal, look at the labeled breaker without removing the electrical panel cover. Reset only according to the panel instructions.', result: 'Some electric ranges can show partial operation when one side of the supply is interrupted.' },
+            { title: 'Note whether the oven heats at all', detail: 'Observe from outside during a normal preheat. Record any error code, unusual clicking, or whether the temperature rises slowly; do not touch heating elements or internal components.', result: 'The symptoms help a technician distinguish a control, sensor, igniter, or heating-element problem.' }
+        ],
+        causes: ['Incorrect mode, clock, or delayed-start setting', 'Tripped or incomplete household power supply', 'Failed bake element or temperature sensor', 'Gas igniter or safety-valve fault', 'Control board or wiring problem'],
+        stopWhen: 'If you smell gas, leave the area, avoid switches or flames, and contact the gas utility or emergency services from a safe location. Do not remove the oven back panel, test live voltage, or replace gas components yourself.',
+        faqs: [
+            { question: 'Can I use the stovetop if my gas oven will not heat?', answer: 'Do not use the appliance if you smell gas or suspect a gas leak. Otherwise, follow the manufacturer guidance and arrange service for the oven fault.' },
+            { question: 'Why does my oven take so long to preheat?', answer: 'A door seal issue, incorrect rack or cookware setup, weak heating component, or sensor problem may affect preheat. Compare performance with the model manual and avoid repeatedly changing calibration without diagnosis.' }
+        ],
+        videoSearch: 'oven not heating electric gas manufacturer support troubleshooting',
+        relatedSearches: ['electric oven not heating up', 'gas oven not igniting', 'oven takes too long to preheat', 'oven not reaching temperature',
+],
+        updatedAt: '2026-12-08',
+    },
+    {
+        slug: 'water-heater-no-hot-water',
+        title: 'Water Heater Not Producing Hot Water: What to Check',
+        appliance: 'Water heater',
+        summary: 'Identify common electric and gas water-heater symptoms, check user settings, and recognize when professional service is needed.',
+        intro: 'No hot water can result from a tripped breaker, thermostat setting, pilot or ignition issue, an empty or leaking tank, or a failed heating component. Electric and gas models have different hazards; do not remove access covers or attempt burner or wiring repairs.',
+        quickAnswer: 'Check whether the issue affects every hot-water tap, look for a visible leak, and confirm the water-heater control has not been switched off. For electric models, inspect the labeled breaker only. For gas models, do not relight or service components unless the exact manufacturer instructions say the task is user-serviceable and there is no smell of gas.',
+        checks: [
+            { title: 'Confirm whether all hot-water taps are affected', detail: 'Test more than one faucet after allowing the system time to recover. If only one fixture is affected, the problem may be local to that faucet or mixing valve.', result: 'A whole-home hot-water problem points toward the heater or its supply rather than one tap.' },
+            { title: 'Look for leaks or unusual discharge', detail: 'Check around the tank and visible piping for water, corrosion, or continuous discharge from the temperature-pressure relief pipe. Do not cap or block a discharge pipe.', result: 'Leaks or relief-valve discharge need prompt professional assessment.' },
+            { title: 'Check accessible controls and breaker', detail: 'Confirm the control is set to the normal user setting. For electric units, look for a tripped labeled breaker; do not remove covers or touch wiring.', result: 'A power interruption or setting change may explain loss of hot water.' }
+        ],
+        causes: ['Power supply or breaker issue on electric models', 'Pilot, ignition, or gas supply issue', 'Heating element or thermostat fault', 'Sediment buildup or undersized capacity', 'Leak, relief-valve issue, or plumbing fault'],
+        stopWhen: 'If you smell gas, leave and call the gas utility or emergency services from outside. If the tank is leaking, the relief valve is discharging continuously, or water is near electrical components, keep clear and contact a qualified plumber or technician.',
+        faqs: [
+            { question: 'Why is my water heater only producing lukewarm water?', answer: 'A thermostat setting, heating element, mixing valve, sediment, or capacity issue may be responsible. The exact diagnosis depends on whether the heater is gas or electric.' },
+            { question: 'Should I drain my water heater to fix no hot water?', answer: 'Draining is a maintenance procedure that varies by model and can involve hot water and pressure hazards. Follow the manufacturer schedule or use a qualified professional.' }
+        ],
+        videoSearch: 'water heater no hot water electric gas manufacturer troubleshooting',
+        relatedSearches: ['no hot water in house', 'water heater not heating', 'hot water runs out quickly', 'electric water heater no hot water',
+],
+        updatedAt: '2026-12-08',
+    },
+    {
+        slug: 'garage-door-opener-not-working',
+        title: 'Garage Door Opener Not Working: Remote, Sensor, and Power Checks',
+        appliance: 'Garage door opener',
+        summary: 'Troubleshoot a nonresponsive opener, remote control, safety sensors, and door reversal without adjusting springs or cables.',
+        intro: 'A garage door opener that will not respond may have a power, remote, wall-control, or safety-sensor issue. A door that is heavy, crooked, or has a broken spring is a mechanical hazard; do not try to lift or repair it yourself.',
+        quickAnswer: 'Make sure the opener has power, replace the remote battery if needed, and check that the photo-eye safety sensors are aligned and unobstructed. If the door is crooked, unusually heavy, has a broken spring, or the cables are loose, stop using it and call a garage-door professional.',
+        checks: [
+            { title: 'Check opener power and wall control', detail: 'Confirm the outlet or dedicated circuit has power and check the wall control for a lock or vacation setting. Do not open the motor housing.', result: 'No response from both wall control and remote can indicate a power or opener issue.' },
+            { title: 'Replace the remote battery and test close range', detail: 'Install the battery type specified by the remote manual and test near the opener. Reprogram only using the manufacturer procedure.', result: 'A weak battery or lost remote programming can prevent activation.' },
+            { title: 'Inspect photo-eye safety sensors', detail: 'Look for blocked lenses, dirt, or visibly misaligned sensor indicators near the floor. Keep children and pets away while testing.', result: 'A blocked or misaligned beam can prevent the door from closing.' }
+        ],
+        causes: ['Power interruption or locked wall control', 'Remote battery or programming issue', 'Dirty or misaligned safety sensors', 'Door track obstruction or mechanical binding', 'Opener motor, logic board, spring, or cable failure'],
+        stopWhen: 'Do not adjust torsion springs, extension springs, lift cables, or bottom brackets. These components are under high tension and can cause severe injury. Stop using the door if it is crooked, unusually heavy, or makes a sudden loud bang.',
+        faqs: [
+            { question: 'Why does my garage door start closing and then reverse?', answer: 'Photo-eye sensors, an obstruction, travel limits, or force settings may be involved. Check only the visible sensor lenses and clear obstructions; leave spring and force adjustments to a trained technician.' },
+            { question: 'Can I open a garage door with a broken spring?', answer: 'Do not attempt to lift or operate it. A broken spring can make the door extremely heavy and unsafe.' }
+        ],
+        videoSearch: 'garage door opener remote safety sensors troubleshooting manufacturer',
+        relatedSearches: ['garage door opener not responding', 'garage door will not close', 'garage door reverses when closing', 'garage door remote not working',
+],
+        updatedAt: '2026-12-08',
+    },
+    {
+        slug: 'vacuum-cleaner-lost-suction',
+        title: 'Vacuum Cleaner Lost Suction: Filters, Hose, and Brush Checks',
+        appliance: 'Vacuum cleaner',
+        summary: 'Restore airflow by checking the dust bin, bag, filters, hose, floor head, and brush roll using the model manual.',
+        intro: 'Weak suction is often caused by a full dust container, clogged filter, blocked hose, or tangled brush roll. Cordless models may also reduce power when the battery is low or a thermal protection system activates.',
+        quickAnswer: 'Turn the vacuum off and unplug it or remove the battery before clearing blockages. Empty the bin or replace the bag, clean or replace filters as directed, and inspect accessible hose and floor-head openings. Let an overheated vacuum cool fully before restarting.',
+        checks: [
+            { title: 'Empty the bin or replace the bag', detail: 'Follow the fill indicator and avoid compacting debris above the marked line. Refit the container or bag door securely.', result: 'A full container can restrict airflow and reduce pickup.' },
+            { title: 'Clean or replace the filters', detail: 'Check whether filters are washable or disposable. Wash only parts marked washable and let them dry completely before reinstalling.', result: 'A dirty or damp filter can cause poor airflow or damage.' },
+            { title: 'Check the hose and floor head for blockages', detail: 'With power disconnected, inspect accessible openings for hair, paper, or debris. Do not push sharp objects through the hose.', result: 'A localized blockage can cause weak suction or unusual noise.' }
+        ],
+        causes: ['Full dust bin or bag', 'Clogged, incorrectly installed, or damp filter', 'Blocked hose, wand, or floor head', 'Tangled brush roll or worn belt', 'Battery, motor, or thermal-protection issue'],
+        stopWhen: 'Stop if you smell burning, see sparks, hear grinding, or the cord or battery is damaged. Do not operate the vacuum with filters removed or wet. Battery-pack repairs should be handled by the manufacturer or qualified service provider.',
+        faqs: [
+            { question: 'Why does my vacuum have suction at the hose but not the floor head?', answer: 'The floor head, wand connection, brush roll, or an internal passage may be blocked. Check accessible parts with power disconnected.' },
+            { question: 'Can I wash my vacuum filter?', answer: 'Only if the manufacturer identifies it as washable. Some filters must be replaced, and washable filters must dry completely before use.' }
+        ],
+        videoSearch: 'vacuum cleaner low suction clean filter hose manufacturer support',
+        relatedSearches: ['vacuum has no suction', 'vacuum cleaner weak suction', 'vacuum losing suction', 'vacuum brush not spinning',
+],
+        updatedAt: '2026-12-08',
+    },
+    {
+        slug: 'coffee-maker-not-brewing',
+        title: 'Coffee Maker Not Brewing: Water Flow and Cleaning Checks',
+        appliance: 'Coffee maker',
+        summary: 'Check the reservoir, brew settings, removable parts, and descaling needs when a coffee maker will not brew.',
+        intro: 'A coffee maker that hums, drips slowly, or will not start may have an empty or mis-seated reservoir, clogged outlet, scale buildup, or a control issue. Cleaning and descaling instructions vary by machine, especially for espresso and pod systems.',
+        quickAnswer: 'Check that the reservoir is filled and seated correctly, the brew basket or pod holder is installed, and the machine is not showing a descale or cleaning alert. Clean removable parts and run only the manufacturer-approved cleaning or descaling cycle.',
+        checks: [
+            { title: 'Check the water reservoir and brew setup', detail: 'Fill the reservoir to the marked level, reseat it, and confirm the basket, carafe, or pod holder is installed correctly.', result: 'A mis-seated reservoir or brew component can interrupt the brewing cycle.' },
+            { title: 'Clean removable water-contact parts', detail: 'Wash the removable basket, pod holder, drip tray, and carafe as directed. Check for coffee grounds blocking an accessible outlet.', result: 'Coffee oils and grounds can obstruct flow and affect taste.' },
+            { title: 'Run the approved descaling cycle', detail: 'Use the cleaning product and process specified for the model. Do not substitute vinegar unless the manufacturer explicitly permits it.', result: 'Mineral scale can slow or stop water flow through the heater and tubing.' }
+        ],
+        causes: ['Reservoir not seated or water level too low', 'Clogged brew outlet or removable component', 'Mineral scale buildup', 'Incorrect brew mode or cleaning lockout', 'Pump, heater, or control fault'],
+        stopWhen: 'Unplug the machine if it leaks, trips a breaker, smells burnt, or has damaged wiring. Do not open the housing or work on internal heating and pump components while connected to power.',
+        faqs: [
+            { question: 'Why does my coffee maker make noise but no coffee comes out?', answer: 'The reservoir may not be seated, the water path may be blocked by scale, or the pump may have a fault. Check the manual-approved cleaning steps first.' },
+            { question: 'Can I descale every coffee maker with vinegar?', answer: 'No. Some manufacturers warn against vinegar or require a specific descaling solution. Follow the instructions for your exact model.' }
+        ],
+        videoSearch: 'coffee maker not brewing descaling manufacturer support',
+        relatedSearches: ['coffee machine not dispensing water', 'keurig not brewing', 'espresso machine no water flow', 'coffee maker clogged',
+],
+        updatedAt: '2026-12-08',
+    },
+    {
+        slug: 'air-fryer-not-turning-on',
+        title: 'Air Fryer Not Turning On: Basket, Outlet, and Control Checks',
+        appliance: 'Air fryer',
+        summary: 'Check the outlet, basket seating, timer, and accessible cleaning points when an air fryer will not start.',
+        intro: 'Air fryers commonly use basket-position interlocks and electronic controls. A unit that will not start may have a power issue, an incorrectly seated drawer, a control lock, or an internal fault. Do not bypass safety switches.',
+        quickAnswer: 'Unplug the air fryer, allow it to cool, and check that the basket or drawer is fully seated and free of debris. Test the outlet with another small appliance and inspect the cord for visible damage. If the unit remains unresponsive, arrange service rather than opening the housing.',
+        checks: [
+            { title: 'Check the outlet and power cord', detail: 'Try a known-working outlet and inspect the cord and plug for cuts, discoloration, or heat damage. Avoid extension cords unless the manual permits them.', result: 'A power supply issue can make the air fryer appear completely dead.' },
+            { title: 'Reseat the basket or drawer', detail: 'Remove crumbs around the accessible rails and reinstall the basket fully after the unit cools.', result: 'A safety interlock may prevent operation if the drawer is not seated.' },
+            { title: 'Check the controls and lock setting', detail: 'Review the manual for child lock, pause, preheat, timer, and reset instructions. Do not repeatedly power-cycle a unit that trips the outlet.', result: 'A control setting or interrupted cycle may be preventing a new start.' }
+        ],
+        causes: ['Loose outlet connection or damaged cord', 'Basket or drawer interlock not engaged', 'Control lock or paused cycle', 'Overheat protection activated', 'Internal fuse, control, or wiring fault'],
+        stopWhen: 'Stop using the appliance if the plug becomes hot, the outlet trips repeatedly, the unit smokes, or you smell burning plastic. Do not open the case or bypass the basket interlock.',
+        faqs: [
+            { question: 'Why does my air fryer turn on but not start cooking?', answer: 'The basket may not be seated, the timer may not be set, or the unit may be paused or locked. Check the exact model instructions.' },
+            { question: 'Can I reset an air fryer?', answer: 'Some models have a reset or power-cycle procedure, while others do not. Use only the manufacturer instructions and stop if the appliance trips power or overheats.' }
+        ],
+        videoSearch: 'air fryer not turning on basket drawer interlock manufacturer troubleshooting',
+        relatedSearches: ['air fryer wont turn on', 'air fryer display not working', 'air fryer not heating', 'air fryer basket not detected',
+],
+        updatedAt: '2026-12-08',
+    },
+    {
+        slug: 'sump-pump-not-working',
+        title: 'Sump Pump Not Working: Power, Float, and Discharge Checks',
+        appliance: 'Sump pump',
+        summary: 'Check the power source, float movement, pit obstructions, and discharge outlet when a sump pump fails to run.',
+        intro: 'A sump pump failure can lead to flooding, especially during heavy rain. Keep clear of standing water near electrical equipment and do not enter a flooded pit. A stuck float, loss of power, clogged discharge, or failed pump may be responsible.',
+        quickAnswer: 'If water is rising, prioritize safety and move away from standing water near outlets or electrical equipment. Check the breaker and GFCI only from a dry, safe location. If safe, look for an obvious obstruction around the float and confirm the discharge outlet is not visibly blocked. Use a backup pump or professional help if flooding is imminent.',
+        checks: [
+            { title: 'Check power from a dry location', detail: 'Look for a tripped breaker or GFCI without stepping into water. Do not use a damaged extension cord or touch a wet plug.', result: 'A power interruption may explain why the pump is silent.' },
+            { title: 'Observe the float switch', detail: 'If the pit area is dry and safe to access, look for debris that visibly prevents the float from moving. Do not reach into energized water or dismantle the pump.', result: 'A jammed float can prevent the pump from receiving a start signal.' },
+            { title: 'Check the discharge outlet from outside', detail: 'Look for a visible blockage, frozen outlet, or kink in an accessible discharge hose. Do not disconnect pressurized or buried piping.', result: 'A blocked discharge can prevent water from being moved away from the pit.' }
+        ],
+        causes: ['Tripped GFCI or breaker', 'Float switch stuck or failed', 'Blocked or frozen discharge line', 'Pump intake clogged with debris', 'Worn pump motor or check-valve issue'],
+        stopWhen: 'Never stand in water to reach a pump, plug, or electrical panel. If the pit is flooded around electrical equipment, keep away and contact an electrician or water-damage professional. Do not enter a sump pit or confined space.',
+        faqs: [
+            { question: 'Should a sump pump run all the time during rain?', answer: 'Run frequency depends on groundwater conditions and pump capacity. Continuous operation, unusual noise, or failure to lower water can indicate a problem that needs prompt attention.' },
+            { question: 'Can I pour water into the sump pit to test the pump?', answer: 'Only follow the manufacturer’s test procedure and only if the area is dry and electrically safe. Never perform a test while standing in water or if wiring is damaged.' }
+        ],
+        videoSearch: 'sump pump not working float switch discharge line manufacturer troubleshooting',
+        relatedSearches: ['sump pump not turning on', 'sump pump running but not pumping', 'sump pit water rising', 'sump pump float stuck',
+],
+        updatedAt: '2026-12-08',
+    },
+    {
+        slug: 'dehumidifier-not-collecting-water',
+        title: 'Dehumidifier Not Collecting Water: Settings and Airflow Checks',
+        appliance: 'Dehumidifier',
+        summary: 'Check humidity settings, room temperature, filter, bucket position, and drain setup when a dehumidifier stops collecting water.',
+        intro: 'A dehumidifier may run without collecting much water if the room is already dry, the set humidity is too high, the room is too cool for the model, or airflow is restricted. Some compressor models periodically defrost, while desiccant models work differently.',
+        quickAnswer: 'Set the target humidity below the room’s current level, confirm the bucket is seated and not full, and clean the user-accessible filter. Check the manual for the model’s minimum operating temperature. If the unit is icing, leaking, or making unusual noises, turn it off and arrange service.',
+        checks: [
+            { title: 'Check humidity setting and room conditions', detail: 'Set the target humidity according to the manual and confirm the room is within the model’s operating temperature range.', result: 'The unit may not collect water if the room is already dry or too cold for the design.' },
+            { title: 'Empty and reseat the bucket', detail: 'Empty the collection bucket and make sure the float and bucket are correctly positioned. If using a drain hose, check its routing and slope.', result: 'A full-bucket switch or mis-seated container can stop water collection.' },
+            { title: 'Clean the air filter and intake', detail: 'Turn the unit off and clean the filter as instructed. Keep the intake and outlet clear of walls, curtains, and furniture.', result: 'Restricted airflow can reduce moisture removal and cause icing.' }
+        ],
+        causes: ['Humidity target already reached', 'Room temperature below the unit’s operating range', 'Dirty filter or blocked airflow', 'Bucket full or incorrectly seated', 'Defrost, sensor, fan, or compressor fault'],
+        stopWhen: 'Unplug the unit if it leaks onto electrical components, repeatedly trips power, smells burnt, or has a damaged cord. Do not open refrigerant tubing or sealed panels.',
+        faqs: [
+            { question: 'Why is my dehumidifier running but not collecting water?', answer: 'The room may be too cool or already near the target humidity, or airflow may be restricted. Check the manual’s temperature range and clean the filter.' },
+            { question: 'How much water should a dehumidifier collect?', answer: 'Collection varies with room size, humidity, temperature, and the rated capacity. Compare performance under similar conditions rather than expecting a fixed daily amount.' }
+        ],
+        videoSearch: 'dehumidifier running not collecting water filter humidity setting manufacturer support',
+        relatedSearches: ['dehumidifier not pulling water', 'dehumidifier not working', 'dehumidifier bucket stays empty', 'dehumidifier icing up',
+],
+        updatedAt: '2026-12-08',
+    },
+    {
+        slug: 'garbage-disposal-not-working',
+        title: 'Garbage Disposal Not Working: Jam, Reset, and Power Checks',
+        appliance: 'Garbage disposal',
+        summary: 'Identify a silent, humming, or jammed disposal and learn which checks are safe without putting a hand inside the unit.',
+        intro: 'A disposal that is silent may have lost power or tripped its overload protector. A humming unit may be jammed. Never put a hand into the disposal, even when it appears switched off, and never reach through the drain opening to remove an object.',
+        quickAnswer: 'Turn the wall switch off. If the disposal hums, switch it off immediately to avoid motor damage. Disconnect power at the breaker or unplug it before using only the manufacturer-supplied jam-clearing tool from the designated access point. Never put your hand into the grinding chamber.',
+        checks: [
+            { title: 'Check the wall switch and power source', detail: 'Confirm the switch is off before inspecting. If the unit is plug-connected, check the outlet only from a dry location; do not touch wet electrical connections.', result: 'A tripped GFCI, breaker, or loose plug can cause a silent disposal.' },
+            { title: 'Use the reset button only as directed', detail: 'With the switch off, locate the external reset button described in the manual. Allow the motor to cool before resetting; do not repeatedly reset a unit that trips again.', result: 'An overload protector may have shut the motor down after a jam or overheating.' },
+            { title: 'Check for a jam using the specified tool', detail: 'Disconnect power at the breaker or unplug the unit. Use only the correct hex wrench or jam tool at the designated bottom access point, following the manual. Keep hands and tools out of the drain opening.', result: 'A jammed flywheel may be freed using the manufacturer’s external tool procedure.' }
+        ],
+        causes: ['Tripped GFCI or breaker', 'Overload protector activated', 'Foreign object or food waste jam', 'Worn motor or internal switch', 'Drain blockage downstream'],
+        stopWhen: 'Never place your hand inside the disposal. Stop if the unit leaks, has damaged wiring, repeatedly trips the breaker, or cannot be cleared with the manufacturer procedure. Call a plumber or electrician as appropriate.',
+        faqs: [
+            { question: 'Why does my garbage disposal hum but not spin?', answer: 'A jammed flywheel is a common cause. Turn it off immediately and follow the manual’s power-isolation and external jam-tool procedure.' },
+            { question: 'Can I use chemical drain cleaner in a garbage disposal?', answer: 'Do not use chemical drain cleaners unless the disposal and cleaner manufacturers explicitly approve them. They can damage components and create a hazard during service.' }
+        ],
+        videoSearch: 'garbage disposal humming jam reset button manufacturer instructions',
+        relatedSearches: ['garbage disposal humming not spinning', 'garbage disposal wont turn on', 'garbage disposal jammed', 'garbage disposal reset button'],
+        updatedAt: '2026-12-08'
+    }
+
 ];
 
 export function getRepairGuide(slug: string): RepairGuide | undefined {

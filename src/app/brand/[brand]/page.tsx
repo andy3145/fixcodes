@@ -63,8 +63,9 @@ export default async function BrandPage({ params }: PageProps) {
                     <nav className="text-xs font-bold text-slate-300" aria-label="Breadcrumb">
                         <Link href="/" className="hover:text-emerald-300">Home</Link> <span className="mx-2">/</span> {brandName}
                     </nav>
-                    <p className="mt-7 text-xs font-black uppercase tracking-[0.16em] text-emerald-300">Brand diagnostic hub</p>
-                    <h1 className="mt-2 text-4xl font-black tracking-[-0.04em] text-white sm:text-5xl">{brandName} appliance error codes</h1>
+                    <p className="mt-7 text-xs font-black uppercase tracking-[0.16em] text-emerald-300">Independent brand diagnostic hub</p>
+                    <h1 className="mt-2 text-4xl font-black tracking-[-0.045em] text-white sm:text-6xl">{brandName}</h1>
+                    <p className="mt-1 text-lg font-bold tracking-tight text-emerald-200 sm:text-xl">Appliance error codes &amp; repair guides</p>
                     <p className="mt-4 max-w-3xl text-base leading-7 text-slate-300">
                         Search {items.length} {brandName} diagnostic guides across {appliances.length} {appliances.length === 1 ? 'appliance type' : 'appliance types'}. Start with the appliance category or search the code or symptom directly.
                     </p>

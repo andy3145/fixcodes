@@ -18,12 +18,12 @@ const geistMono = Geist_Mono({
 });
 
 const siteDescription =
-    'Look up appliance error codes by brand, model, or symptom. Understand likely causes, follow safe troubleshooting steps, and verify replacement parts before ordering.';
+    'Troubleshooting and repair guides for home appliances and equipment. Look up error codes, understand common problems, and follow safe first checks for refrigerators, dishwashers, ovens, laundry, HVAC, water heaters, and more.';
 
 export const metadata: Metadata = {
     metadataBase: new URL('https://www.fixcodedb.com'),
     title: {
-        default: 'FixCodeDB | Appliance Error Codes & Troubleshooting Guides',
+        default: 'FixCodeDB | Appliance Repair & Home Equipment Troubleshooting',
         template: '%s | FixCodeDB',
     },
     description: siteDescription,
@@ -34,6 +34,14 @@ export const metadata: Metadata = {
         'appliance repair',
         'washer error codes',
         'dryer error codes',
+        'refrigerator troubleshooting',
+        'dishwasher troubleshooting',
+        'oven troubleshooting',
+        'air conditioner troubleshooting',
+        'furnace troubleshooting',
+        'water heater troubleshooting',
+        'garage door opener troubleshooting',
+        'vacuum cleaner troubleshooting',
         'refrigerator error codes',
         'dishwasher error codes',
         'appliance diagnostics',
