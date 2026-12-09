@@ -120,3 +120,55 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
         transition-duration: .01ms !important;
     }
 }
+
+
+/* Homepage section treatments: quiet texture and soft lighting to create
+   visual rhythm without competing with the content or affecting readability. */
+.home-section-pattern,
+.home-section-wash,
+.home-section-glow {
+    position: relative;
+    isolation: isolate;
+}
+.home-section-pattern::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .52;
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, .09), transparent 24rem),
+        radial-gradient(circle at 90% 78%, rgba(14, 165, 233, .07), transparent 27rem),
+        linear-gradient(rgba(148, 163, 184, .075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, .075) 1px, transparent 1px);
+    background-size: auto, auto, 42px 42px, 42px 42px;
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+.home-section-wash::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 8% 50%, rgba(16, 185, 129, .055), transparent 34rem),
+        radial-gradient(ellipse at 92% 45%, rgba(14, 165, 233, .045), transparent 32rem);
+}
+.home-section-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(16, 185, 129, .045), transparent 30rem),
+        radial-gradient(ellipse at 0% 100%, rgba(14, 165, 233, .035), transparent 28rem);
+}
+@media (prefers-reduced-motion: reduce) {
+    .home-section-pattern::before,
+    .home-section-wash::before,
+    .home-section-glow::before {
+        transition: none;
+    }
+}
