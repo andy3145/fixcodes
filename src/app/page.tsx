@@ -6,9 +6,9 @@ import { applianceHref, brandHref, codeHref, symptomHref } from '@/lib/slug';
 import { symptoms } from '@/lib/symptoms';
 
 export const metadata: Metadata = {
-    title: 'Appliance Error Code Diagnostics & Repair Guides',
+    title: 'Appliance Error Codes, Troubleshooting & Repair Guides',
     description:
-        'Search appliance error codes instantly. Find likely causes, symptoms, diagnostic steps, safety guidance, model-fit notes, and replacement parts for major appliance brands.',
+        'Look up appliance error codes by brand, model, or symptom. Understand what the code means, check common causes, follow safe troubleshooting steps, and verify parts before ordering.',
     alternates: { canonical: '/' },
 };
 
@@ -20,6 +20,17 @@ function countByAppliance(appliance: string): number {
     return canonicalCodes.filter((item) => item.appliance === appliance).length;
 }
 
+function applianceMark(appliance: string): string {
+    const value = appliance.toLowerCase();
+    if (value.includes('washer')) return 'W';
+    if (value.includes('dryer')) return 'D';
+    if (value.includes('refrigerator') || value.includes('freezer')) return 'R';
+    if (value.includes('dishwasher')) return 'DW';
+    if (value.includes('oven') || value.includes('range') || value.includes('cooktop')) return 'C';
+    if (value.includes('microwave')) return 'M';
+    return appliance.slice(0, 1).toUpperCase();
+}
+
 interface HomeProps {
     searchParams: Promise<{ q?: string | string[] }>;
 }
@@ -29,15 +40,19 @@ export default async function Home({ searchParams }: HomeProps) {
     const initialQuery = typeof params.q === 'string' ? params.q : '';
     const brands = getBrands();
     const appliances = getAppliances();
-    const popularGuides = canonicalCodes.slice(0, 6);
+    const featuredGuides = canonicalCodes.slice(0, 6);
 
     const websiteSchema = {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: 'FixCodeDB',
         url: 'https://www.fixcodedb.com',
-        description:
-            'Appliance error code diagnostics, troubleshooting guidance, and replacement part references.',
+        description: 'Appliance error code lookup, troubleshooting guidance, and repair references.',
+        potentialAction: {
+            '@type': 'SearchAction',
+            target: 'https://www.fixcodedb.com/?q={search_term_string}',
+            'query-input': 'required name=search_term_string',
+        },
         publisher: {
             '@type': 'Organization',
             name: 'FixCodeDB',
@@ -47,123 +62,102 @@ export default async function Home({ searchParams }: HomeProps) {
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-            />
-
-            <section className="relative overflow-hidden border-b border-slate-200 bg-white">
-                <div aria-hidden="true" className="soft-grid absolute inset-0 opacity-70" />
-                <div aria-hidden="true" className="absolute left-1/2 top-[-240px] h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-emerald-100/65 blur-3xl" />
-
-                <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-                    <div className="mx-auto max-w-4xl text-center">
-                        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/90 px-3.5 py-1.5 text-xs font-extrabold text-emerald-800 shadow-sm">
-                            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                            Find the fault. Know what to do next.
-                        </div>
-
-                        <h1 className="mt-6 text-balance text-4xl font-black tracking-[-0.045em] text-slate-950 sm:text-6xl lg:text-7xl">
-                            Appliance problems,
-                            <span className="block text-emerald-600">meet clear answers.</span>
-                        </h1>
-
-                        <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-                            Search a code or symptom. Get likely causes, safe checks, and a clearer repair path.
-                        </p>
-
-                        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-slate-600 sm:text-sm">
-                            <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 shadow-sm">
-                                {codes.length.toLocaleString()} error codes covered
-                            </span>
-                            <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 shadow-sm">
-                                {brands.length} brands
-                            </span>
-                            <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 shadow-sm">
-                                {appliances.length} appliance types
-                            </span>
-                            <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 shadow-sm">
-                                Model-aware part guidance
-                            </span>
-                        </div>
-                    </div>
-
-                    <div className="mx-auto mt-10 max-w-5xl">
-                        <CodeExplorer items={toSearchableCodes(canonicalCodes)} compact initialQuery={initialQuery} syncQueryToUrl />
-                    </div>
-                </div>
-            </section>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
 
             <main>
-                <section id="common-problems" className="scroll-mt-24 bg-white py-16 sm:py-20">
+                <section className="hub-hero">
+                    <div aria-hidden="true" className="soft-grid absolute inset-0 opacity-30" />
+                    <div aria-hidden="true" className="absolute -left-36 top-20 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
+                    <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 sm:pb-20 sm:pt-20 lg:px-8 lg:pb-24 lg:pt-24">
+                        <div className="mx-auto max-w-4xl text-center">
+                            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-white/[0.07] px-4 py-2 text-[11px] font-extrabold uppercase tracking-[.13em] text-emerald-200 shadow-sm backdrop-blur">
+                                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_0_4px_rgba(52,211,153,.12)]" />
+                                Your appliance repair starting point
+                            </div>
+
+                            <h1 className="mt-7 text-balance text-4xl font-black leading-[1.04] tracking-[-0.055em] text-white sm:text-6xl lg:text-[4.5rem]">
+                                Find the problem.
+                                <span className="block bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-200 bg-clip-text text-transparent">Fix it with confidence.</span>
+                            </h1>
+
+                            <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+                                Search an error code, appliance, brand, or symptom. Get clear explanations and practical next steps—without digging through confusing manuals.
+                            </p>
+                        </div>
+
+                        <div className="mx-auto mt-10 max-w-5xl rounded-[1.65rem] border border-white/15 bg-white/[0.97] p-2 shadow-[0_28px_90px_rgba(0,0,0,.28)] sm:mt-12 sm:p-3">
+                            <CodeExplorer items={toSearchableCodes(canonicalCodes)} compact initialQuery={initialQuery} syncQueryToUrl />
+                        </div>
+
+                        <div className="mx-auto mt-7 flex max-w-4xl flex-wrap items-center justify-center gap-x-7 gap-y-3 text-xs font-semibold text-slate-300">
+                            <span><strong className="text-white">{codes.length.toLocaleString()}</strong> error codes</span>
+                            <span className="hidden h-1 w-1 rounded-full bg-emerald-400 sm:block" />
+                            <span><strong className="text-white">{brands.length}</strong> brands</span>
+                            <span className="hidden h-1 w-1 rounded-full bg-emerald-400 sm:block" />
+                            <span><strong className="text-white">{appliances.length}</strong> appliance types</span>
+                            <span className="hidden h-1 w-1 rounded-full bg-emerald-400 sm:block" />
+                            <span>Model-aware part guidance</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section className="border-b border-slate-200 bg-white">
+                    <div className="mx-auto grid max-w-7xl gap-5 px-4 py-7 sm:grid-cols-3 sm:px-6 lg:px-8">
+                        <HowItWorks number="01" title="Find your code" text="Search the display code or describe what the appliance is doing." />
+                        <HowItWorks number="02" title="Understand the fault" text="Review likely causes and work through the checks in a sensible order." />
+                        <HowItWorks number="03" title="Choose your next step" text="Know when a part may be needed—and when it is safer to call a pro." />
+                    </div>
+                </section>
+
+                <section id="common-problems" className="scroll-mt-24 bg-[#f7f9fc] py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading
-                            eyebrow="No error code? No problem."
-                            title="Start with the symptom"
-                            description="Choose the symptom. We’ll help narrow it down."
+                            eyebrow="Start with what you notice"
+                            title="Troubleshoot by symptom"
+                            description="No error code? Choose the problem you’re seeing and explore the checks and related codes."
                         />
-                        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                            {symptoms.map((symptom) => (
-                                <Link
-                                    key={symptom.slug}
-                                    href={symptomHref(symptom.slug)}
-                                    className="group rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-0.5 hover:border-emerald-200 hover:bg-emerald-50 hover:shadow-md"
-                                >
-                                    <span className="text-xs font-black uppercase tracking-[0.12em] text-emerald-700">Troubleshoot</span>
-                                    <h3 className="mt-2 font-black leading-6 text-slate-950 group-hover:text-emerald-800">{symptom.shortTitle}</h3>
-                                    <p className="mt-2 line-clamp-3 text-xs leading-5 text-slate-500">{symptom.description}</p>
-                                    <p className="mt-4 text-xs font-black text-emerald-700">See likely codes →</p>
+                        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                            {symptoms.map((symptom, index) => (
+                                <Link key={symptom.slug} href={symptomHref(symptom.slug)} className="group flex min-h-44 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_3px_14px_rgba(15,23,42,.025)] transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_14px_35px_rgba(15,23,42,.08)]">
+                                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-sm font-black text-emerald-700 transition-colors group-hover:bg-emerald-600 group-hover:text-white">{String(index + 1).padStart(2, '0')}</span>
+                                    <h3 className="mt-4 text-sm font-extrabold leading-5 text-slate-900 group-hover:text-emerald-800">{symptom.shortTitle}</h3>
+                                    <p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-500">{symptom.description}</p>
+                                    <span className="mt-auto pt-4 text-xs font-extrabold text-emerald-700">Troubleshoot <span aria-hidden="true">→</span></span>
                                 </Link>
                             ))}
                         </div>
                     </div>
                 </section>
 
-                <section id="browse-appliances" className="scroll-mt-24 border-t border-slate-200 bg-white py-16 sm:py-20">
+                <section id="browse-appliances" className="scroll-mt-24 bg-white py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <SectionHeading
-                            eyebrow="Browse by appliance"
-                            title="Browse by appliance"
-                            description="Find codes and repair guides by appliance."
-                        />
-
+                        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                            <SectionHeading eyebrow="Explore the library" title="Choose your appliance" description="Go straight to error codes and troubleshooting guides for your appliance type." />
+                            <p className="pb-1 text-sm font-bold text-slate-400">{appliances.length} categories</p>
+                        </div>
                         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                             {appliances.map((appliance) => (
-                                <Link
-                                    key={appliance}
-                                    href={applianceHref(appliance)}
-                                    className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-0.5 hover:border-emerald-200 hover:bg-emerald-50/55 hover:shadow-md"
-                                >
-                                    <div>
-                                        <p className="font-black text-slate-950 group-hover:text-emerald-800">{appliance}</p>
-                                        <p className="mt-1 text-xs font-semibold text-slate-500">
-                                            {countByAppliance(appliance)} {countByAppliance(appliance) === 1 ? 'guide' : 'guides'}
-                                        </p>
-                                    </div>
-                                    <span className="text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-emerald-700" aria-hidden="true">→</span>
+                                <Link key={appliance} href={applianceHref(appliance)} className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-50/40 hover:shadow-lg hover:shadow-slate-900/5">
+                                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-sm font-black tracking-tight text-slate-700 transition-colors group-hover:bg-emerald-600 group-hover:text-white">{applianceMark(appliance)}</span>
+                                    <span className="min-w-0 flex-1">
+                                        <span className="block font-extrabold text-slate-900 group-hover:text-emerald-800">{appliance}</span>
+                                        <span className="mt-1 block text-xs font-semibold text-slate-500">{countByAppliance(appliance)} diagnostic {countByAppliance(appliance) === 1 ? 'guide' : 'guides'}</span>
+                                    </span>
+                                    <span className="text-lg text-slate-300 transition-all group-hover:translate-x-1 group-hover:text-emerald-700" aria-hidden="true">→</span>
                                 </Link>
                             ))}
                         </div>
                     </div>
                 </section>
 
-                <section id="browse-brands" className="scroll-mt-24 border-y border-slate-200 bg-slate-50 py-16 sm:py-20">
+                <section id="browse-brands" className="scroll-mt-24 border-y border-slate-200 bg-[#f7f9fc] py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <SectionHeading
-                            eyebrow="Browse by brand"
-                            title="Browse by brand"
-                            description="Choose a manufacturer to explore its codes."
-                        />
-
-                        <div className="mt-8 flex flex-wrap gap-2.5">
+                        <SectionHeading eyebrow="Find your manufacturer" title="Browse appliance brands" description="Choose a brand to narrow the library to its available appliance codes and repair guides." />
+                        <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                             {brands.map((brand) => (
-                                <Link
-                                    key={brand}
-                                    href={brandHref(brand)}
-                                    className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-extrabold text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:text-emerald-800 hover:shadow-md"
-                                >
-                                    {brand}
-                                    <span className="ml-2 text-xs font-semibold text-slate-400">{countByBrand(brand)}</span>
+                                <Link key={brand} href={brandHref(brand)} className="group flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-extrabold text-slate-700 shadow-[0_2px_8px_rgba(15,23,42,.025)] transition-all hover:border-emerald-300 hover:text-emerald-800 hover:shadow-md">
+                                    <span className="truncate">{brand}</span>
+                                    <span className="shrink-0 text-[10px] font-bold text-slate-400 group-hover:text-emerald-700">{countByBrand(brand)}</span>
                                 </Link>
                             ))}
                         </div>
@@ -172,63 +166,57 @@ export default async function Home({ searchParams }: HomeProps) {
 
                 <section className="bg-white py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <div className="grid overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 shadow-xl lg:grid-cols-[1.1fr_0.9fr]">
+                        <div className="overflow-hidden rounded-[1.75rem] bg-[#101e32] shadow-[0_24px_65px_rgba(15,23,42,.15)] lg:grid lg:grid-cols-[1.05fr_.95fr]">
                             <div className="p-7 sm:p-10 lg:p-12">
-                                <p className="text-xs font-black uppercase tracking-[0.16em] text-emerald-400">Before ordering a part</p>
-                                <h2 className="mt-3 max-w-xl text-3xl font-black tracking-[-0.035em] text-white sm:text-4xl">
-                                    Check the model before you buy.
-                                </h2>
-                                <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-                                    Parts can vary by model. Find your full model number before ordering.
-                                </p>
-                                <Link
-                                    href="/model-number"
-                                    className="mt-7 inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-black text-slate-950 transition-all hover:-translate-y-0.5 hover:bg-emerald-400"
-                                >
-                                    Find my model number <span aria-hidden="true">→</span>
+                                <p className="section-kicker eyebrow-light">A quick check that saves headaches</p>
+                                <h2 className="mt-4 max-w-xl text-3xl font-black tracking-[-.04em] text-white sm:text-4xl">Confirm the model before ordering a part.</h2>
+                                <p className="mt-4 max-w-lg text-sm leading-7 text-slate-300">The same error code can point to different components across model families. Use the full model number to verify fit before you buy.</p>
+                                <Link href="/model-number" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-950/20 transition-all hover:-translate-y-0.5 hover:bg-emerald-300">
+                                    Find your model number <span aria-hidden="true">→</span>
                                 </Link>
                             </div>
-                            <div className="soft-grid flex min-h-64 items-center justify-center border-t border-slate-800 bg-slate-900 p-8 lg:border-l lg:border-t-0">
-                                <div className="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-950/80 p-5 shadow-2xl">
-                                    <p className="text-[11px] font-black uppercase tracking-[0.15em] text-slate-500">Example appliance label</p>
-                                    <div className="mt-4 space-y-3 font-mono text-sm">
+                            <div className="soft-grid flex min-h-64 items-center justify-center border-t border-white/10 bg-gradient-to-br from-slate-800 to-teal-950 p-8 lg:border-l lg:border-t-0">
+                                <div className="w-full max-w-sm rounded-2xl border border-white/15 bg-slate-950/80 p-5 shadow-2xl backdrop-blur">
+                                    <div className="flex items-center justify-between">
+                                        <p className="text-[10px] font-black uppercase tracking-[.17em] text-slate-400">Example rating plate</p>
+                                        <span className="rounded-full bg-emerald-400/10 px-2 py-1 text-[9px] font-extrabold uppercase tracking-wider text-emerald-300">Model ID</span>
+                                    </div>
+                                    <div className="mt-5 space-y-3 font-mono text-sm">
                                         <LabelRow label="MODEL" value="WM4000HWA" />
                                         <LabelRow label="SERIAL" value="••••••••••" />
                                         <LabelRow label="TYPE" value="Washer" />
                                     </div>
-                                    <div className="mt-5 rounded-xl border border-emerald-800 bg-emerald-950/50 p-3 text-xs leading-5 text-emerald-300">
-                                        Use the complete model value, including letters and suffixes when shown.
-                                    </div>
+                                    <p className="mt-5 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-3 text-xs leading-5 text-emerald-200">Include every letter and number shown on the model label.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <section className="border-t border-slate-200 bg-slate-50 py-16 sm:py-20">
+                <section className="border-t border-slate-200 bg-[#f7f9fc] py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <SectionHeading
-                            eyebrow="Popular error codes"
-                            title="Jump into the diagnostic library"
-                            description="Open a guide to see what the code means and what to check first."
-                        />
+                        <SectionHeading eyebrow="Explore the database" title="Appliance error code guides" description="Open a diagnostic guide for the code on your display. Each guide covers what it means, likely causes, checks, safety notes, and part-fit considerations." />
                         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                            {popularGuides.map((item) => (
-                                <Link
-                                    key={item.id}
-                                    href={codeHref(item.brand, item.appliance, item.code)}
-                                    className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
-                                >
+                            {featuredGuides.map((item) => (
+                                <Link key={item.id} href={codeHref(item.brand, item.appliance, item.code)} className="group rounded-2xl border border-slate-200 bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl hover:shadow-slate-900/5">
                                     <div className="flex items-center justify-between gap-3">
-                                        <span className="rounded-md bg-slate-100 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-slate-700">{item.brand}</span>
+                                        <span className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-800">{item.brand}</span>
                                         <span className="text-xs font-bold text-slate-400">{item.appliance}</span>
                                     </div>
-                                    <h3 className="mt-4 text-xl font-black text-slate-950 group-hover:text-emerald-700">Code {item.code}</h3>
-                                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-500">{item.description}</p>
-                                    <p className="mt-4 text-xs font-black text-emerald-700">Open diagnostic guide →</p>
+                                    <h3 className="mt-4 text-xl font-black tracking-tight text-slate-950 group-hover:text-emerald-700">Code {item.code}</h3>
+                                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-500">{item.description}</p>
+                                    <span className="mt-4 inline-flex items-center gap-2 text-xs font-extrabold text-emerald-700">View diagnosis <span aria-hidden="true">→</span></span>
                                 </Link>
                             ))}
                         </div>
+                    </div>
+                </section>
+
+                <section className="bg-white py-14">
+                    <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+                        <h2 className="text-2xl font-black tracking-tight text-slate-950">A clearer place to start when an appliance stops working.</h2>
+                        <p className="mx-auto mt-3 max-w-3xl text-sm leading-7 text-slate-600">FixCodeDB brings error-code lookup, symptom-based troubleshooting, appliance and brand directories, model-number help, and repair-safety guidance together in one searchable reference.</p>
+                        <Link href="/#diagnostic-search" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-sm font-extrabold text-white transition-colors hover:bg-emerald-700">Search FixCodeDB <span aria-hidden="true">→</span></Link>
                     </div>
                 </section>
             </main>
@@ -236,29 +224,23 @@ export default async function Home({ searchParams }: HomeProps) {
     );
 }
 
-function FeatureCard({ number, title, text }: { number: string; title: string; text: string }) {
+function HowItWorks({ number, title, text }: { number: string; title: string; text: string }) {
     return (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <span className="text-xs font-black tracking-widest text-emerald-700">{number}</span>
-            <h2 className="mt-3 text-lg font-black tracking-tight text-slate-950">{title}</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-500">{text}</p>
+        <div className="flex gap-4 px-1 sm:px-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-xs font-black text-emerald-800">{number}</span>
+            <div>
+                <h2 className="text-sm font-extrabold text-slate-900">{title}</h2>
+                <p className="mt-1 text-xs leading-5 text-slate-500">{text}</p>
+            </div>
         </div>
     );
 }
 
-function SectionHeading({
-    eyebrow,
-    title,
-    description,
-}: {
-    eyebrow: string;
-    title: string;
-    description: string;
-}) {
+function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
     return (
         <div className="max-w-2xl">
-            <p className="text-xs font-black uppercase tracking-[0.16em] text-emerald-700">{eyebrow}</p>
-            <h2 className="mt-2 text-3xl font-black tracking-[-0.03em] text-slate-950 sm:text-4xl">{title}</h2>
+            <p className="section-kicker">{eyebrow}</p>
+            <h2 className="mt-2 text-3xl font-black tracking-[-.04em] text-slate-950 sm:text-4xl">{title}</h2>
             <p className="mt-3 text-sm leading-7 text-slate-500 sm:text-base">{description}</p>
         </div>
     );
