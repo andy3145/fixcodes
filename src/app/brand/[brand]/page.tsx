@@ -5,6 +5,8 @@ import CodeExplorer from '@/components/CodeExplorer';
 import { codesForBrand, findBrand, getBrands, toSearchableCodes } from '@/lib/codes';
 import { brandApplianceHref, brandHref, slugify } from '@/lib/slug';
 
+const MIN_GUIDES_FOR_INDEX = 8;
+
 interface PageProps {
     params: Promise<{ brand: string }>;
 }
@@ -19,12 +21,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!brandName) return { title: 'Brand Not Found', robots: { index: false, follow: true } };
 
     const itemCount = codesForBrand(brandName).length;
+    const isThinPage = itemCount < MIN_GUIDES_FOR_INDEX;
     const title = `${brandName} Appliance Error Codes & Repair Guides`;
     const description = `Browse ${itemCount} ${brandName} appliance error code guides with meanings, likely causes, symptoms, diagnostic steps, safety guidance, and replacement part references.`;
 
     return {
         title,
         description,
+        robots: isThinPage
+            ? { index: false, follow: true }
+            : { index: true, follow: true },
         alternates: { canonical: brandHref(brandName) },
         openGraph: { title, description, url: brandHref(brandName), siteName: 'FixCodeDB', type: 'website' },
     };
