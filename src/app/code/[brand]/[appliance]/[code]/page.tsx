@@ -141,7 +141,7 @@ export default async function ErrorCodePage({ params }: PageProps) {
                         <div className="max-w-4xl">
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="rounded-lg border border-emerald-300/25 bg-emerald-300/10 px-3 py-1 text-xs font-black uppercase tracking-[0.08em] text-emerald-200">{item.brand}</span>
-                                <span className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-300">{item.appliance}</span>
+                                <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold text-slate-200">{item.appliance}</span>
                                 <span className="rounded-lg border border-white/15 bg-slate-950/30 px-3 py-1 font-mono text-xs font-black uppercase text-white">Code {item.code}</span>
                             </div>
                             <h1 className="mt-5 text-balance text-3xl font-black tracking-[-0.035em] text-white sm:text-5xl">{item.title}</h1>
