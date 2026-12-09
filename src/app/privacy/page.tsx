@@ -13,7 +13,7 @@ export default function PrivacyPage() {
             <article className="surface-card mx-auto max-w-3xl px-6 py-8 sm:px-9 sm:py-10">
                 <p className="text-xs font-black uppercase tracking-[0.16em] text-emerald-700">Legal</p>
                 <h1 className="mt-2 text-3xl font-black tracking-[-0.03em] text-slate-950">Privacy Policy</h1>
-                <p className="mt-3 text-sm text-slate-500">Last updated: December 8, 2026</p>
+                <p className="mt-3 text-sm text-slate-500">Last updated: December 9, 2026</p>
 
                 <div className="mt-8 space-y-7 text-sm leading-7 text-slate-600">
                     <PolicySection title="Overview">
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
 
                     <PolicySection title="Photo lookup and AI image analysis">
                         If you choose to use photo lookup, the image you select is resized and re-encoded in your browser as a JPEG before upload. This normally removes embedded photo metadata such as GPS/EXIF data. The image is sent to FixCodeDB's server and then to OpenAI's API to read visible appliance details, such as an error code, brand, or model number. Do not upload photos containing faces, personal documents, addresses, or other private information.
-                        {' '}FixCodeDB does not intentionally save uploaded photos to a permanent image library, display them publicly, or share them with advertising partners. The image is processed to return the lookup result and is not retained by FixCodeDB after the request completes. We use the OpenAI Responses API with response storage disabled. OpenAI processes API inputs under its API data policies; standard abuse-monitoring and safety controls may still apply. API data is not used to train OpenAI models by default unless the API customer opts in. See{' '}
+                        {' '}FixCodeDB does not intentionally save uploaded photos to a permanent image library, display them publicly, or send the uploaded image or extracted label text to advertising partners. The image is processed to return the lookup result and is not retained by FixCodeDB after the request completes. We use the OpenAI Responses API with response storage disabled. OpenAI processes API inputs under its API data policies; standard abuse-monitoring and safety controls may still apply. API data is not used to train OpenAI models by default unless the API customer opts in. See{' '}
                         <a href="https://platform.openai.com/docs/guides/your-data" target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-700 underline hover:text-emerald-800">OpenAI API data controls</a>.
                         {' '}Image recognition can be inaccurate. The results are informational suggestions, not a confirmed diagnosis or a substitute for manufacturer instructions or qualified repair service.
                     </PolicySection>
