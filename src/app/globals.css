@@ -168,10 +168,10 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* Keep the current Tailwind class names working while shifting every accent
    to one palette. Dark-background accent text uses lighter orange for contrast. */
+[class*="text-emerald-"] { color: #b45309 !important; }
 [class*="text-emerald-200"] { color: #fed7aa !important; }
 [class*="text-emerald-300"] { color: #fdba74 !important; }
 [class*="text-emerald-400"] { color: #fb923c !important; }
-[class*="text-emerald-"] { color: #b45309 !important; }
 
 [class*="bg-emerald-50"], [class*="bg-emerald-100"] { background-color: #fff7ed !important; }
 [class*="bg-emerald-200"] { background-color: #fed7aa !important; }
