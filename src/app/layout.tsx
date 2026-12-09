@@ -46,7 +46,7 @@ export const metadata: Metadata = {
         type: 'website',
         url: '/',
         siteName: 'FixCodeDB',
-        title: 'FixCodeDB | Appliance Error Codes & Repair Help & Repair Guides',
+        title: 'FixCodeDB | Appliance Error Codes & Troubleshooting Guides',
         description: siteDescription,
     },
     twitter: {
