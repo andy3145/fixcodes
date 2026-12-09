@@ -9,6 +9,7 @@ export interface GuideCardItem {
     description: string;
     href: string;
     kind: 'Symptom guide' | 'Repair guide';
+    searchTerms?: string[];
 }
 
 export default function GuideExplorer({ items }: { items: GuideCardItem[] }) {
@@ -22,7 +23,7 @@ export default function GuideExplorer({ items }: { items: GuideCardItem[] }) {
         const normalized = query.trim().toLowerCase();
         return items.filter((item) => {
             const matchesAppliance = appliance === 'All appliances' || item.appliance === appliance;
-            const haystack = `${item.title} ${item.appliance} ${item.description}`.toLowerCase();
+            const haystack = `${item.title} ${item.appliance} ${item.description} ${(item.searchTerms ?? []).join(' ')}`.toLowerCase();
             return matchesAppliance && (!normalized || haystack.includes(normalized));
         });
     }, [items, query, appliance]);
