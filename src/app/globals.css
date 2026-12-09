@@ -172,3 +172,80 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
         transition: none;
     }
 }
+
+
+/* FixCodeDB high-contrast blue accent system.
+   Replace low-contrast green-on-white accents with accessible blue tones while
+   retaining the existing dark navy surfaces and familiar logo gradient. */
+:root {
+    --brand: #1d4ed8;
+    --brand-dark: #1e40af;
+    --line: #dbe4f0;
+}
+
+.nav-link:hover, .nav-link:focus-visible {
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.section-kicker { color: #1d4ed8; }
+::selection { background: #bfdbfe; color: #172554; }
+
+/* Text accents: darker blue on white for readable labels and links. */
+[class*="text-emerald-"]:not([class*="text-emerald-200"]):not([class*="text-emerald-300"]):not([class*="text-emerald-400"]) {
+    color: #1d4ed8 !important;
+}
+[class*="text-emerald-200"] { color: #bfdbfe !important; }
+[class*="text-emerald-300"] { color: #93c5fd !important; }
+[class*="text-emerald-400"] { color: #60a5fa !important; }
+
+/* Light accent surfaces and borders. */
+[class*="bg-emerald-50"], [class*="bg-emerald-100"] {
+    background-color: #eff6ff !important;
+}
+[class*="bg-emerald-200"] { background-color: #dbeafe !important; }
+[class*="border-emerald-"] { border-color: #bfdbfe !important; }
+
+/* Primary green buttons become saturated blue with clear white text. */
+[class*="bg-emerald-500"], [class*="bg-emerald-600"] {
+    background-color: #1d4ed8 !important;
+}
+[class*="bg-emerald-700"], [class*="bg-emerald-800"] {
+    background-color: #1e40af !important;
+}
+[class*="hover:bg-emerald-"]:hover {
+    background-color: #1e40af !important;
+}
+[class*="hover:text-emerald-"]:hover {
+    color: #1e40af !important;
+}
+.group:hover [class*="group-hover:bg-emerald-"] {
+    background-color: #1d4ed8 !important;
+}
+.group:hover [class*="group-hover:text-emerald-"] {
+    color: #1e40af !important;
+}
+[class*="focus:border-emerald-"]:focus {
+    border-color: #2563eb !important;
+}
+[class*="focus:ring-emerald-"]:focus {
+    --tw-ring-color: rgb(37 99 235 / .16) !important;
+}
+[class*="focus-visible:outline-emerald-"]:focus-visible {
+    outline-color: #2563eb !important;
+}
+
+/* Update green-tinted decorative gradients without changing the navy layout. */
+[class*="from-emerald-"] {
+    --tw-gradient-from: #2563eb var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: rgb(37 99 235 / 0) var(--tw-gradient-to-position) !important;
+}
+[class*="via-teal-"] { --tw-gradient-via: #60a5fa var(--tw-gradient-via-position) !important; }
+[class*="to-teal-"] { --tw-gradient-to: #1e40af var(--tw-gradient-to-position) !important; }
+[class*="to-cyan-"] { --tw-gradient-to: #bae6fd var(--tw-gradient-to-position) !important; }
+
+.hub-hero {
+    background:
+        radial-gradient(ellipse at 82% 0%, rgba(59, 130, 246, .24), transparent 38%),
+        linear-gradient(125deg, #0b1729 0%, #12253a 58%, #173b63 100%);
+}
