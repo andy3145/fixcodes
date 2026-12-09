@@ -115,7 +115,7 @@ export default async function GuidesPage({ searchParams }: { searchParams: Promi
                     <p className="section-kicker">Search all topics</p>
                     <h2 id="all-guides-heading" className="mt-1 text-xl font-black tracking-tight text-slate-950 sm:text-2xl">Find a specific problem or appliance</h2>
                     <p className="mt-2 mb-4 max-w-2xl text-sm leading-6 text-slate-600">Search by appliance, symptom, or the way you would describe the problem. You can narrow the results by appliance type.</p>
-                    <GuideExplorer items={items} initialQuery={initialQuery} />
+                    <GuideExplorer key={initialQuery} items={items} initialQuery={initialQuery} />
                 </section>
 
                 <section className="mt-9 rounded-xl border border-amber-200 bg-amber-50 p-5">
