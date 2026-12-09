@@ -6,13 +6,13 @@ export default function SiteFooter() {
             <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.45fr_1fr_1fr_1fr] lg:px-8">
                 <div>
                     <Link href="/" className="inline-flex items-center gap-3 text-xl font-black tracking-tight text-white">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-400 to-blue-700 text-base text-slate-950">F</span>
-                        <span>FixCode<span className="text-blue-300">DB</span></span>
+                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-300 to-orange-600 text-base text-white">F</span>
+                        <span>FixCode<span className="text-orange-300">DB</span></span>
                     </Link>
                     <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">
                         Understand appliance error codes, troubleshoot common problems, and make more informed repair decisions.
                     </p>
-                    <Link href="/#diagnostic-search" className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-blue-300 transition-colors hover:text-white">
+                    <Link href="/#diagnostic-search" className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-blue-300 transition-colors hover:text-orange-100">
                         Search the diagnostic library <span aria-hidden="true">→</span>
                     </Link>
                 </div>
