@@ -6,6 +6,7 @@ import { codesForBrand, findBrand, getBrands, toSearchableCodes } from '@/lib/co
 import { brandApplianceHref, brandHref, slugify } from '@/lib/slug';
 
 const MIN_GUIDES_FOR_INDEX = 8;
+const SITE_URL = 'https://www.fixcodedb.com';
 
 interface PageProps {
     params: Promise<{ brand: string }>;
@@ -44,8 +45,19 @@ export default async function BrandPage({ params }: PageProps) {
     const items = codesForBrand(brandName);
     const appliances = Array.from(new Set(items.map((item) => item.appliance))).sort((a, b) => a.localeCompare(b));
 
+    const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: brandName, item: `${SITE_URL}${brandHref(brandName)}` },
+        ],
+    };
+
     return (
-        <main>
+        <>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+            <main>
             <section className="hub-hero">
                 <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
                     <nav className="text-xs font-bold text-slate-300" aria-label="Breadcrumb">
@@ -88,6 +100,7 @@ export default async function BrandPage({ params }: PageProps) {
                     <CodeExplorer items={toSearchableCodes(items)} initialBrand={brandName} />
                 </div>
             </section>
-        </main>
+            </main>
+        </>
     );
 }
