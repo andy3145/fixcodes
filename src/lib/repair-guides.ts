@@ -11,6 +11,7 @@ export interface RepairGuide {
     faqs: { question: string; answer: string }[];
     videoSearch: string;
     relatedSearches: string[];
+    updatedAt?: string;
 }
 
 export const repairGuides: RepairGuide[] = [
@@ -189,6 +190,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'microwave runs but does not heat manufacturer support safety',
         relatedSearches: ['microwave running but not heating', 'microwave turns on but food stays cold', 'microwave demo mode'],
+        updatedAt: '2026-12-09',
     },
     {
         slug: 'gas-stove-burner-wont-light',
@@ -300,6 +302,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'air conditioner not cooling thermostat filter airflow official HVAC manufacturer support',
         relatedSearches: ['AC running but not cooling', 'air conditioner blowing warm air', 'central AC not cooling house'],
+        updatedAt: '2026-12-09',
     },
     {
         slug: 'furnace-not-heating',
@@ -322,6 +325,7 @@ export const repairGuides: RepairGuide[] = [
         ],
         videoSearch: 'furnace not heating thermostat filter troubleshooting official manufacturer support',
         relatedSearches: ['furnace blowing cold air', 'heater not turning on', 'gas furnace starts then shuts off'],
+        updatedAt: '2026-12-09',
     },
     {
         slug: 'garbage-disposal-humming',
@@ -387,7 +391,8 @@ export const repairGuides: RepairGuide[] = [
             { question: 'How long should a refrigerator take to make ice?', answer: 'Recovery time varies by model, temperature, and how often the door is opened. Consult the owner manual for the expected first harvest after installation or service.' }
         ],
         videoSearch: 'refrigerator ice maker not making ice manufacturer support troubleshooting',
-        relatedSearches: ['fridge ice maker stopped making ice', 'refrigerator not producing ice', 'ice maker no water', 'ice maker not filling']
+        relatedSearches: ['fridge ice maker stopped making ice', 'refrigerator not producing ice', 'ice maker no water', 'ice maker not filling',
+        updatedAt: '2026-12-09']
     },
     {
         slug: 'dishwasher-smells-bad',
@@ -408,7 +413,8 @@ export const repairGuides: RepairGuide[] = [
             { question: 'Why does my dishwasher smell like sewage?', answer: 'A drain connection, air gap, or plumbing trap issue may allow odors to enter. If filter cleaning does not resolve it, have the drain installation checked.' }
         ],
         videoSearch: 'dishwasher smells bad clean filter drain hose manufacturer support',
-        relatedSearches: ['dishwasher smells like rotten eggs', 'dishwasher smells sour', 'dishwasher stinks after wash', 'dishwasher odor standing water']
+        relatedSearches: ['dishwasher smells like rotten eggs', 'dishwasher smells sour', 'dishwasher stinks after wash', 'dishwasher odor standing water',
+        updatedAt: '2026-12-09']
     },
     {
         slug: 'oven-not-heating',
@@ -429,7 +435,8 @@ export const repairGuides: RepairGuide[] = [
             { question: 'Why does my oven take so long to preheat?', answer: 'A door seal issue, incorrect rack or cookware setup, weak heating component, or sensor problem may affect preheat. Compare performance with the model manual and avoid repeatedly changing calibration without diagnosis.' }
         ],
         videoSearch: 'oven not heating electric gas manufacturer support troubleshooting',
-        relatedSearches: ['electric oven not heating up', 'gas oven not igniting', 'oven takes too long to preheat', 'oven not reaching temperature']
+        relatedSearches: ['electric oven not heating up', 'gas oven not igniting', 'oven takes too long to preheat', 'oven not reaching temperature',
+        updatedAt: '2026-12-09']
     },
     {
         slug: 'microwave-not-heating',
@@ -513,7 +520,8 @@ export const repairGuides: RepairGuide[] = [
             { question: 'Should I drain my water heater to fix no hot water?', answer: 'Draining is a maintenance procedure that varies by model and can involve hot water and pressure hazards. Follow the manufacturer schedule or use a qualified professional.' }
         ],
         videoSearch: 'water heater no hot water electric gas manufacturer troubleshooting',
-        relatedSearches: ['no hot water in house', 'water heater not heating', 'hot water runs out quickly', 'electric water heater no hot water']
+        relatedSearches: ['no hot water in house', 'water heater not heating', 'hot water runs out quickly', 'electric water heater no hot water',
+        updatedAt: '2026-12-09']
     },
     {
         slug: 'garage-door-opener-not-working',
@@ -534,7 +542,8 @@ export const repairGuides: RepairGuide[] = [
             { question: 'Can I open a garage door with a broken spring?', answer: 'Do not attempt to lift or operate it. A broken spring can make the door extremely heavy and unsafe.' }
         ],
         videoSearch: 'garage door opener remote safety sensors troubleshooting manufacturer',
-        relatedSearches: ['garage door opener not responding', 'garage door will not close', 'garage door reverses when closing', 'garage door remote not working']
+        relatedSearches: ['garage door opener not responding', 'garage door will not close', 'garage door reverses when closing', 'garage door remote not working',
+        updatedAt: '2026-12-09']
     },
     {
         slug: 'vacuum-cleaner-lost-suction',
@@ -555,7 +564,8 @@ export const repairGuides: RepairGuide[] = [
             { question: 'Can I wash my vacuum filter?', answer: 'Only if the manufacturer identifies it as washable. Some filters must be replaced, and washable filters must dry completely before use.' }
         ],
         videoSearch: 'vacuum cleaner low suction clean filter hose manufacturer support',
-        relatedSearches: ['vacuum has no suction', 'vacuum cleaner weak suction', 'vacuum losing suction', 'vacuum brush not spinning']
+        relatedSearches: ['vacuum has no suction', 'vacuum cleaner weak suction', 'vacuum losing suction', 'vacuum brush not spinning',
+        updatedAt: '2026-12-09']
     },
     {
         slug: 'coffee-maker-not-brewing',
@@ -576,7 +586,8 @@ export const repairGuides: RepairGuide[] = [
             { question: 'Can I descale every coffee maker with vinegar?', answer: 'No. Some manufacturers warn against vinegar or require a specific descaling solution. Follow the instructions for your exact model.' }
         ],
         videoSearch: 'coffee maker not brewing descaling manufacturer support',
-        relatedSearches: ['coffee machine not dispensing water', 'keurig not brewing', 'espresso machine no water flow', 'coffee maker clogged']
+        relatedSearches: ['coffee machine not dispensing water', 'keurig not brewing', 'espresso machine no water flow', 'coffee maker clogged',
+        updatedAt: '2026-12-09']
     },
     {
         slug: 'air-fryer-not-turning-on',
@@ -597,7 +608,8 @@ export const repairGuides: RepairGuide[] = [
             { question: 'Can I reset an air fryer?', answer: 'Some models have a reset or power-cycle procedure, while others do not. Use only the manufacturer instructions and stop if the appliance trips power or overheats.' }
         ],
         videoSearch: 'air fryer not turning on basket drawer interlock manufacturer troubleshooting',
-        relatedSearches: ['air fryer wont turn on', 'air fryer display not working', 'air fryer not heating', 'air fryer basket not detected']
+        relatedSearches: ['air fryer wont turn on', 'air fryer display not working', 'air fryer not heating', 'air fryer basket not detected',
+        updatedAt: '2026-12-09']
     },
     {
         slug: 'sump-pump-not-working',
@@ -618,7 +630,8 @@ export const repairGuides: RepairGuide[] = [
             { question: 'Can I pour water into the sump pit to test the pump?', answer: 'Only follow the manufacturer's test procedure and only if the area is dry and electrically safe. Never perform a test while standing in water or if wiring is damaged.' }
         ],
         videoSearch: 'sump pump not working float switch discharge line manufacturer troubleshooting',
-        relatedSearches: ['sump pump not turning on', 'sump pump running but not pumping', 'sump pit water rising', 'sump pump float stuck']
+        relatedSearches: ['sump pump not turning on', 'sump pump running but not pumping', 'sump pit water rising', 'sump pump float stuck',
+        updatedAt: '2026-12-09']
     },
     {
         slug: 'dehumidifier-not-collecting-water',
@@ -639,7 +652,8 @@ export const repairGuides: RepairGuide[] = [
             { question: 'How much water should a dehumidifier collect?', answer: 'Collection varies with room size, humidity, temperature, and the rated capacity. Compare performance under similar conditions rather than expecting a fixed daily amount.' }
         ],
         videoSearch: 'dehumidifier running not collecting water filter humidity setting manufacturer support',
-        relatedSearches: ['dehumidifier not pulling water', 'dehumidifier not working', 'dehumidifier bucket stays empty', 'dehumidifier icing up']
+        relatedSearches: ['dehumidifier not pulling water', 'dehumidifier not working', 'dehumidifier bucket stays empty', 'dehumidifier icing up',
+        updatedAt: '2026-12-09']
     },
     {
         slug: 'garbage-disposal-not-working',
@@ -660,7 +674,8 @@ export const repairGuides: RepairGuide[] = [
             { question: 'Can I use chemical drain cleaner in a garbage disposal?', answer: 'Do not use chemical drain cleaners unless the disposal and cleaner manufacturers explicitly approve them. They can damage components and create a hazard during service.' }
         ],
         videoSearch: 'garbage disposal humming jam reset button manufacturer instructions',
-        relatedSearches: ['garbage disposal humming not spinning', 'garbage disposal wont turn on', 'garbage disposal jammed', 'garbage disposal reset button']
+        relatedSearches: ['garbage disposal humming not spinning', 'garbage disposal wont turn on', 'garbage disposal jammed', 'garbage disposal reset button'],
+        updatedAt: '2026-12-09'
     }
 
 ];
