@@ -135,8 +135,29 @@ export default function PhotoLookup() {
                                 </div>
                             ) : (
                                 <button type="button" onClick={() => inputRef.current?.click()} className="mt-6 flex min-h-52 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-white px-5 py-8 text-center transition hover:border-emerald-500 hover:bg-emerald-50/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
-                                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700"><Icon name="camera" /></span>
-                                    <span className="mt-4 text-sm font-black text-slate-900">Take a photo or choose a file</span>
+                                    <svg viewBox="0 0 260 150" role="img" aria-label="Illustration of a washing machine and a model label being scanned" className="mb-1 h-28 w-60 max-w-full">
+                                        <defs>
+                                            <linearGradient id="washerBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#dbe7e5" /></linearGradient>
+                                            <linearGradient id="washerGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e0f2fe" /><stop offset="1" stopColor="#94a3b8" /></linearGradient>
+                                        </defs>
+                                        <ellipse cx="112" cy="137" rx="74" ry="7" fill="#cbd5e1" opacity=".55" />
+                                        <rect x="62" y="10" width="101" height="122" rx="13" fill="url(#washerBody)" stroke="#94a3b8" strokeWidth="2" />
+                                        <rect x="73" y="21" width="79" height="22" rx="6" fill="#15283b" />
+                                        <rect x="81" y="28" width="26" height="7" rx="2" fill="#34d399" />
+                                        <circle cx="137" cy="32" r="5" fill="#64748b" />
+                                        <circle cx="112" cy="88" r="34" fill="#b8c8d2" stroke="#64748b" strokeWidth="3" />
+                                        <circle cx="112" cy="88" r="26" fill="url(#washerGlass)" stroke="#f8fafc" strokeWidth="3" />
+                                        <path d="M92 94c8-15 23-20 39-12 5 3 8 7 10 12-6 13-17 20-30 19-9-1-16-8-19-19Z" fill="#d1fae5" opacity=".85" />
+                                        <path d="M94 73c10-9 23-11 34-5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".9" />
+                                        <rect x="178" y="40" width="57" height="71" rx="8" fill="#fff" stroke="#cbd5e1" strokeWidth="2" transform="rotate(5 178 40)" />
+                                        <rect x="187" y="54" width="38" height="7" rx="2" fill="#0f766e" opacity=".9" transform="rotate(5 187 54)" />
+                                        <path d="M187 70h35M187 79h29M187 88h33" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" />
+                                        <path d="M38 36V21h16M184 21h16v15M38 111v15h16M200 111v15h-16" fill="none" stroke="#10b981" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                                        <path d="M49 68h12M49 78h8" stroke="#10b981" strokeWidth="2.5" strokeLinecap="round" />
+                                        <circle cx="216" cy="28" r="4" fill="#34d399" />
+                                    </svg>
+                                    <span className="mt-1 flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700"><Icon name="camera" /></span>
+                                    <span className="mt-3 text-sm font-black text-slate-900">Take a photo or choose a file</span>
                                     <span className="mt-1 text-xs text-slate-500">On a phone, your camera can open automatically.</span>
                                 </button>
                             )}
