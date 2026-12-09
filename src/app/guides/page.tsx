@@ -88,6 +88,21 @@ export default async function GuidesPage({ searchParams }: { searchParams: Promi
                     </div>
                 </section>
 
+                <section className="mt-10 grid gap-4 md:grid-cols-2" aria-label="More repair resources">
+                    <Link href="/equipment" className="group rounded-2xl border border-emerald-100 bg-white p-5 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-lg">
+                        <p className="text-[10px] font-black uppercase tracking-[.14em] text-emerald-700">Equipment directory</p>
+                        <h2 className="mt-2 text-xl font-black text-slate-950 group-hover:text-emerald-800">Browse 16 more appliance & home-equipment hubs</h2>
+                        <p className="mt-2 text-sm leading-6 text-slate-600">Freezers, ice makers, water heaters, sump pumps, garage door openers, vacuums, air quality equipment, and more.</p>
+                        <span className="mt-4 inline-flex text-xs font-extrabold text-emerald-700">Explore equipment →</span>
+                    </Link>
+                    <Link href="/tools" className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-lg">
+                        <p className="text-[10px] font-black uppercase tracking-[.14em] text-emerald-700">Tool buying guides</p>
+                        <h2 className="mt-2 text-xl font-black text-slate-950 group-hover:text-emerald-800">Compare 17 repair tools & instruments</h2>
+                        <p className="mt-2 text-sm leading-6 text-slate-600">Meters, hand tools, inspection equipment, thermometers, plumbing tools, and cleanup gear—with safe-use limitations.</p>
+                        <span className="mt-4 inline-flex text-xs font-extrabold text-emerald-700">Explore tools →</span>
+                    </Link>
+                </section>
+
                 <section className="mt-10" aria-labelledby="categories-heading">
                     <p className="section-kicker">Browse by area of the home</p>
                     <h2 id="categories-heading" className="mt-1 text-xl font-black tracking-tight text-slate-950 sm:text-2xl">What are you troubleshooting?</h2>
