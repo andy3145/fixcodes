@@ -17,7 +17,8 @@ import {
 } from '@/lib/slug';
 
 const BASE_URL = 'https://www.fixcodedb.com';
-const SITE_UPDATED = '2026-08-18';
+const SITE_UPDATED = '2026-12-08';
+const MIN_GUIDES_FOR_SITEMAP = 8;
 
 function latestUpdated(items: { updatedAt?: string }[]): string {
     return items
@@ -33,27 +34,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: item.updatedAt || SITE_UPDATED,
     }));
 
-    const brandUrls: MetadataRoute.Sitemap = getBrands().map((brand) => ({
-        url: `${BASE_URL}${brandHref(brand)}`,
-        lastModified: latestUpdated(codesForBrand(brand)),
-    }));
+    const brandUrls: MetadataRoute.Sitemap = getBrands()
+        .map((brand) => ({ brand, items: codesForBrand(brand) }))
+        .filter(({ items }) => items.length >= MIN_GUIDES_FOR_SITEMAP)
+        .map(({ brand, items }) => ({
+            url: `${BASE_URL}${brandHref(brand)}`,
+            lastModified: latestUpdated(items),
+        }));
 
-    const applianceUrls: MetadataRoute.Sitemap = getAppliances().map((appliance) => ({
-        url: `${BASE_URL}${applianceHref(appliance)}`,
-        lastModified: latestUpdated(codesForAppliance(appliance)),
-    }));
+    const applianceUrls: MetadataRoute.Sitemap = getAppliances()
+        .map((appliance) => ({ appliance, items: codesForAppliance(appliance) }))
+        .filter(({ items }) => items.length >= MIN_GUIDES_FOR_SITEMAP)
+        .map(({ appliance, items }) => ({
+            url: `${BASE_URL}${applianceHref(appliance)}`,
+            lastModified: latestUpdated(items),
+        }));
 
     const brandAppliancePairs = Array.from(
         new Set(canonicalCodes.map((item) => `${item.brand}|||${item.appliance}`)),
     );
 
-    const brandApplianceUrls: MetadataRoute.Sitemap = brandAppliancePairs.map((pair) => {
-        const [brand, appliance] = pair.split('|||');
-        return {
+    const brandApplianceUrls: MetadataRoute.Sitemap = brandAppliancePairs
+        .map((pair) => {
+            const [brand, appliance] = pair.split('|||');
+            const items = codesForBrandAppliance(brand, appliance);
+            return { brand, appliance, items };
+        })
+        .filter(({ items }) => items.length >= MIN_GUIDES_FOR_SITEMAP)
+        .map(({ brand, appliance, items }) => ({
             url: `${BASE_URL}${brandApplianceHref(brand, appliance)}`,
-            lastModified: latestUpdated(codesForBrandAppliance(brand, appliance)),
-        };
-    });
+            lastModified: latestUpdated(items),
+        }));
 
     const symptomUrls: MetadataRoute.Sitemap = symptoms.map((symptom) => ({
         url: `${BASE_URL}${symptomHref(symptom.slug)}`,
@@ -66,6 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${BASE_URL}/model-number`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/safety`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/privacy`, lastModified: SITE_UPDATED },
+        { url: `${BASE_URL}/contact`, lastModified: SITE_UPDATED },
         ...brandUrls,
         ...applianceUrls,
         ...brandApplianceUrls,
