@@ -2,7 +2,7 @@ export interface EquipmentCheck { title: string; detail: string; result: string 
 export interface EquipmentFaq { question: string; answer: string }
 export interface EquipmentGuide {
   slug: string; name: string; group: string; title: string; summary: string; overview: string;
-  commonProblems: string[]; checks: EquipmentCheck[]; stopWhen: string; tools: string[]; faqs: EquipmentFaq[];
+  commonProblems: string[]; checks: EquipmentCheck[]; stopWhen: string; tools: string[]; productQuery: string; faqs: EquipmentFaq[];
 }
 export const equipmentGuides: EquipmentGuide[] = [
   {
@@ -18,6 +18,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Move food to safe cold storage if the compartment cannot maintain temperature. Stop and arrange service for repeated breaker trips, burning smells, damaged wiring, oil residue on refrigerant lines, or any suspected sealed-system leak. Refrigerant work is for qualified technicians.',
     tools: ['appliance-thermometer', 'flashlight-headlamp', 'digital-multimeter'],
+    productQuery: "freezer appliance thermometer replacement door gasket freezer parts",
     faqs: [
       { question: 'Why is my freezer running but not freezing?', answer: 'Check the temperature setting, door seal, airflow clearance, and actual temperature first. A fan, defrost, compressor, or sealed-system fault may require model-specific service.' },
       { question: 'Is frost in a freezer normal?', answer: 'A small amount may occur in manual-defrost models. Heavy or rapidly returning frost in a frost-free freezer often points to warm-air entry or a defrost/airflow issue.' }
@@ -36,6 +37,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Shut off the water supply if a connection leaks. Stop if water reaches electrical parts, wiring is damaged, or the fill tube requires disassembly. Do not use sharp tools or heat guns to clear ice.',
     tools: ['appliance-thermometer', 'flashlight-headlamp', 'adjustable-wrench'],
+    productQuery: "refrigerator ice maker water filter compatible replacement kit",
     faqs: [
       { question: 'How long should an ice maker take to make ice?', answer: 'The first batch can take several hours after installation or a power interruption. Production varies by model, freezer temperature, and water pressure; check the owner manual for the expected cycle.' },
       { question: 'Why are my ice cubes hollow?', answer: 'Low water flow, a restricted filter, low household pressure, or a partially blocked fill tube can cause underfilled cubes.' }
@@ -54,6 +56,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'If you smell gas, do not operate switches or create a flame. Leave the area and contact the gas utility or emergency services from a safe location. Stop for cracked glass, repeated breaker trips, sparking, or damaged cords; internal gas and high-voltage work requires a qualified technician.',
     tools: ['flashlight-headlamp', 'digital-multimeter', 'insulated-screwdriver-set'],
+    productQuery: "cooktop burner grate element drip pan model compatible replacement",
     faqs: [
       { question: 'Why does my induction cooktop say no pan?', answer: 'The cookware may not be induction-compatible, may be too small for the zone, or may not be centered. Check the manual for pan requirements.' },
       { question: 'Why does my gas burner keep clicking?', answer: 'Moisture, a misaligned burner cap, residue around the ports, or an ignition-system issue can cause repeated clicking. Turn it off and allow it to cool before cleaning as directed.' }
@@ -72,6 +75,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Turn the hood off if you smell burning, see sparks, or hear the fan contacting its housing. Electrical repairs and inaccessible roof-duct work should be handled by qualified service personnel.',
     tools: ['flashlight-headlamp', 'nut-driver-set', 'digital-multimeter'],
+    productQuery: "range hood grease filter charcoal filter model compatible replacement",
     faqs: [
       { question: 'Why does my range hood have poor suction?', answer: 'Dirty filters, a blocked duct, an incorrectly sized duct, a closed damper, or recirculation mode can all reduce perceived capture.' },
       { question: 'How often should I clean range hood filters?', answer: 'Follow the manufacturer schedule and clean sooner when cooking frequently or when grease buildup is visible.' }
@@ -90,6 +94,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Disconnect power before any user-authorized cleaning or jam procedure. Never place hands in the ram chamber, bypass drawer switches, or force the ram. Stop for grinding, burning smells, damaged wiring, or repeated breaker trips.',
     tools: ['flashlight-headlamp', 'nut-driver-set', 'digital-multimeter'],
+    productQuery: "trash compactor bags replacement bags compatible",
     faqs: [
       { question: 'Can I put glass in a trash compactor?', answer: 'Only if the specific model manual explicitly permits it. Many manufacturers prohibit glass and other materials that can shatter or create sharp debris.' },
       { question: 'Why does my compactor hum but not move?', answer: 'An obstruction, overloaded drawer, interlock issue, or drive-system fault may be involved. Stop the unit rather than repeatedly cycling it.' }
@@ -108,6 +113,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'If you smell gas, leave immediately without operating switches and contact the gas utility or emergency services from a safe location. Shut off water if a leak is worsening. Do not adjust gas valves, open combustion chambers, remove electrical covers, or cap a temperature-and-pressure relief discharge. Tank, gas, and high-voltage repairs require qualified service.',
     tools: ['flashlight-headlamp', 'digital-multimeter', 'adjustable-wrench'],
+    productQuery: "water heater anode rod heating element thermostat model compatible replacement",
     faqs: [
       { question: 'Why did my water heater suddenly stop making hot water?', answer: 'Possible causes include an interrupted power or fuel supply, a control or safety lockout, a failed heating component, or a plumbing issue. The exact model and heater type matter.' },
       { question: 'Is water dripping from the relief valve normal?', answer: 'Repeated discharge is not something to ignore. Do not cap the pipe; arrange qualified service to identify the cause and confirm safe operation.' }
@@ -126,6 +132,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Shut off the system and arrange service for leaks, damaged pressure vessels, electrical faults, or a valve that will not stop cycling. Do not drink water from a system with suspected contamination until the water source and treatment system are assessed.',
     tools: ['flashlight-headlamp', 'adjustable-wrench', 'water-pressure-gauge'],
+    productQuery: "water softener resin cleaner salt pellets replacement parts",
     faqs: [
       { question: 'Why is my water softener using salt but water is still hard?', answer: 'The system may be bypassed, set incorrectly, regenerating without drawing brine, or have exhausted resin. Confirm the basics before adjusting valve programming.' },
       { question: 'What is a salt bridge?', answer: 'A salt bridge is a hardened crust that creates an empty space above the water, preventing salt from dissolving normally.' }
@@ -144,6 +151,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Never stand in water while touching a pump, plug, or electrical panel. If the basement is flooded near electrical equipment, stay out and contact emergency or electrical professionals. Use a qualified plumber for pump wiring, discharge piping, and backup-system repairs.',
     tools: ['flashlight-headlamp', 'water-pressure-gauge', 'digital-multimeter'],
+    productQuery: "sump pump float switch backup pump check valve replacement",
     faqs: [
       { question: 'Why does my sump pump keep running?', answer: 'High groundwater, a stuck float, a restricted discharge, a failed check valve, or a pump that cannot keep up may cause continuous operation.' },
       { question: 'How often should a sump pump run?', answer: 'It depends on rainfall, groundwater, drainage design, and basin size. A sudden change in cycling frequency deserves investigation.' }
@@ -162,6 +170,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Do not adjust, loosen, cut, or remove torsion springs, extension springs, cables, or bottom brackets. These parts are under extreme tension. Stop using the door if a spring is broken, the door is crooked, or it slams shut; call a trained garage-door technician.',
     tools: ['flashlight-headlamp', 'digital-multimeter', 'socket-ratchet-set'],
+    productQuery: "garage door opener remote control safety sensor replacement compatible",
     faqs: [
       { question: 'Why does my garage door reverse before closing?', answer: 'Obstructed or misaligned photo eyes, a binding door, travel settings, or force-sensing issues can cause reversal. Do not increase force to mask a mechanical problem.' },
       { question: 'Can I replace a garage door spring myself?', answer: 'Spring systems store substantial energy and can cause severe injury. Spring and cable work should be handled by a trained technician.' }
@@ -180,6 +189,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Stop using the vacuum if you smell burning, see smoke or sparks, hear grinding, or find a damaged battery or cord. Do not open battery packs or attempt motor rewinding.',
     tools: ['flashlight-headlamp', 'needle-nose-pliers', 'digital-multimeter'],
+    productQuery: "vacuum cleaner filter belt brush roll model compatible replacement",
     faqs: [
       { question: 'Why does my vacuum have power but no suction?', answer: 'A full bag/bin, clogged filter, blocked hose, leaking seal, or damaged fan path can reduce suction even while the motor runs.' },
       { question: 'Can I wash every vacuum filter?', answer: 'No. Only wash filters specifically marked washable by the manufacturer, and let them dry fully before reinstalling.' }
@@ -198,6 +208,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Unplug the unit if the cord is hot, damaged, or smells burnt, or if liquid has entered the housing. Do not operate with a missing filter or damaged fan guard.',
     tools: ['flashlight-headlamp', 'digital-multimeter'],
+    productQuery: "air purifier HEPA replacement filter model compatible",
     faqs: [
       { question: 'Does the filter light mean the filter is dirty?', answer: 'Not always. Many models use an elapsed-time reminder. Check the manual and inspect the filter before resetting the indicator.' },
       { question: 'Why does my air purifier smell after changing the filter?', answer: 'Packaging may not have been removed, the filter may be incompatible, or the odor may be coming from the room or unit interior. Confirm the exact filter and installation.' }
@@ -216,6 +227,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Unplug the unit before cleaning. Stop using it if the cord or housing is damaged, water reaches electrical components, or the unit overheats. Never add essential oils, disinfectants, or additives unless the manufacturer explicitly permits them.',
     tools: ['digital-hygrometer', 'flashlight-headlamp'],
+    productQuery: "humidifier wick filter replacement cartridge model compatible",
     faqs: [
       { question: 'Why is my ultrasonic humidifier leaving white dust?', answer: 'Minerals in the water can become airborne with the mist. The manufacturer may recommend distilled or demineralized water or a compatible demineralization cartridge.' },
       { question: 'How often should I clean a humidifier?', answer: 'Follow the manual and clean regularly; standing water and mineral deposits can promote odors and microbial growth.' }
@@ -234,6 +246,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Unplug before cleaning or clearing external blockages. Stop if the housing leaks, the cord is damaged, steam escapes from an unintended area, or the machine trips power. Internal pump, heater, and pressure-system repairs require qualified service.',
     tools: ['flashlight-headlamp', 'digital-multimeter', 'adjustable-wrench'],
+    productQuery: "coffee maker water filter descaler replacement parts model compatible",
     faqs: [
       { question: 'Can I descale a coffee maker with vinegar?', answer: 'Only if the manufacturer specifically approves it. Some machines require a formulated descaler and a prescribed rinse cycle.' },
       { question: 'Why does my espresso machine pump run but no water comes out?', answer: 'A blocked water path, empty or mis-seated reservoir, scale buildup, or a pump/valve issue may be involved. Follow the model’s priming and descaling instructions.' }
@@ -252,6 +265,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Unplug the appliance if smoke continues after food residue is removed, the cord or plug is hot, sparks appear, or the housing is damaged. Never immerse the electrical base or open the heating enclosure.',
     tools: ['oven-thermometer', 'flashlight-headlamp'],
+    productQuery: "air fryer replacement basket tray accessories model compatible",
     faqs: [
       { question: 'Why does my air fryer smoke?', answer: 'Grease or food residue, excess oil, or food contacting the heating area can create smoke. Stop the cycle and let the appliance cool before cleaning.' },
       { question: 'Why is my air fryer not getting hot?', answer: 'Check the basket interlock, selected mode, timer, and power source. A heater or control fault needs model-specific service.' }
@@ -270,6 +284,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Shut off the supply if a housing or fitting leaks. Do not use a cracked pressurized housing. If water quality may be unsafe or contamination is suspected, use a verified safe water source and obtain appropriate water testing.',
     tools: ['adjustable-wrench', 'flashlight-headlamp', 'water-pressure-gauge'],
+    productQuery: "water filtration replacement cartridge model compatible filter",
     faqs: [
       { question: 'Why is water flow slow after changing a filter?', answer: 'The cartridge may be incompatible, not fully seated, installed with a valve partly closed, or require the manufacturer flush procedure.' },
       { question: 'Does a filter light measure water quality?', answer: 'Usually it is a usage or time reminder. Follow the filter replacement schedule and local water-quality guidance.' }
@@ -288,6 +303,7 @@ export const equipmentGuides: EquipmentGuide[] = [
     ],
     stopWhen: 'Stop using the fan if the ceiling mount moves, the fan is loose, blades are cracked, or there is a burning smell or sparking. Electrical and structural mounting work should be done by a qualified electrician.',
     tools: ['flashlight-headlamp', 'socket-ratchet-set', 'digital-multimeter'],
+    productQuery: "ceiling fan replacement remote control blade balancing kit",
     faqs: [
       { question: 'Is a small amount of ceiling fan wobble normal?', answer: 'A slight movement may occur, but worsening wobble, movement at the ceiling, or clicking deserves inspection. Do not operate a fan with a loose mount.' },
       { question: 'Why does my fan hum but not spin?', answer: 'A control, capacitor, motor, or mechanical issue may be involved. Do not open the motor housing or test live wiring.' }
