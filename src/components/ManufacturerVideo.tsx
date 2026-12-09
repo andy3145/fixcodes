@@ -6,6 +6,7 @@ interface ManufacturerVideoProps {
     videoTitle?: string;
     videoUrl?: string;
     supportUrl?: string;
+    showGeneralLibraries?: boolean;
 }
 
 const OFFICIAL_VIDEO_LIBRARIES: Record<string, { label: string; url: string; note: string }> = {
@@ -13,6 +14,16 @@ const OFFICIAL_VIDEO_LIBRARIES: Record<string, { label: string; url: string; not
         label: 'GE Appliances support and troubleshooting videos',
         url: 'https://www.geappliances.com/ge/videos/support-troubleshooting-fix.htm',
         note: 'Official GE video library organized by appliance category.',
+    },
+    samsung: {
+        label: 'Samsung Care appliance videos and support',
+        url: 'https://www.samsung.com/us/support/home-appliances/home-appliance-accessories/',
+        note: 'Samsung support pages provide Samsung Care videos and appliance tutorials.',
+    },
+    whirlpool: {
+        label: 'Whirlpool appliance videos and product help',
+        url: 'https://producthelp.whirlpool.com/',
+        note: 'Whirlpool Product Help includes manufacturer video tutorials and model-specific support.',
     },
     'lg': {
         label: 'LG support videos and tutorials',
@@ -25,6 +36,8 @@ function getOfficialLibrary(brand: string) {
     const normalized = brand.trim().toLowerCase();
     if (normalized.includes('ge ') || normalized === 'ge' || normalized.includes('general electric')) return OFFICIAL_VIDEO_LIBRARIES.ge;
     if (normalized === 'lg' || normalized.startsWith('lg ')) return OFFICIAL_VIDEO_LIBRARIES.lg;
+    if (normalized.includes('samsung')) return OFFICIAL_VIDEO_LIBRARIES.samsung;
+    if (normalized.includes('whirlpool')) return OFFICIAL_VIDEO_LIBRARIES.whirlpool;
     return undefined;
 }
 
@@ -36,13 +49,14 @@ export default function ManufacturerVideo({
     videoTitle,
     videoUrl,
     supportUrl,
+    showGeneralLibraries = false,
 }: ManufacturerVideoProps) {
     const library = getOfficialLibrary(brand);
     const officialUrl = videoUrl || (videoId ? `https://www.youtube.com/watch?v=${videoId}` : undefined);
     const hasVerifiedVideo = Boolean(videoId || videoUrl);
     const verifiedEmbed = Boolean(videoId);
 
-    if (!verifiedEmbed && !library && !supportUrl) return null;
+    if (!hasVerifiedVideo && !library && !supportUrl && !showGeneralLibraries) return null;
 
     return (
         <section className="surface-card overflow-hidden p-5 sm:p-7" aria-labelledby="manufacturer-video-heading">
@@ -83,11 +97,20 @@ export default function ManufacturerVideo({
                 )}
                 {supportUrl && (
                     <a href={supportUrl} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-700 transition hover:bg-slate-50">
-                        {brand} official support source ↗
+                        Open cited support reference ↗
                     </a>
                 )}
             </div>
             {library && !verifiedEmbed && <p className="mt-3 text-xs leading-5 text-slate-500">{library.note} Always match the video to the model number and follow the manual’s safety instructions.</p>}
+            {showGeneralLibraries && !library && (
+                <div className="mt-4 flex flex-wrap gap-3">
+                    {Object.values(OFFICIAL_VIDEO_LIBRARIES).map((resource) => (
+                        <a key={resource.url} href={resource.url} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-extrabold text-blue-800 transition hover:bg-blue-100">
+                            {resource.label} ↗
+                        </a>
+                    ))}
+                </div>
+            )}
         </section>
     );
 }
