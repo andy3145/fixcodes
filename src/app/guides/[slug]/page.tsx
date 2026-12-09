@@ -104,7 +104,7 @@ export default async function RepairGuidePage({ params }: { params: Promise<{ sl
                     </section>
 
                     <section className="surface-card p-6 sm:p-7">
-                        <p className="text-xs font-black uppercase tracking-[0.15em] text-emerald-700">Video learning</p>
+                        <p id="video" className="text-xs font-black uppercase tracking-[0.15em] text-emerald-700">Video learning</p>
                         <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950">Watch a model-specific walkthrough</h2>
                         <p className="mt-3 text-sm leading-7 text-slate-600">Video demonstrations can help with visual identification. Choose a result from the manufacturer or a qualified repair educator, then confirm it matches your exact model. FixCodeDB links to YouTube search results; videos remain on their original channels.</p>
                         <a href={videoUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-emerald-700">Find video guides on YouTube <span aria-hidden="true">↗</span></a>
