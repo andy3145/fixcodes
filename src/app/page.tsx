@@ -60,16 +60,16 @@ export default async function Home({ searchParams }: HomeProps) {
                     <div className="mx-auto max-w-4xl text-center">
                         <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/90 px-3.5 py-1.5 text-xs font-extrabold text-emerald-800 shadow-sm">
                             <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                            Appliance diagnostics, without the guesswork
+                            Find the fault. Know what to do next.
                         </div>
 
                         <h1 className="mt-6 text-balance text-4xl font-black tracking-[-0.045em] text-slate-950 sm:text-6xl lg:text-7xl">
-                            Your search engine for
-                            <span className="block text-emerald-600">appliance problems.</span>
+                            Appliance problems,
+                            <span className="block text-emerald-600">meet clear answers.</span>
                         </h1>
 
                         <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-                            Decode an error, understand what triggered it, work through the safest checks first, and find the right repair path—all in one place.
+                            Search a code or symptom. Get likely causes, safe checks, and a clearer repair path.
                         </p>
 
                         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-slate-600 sm:text-sm">
@@ -95,34 +95,12 @@ export default async function Home({ searchParams }: HomeProps) {
             </section>
 
             <main>
-                <section className="border-b border-slate-200 bg-slate-50 py-14 sm:py-20">
-                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <div className="grid gap-4 md:grid-cols-3">
-                            <FeatureCard
-                                number="01"
-                                title="Identify the fault"
-                                text="Search the exact code, brand, appliance, symptom, or component to reach the most relevant guide quickly."
-                            />
-                            <FeatureCard
-                                number="02"
-                                title="Troubleshoot in order"
-                                text="Start with likely causes and practical diagnostic checks before jumping straight to an expensive replacement part."
-                            />
-                            <FeatureCard
-                                number="03"
-                                title="Verify before buying"
-                                text="Use the full model number when a part varies by model so you can reduce wrong-part purchases and wasted repair time."
-                            />
-                        </div>
-                    </div>
-                </section>
-
                 <section id="common-problems" className="scroll-mt-24 bg-white py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading
-                            eyebrow="Don't have an error code?"
+                            eyebrow="No error code? No problem."
                             title="Start with the symptom"
-                            description="Most people know what the appliance is doing wrong before they know the code. These symptom hubs connect common problems to the most relevant diagnostic guides."
+                            description="Choose the symptom. We’ll help narrow it down."
                         />
                         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                             {symptoms.map((symptom) => (
@@ -145,8 +123,8 @@ export default async function Home({ searchParams }: HomeProps) {
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading
                             eyebrow="Browse by appliance"
-                            title="Start with what is broken"
-                            description="Dedicated appliance hubs make it easy to scan codes across brands and move into the right diagnostic guide."
+                            title="Browse by appliance"
+                            description="Find codes and repair guides by appliance."
                         />
 
                         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -173,8 +151,8 @@ export default async function Home({ searchParams }: HomeProps) {
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading
                             eyebrow="Browse by brand"
-                            title="Go straight to your manufacturer"
-                            description="Each brand hub groups its supported appliances and error codes into a crawlable, easy-to-navigate reference library."
+                            title="Browse by brand"
+                            description="Choose a manufacturer to explore its codes."
                         />
 
                         <div className="mt-8 flex flex-wrap gap-2.5">
@@ -198,10 +176,10 @@ export default async function Home({ searchParams }: HomeProps) {
                             <div className="p-7 sm:p-10 lg:p-12">
                                 <p className="text-xs font-black uppercase tracking-[0.16em] text-emerald-400">Before ordering a part</p>
                                 <h2 className="mt-3 max-w-xl text-3xl font-black tracking-[-0.035em] text-white sm:text-4xl">
-                                    The model number is the difference between “looks right” and “fits right.”
+                                    Check the model before you buy.
                                 </h2>
                                 <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-                                    Many appliance components change across production runs. Find the complete model number first, then use the exact fit information in the guide or seller listing.
+                                    Parts can vary by model. Find your full model number before ordering.
                                 </p>
                                 <Link
                                     href="/model-number"
@@ -230,9 +208,9 @@ export default async function Home({ searchParams }: HomeProps) {
                 <section className="border-t border-slate-200 bg-slate-50 py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading
-                            eyebrow="Popular starting points"
+                            eyebrow="Popular error codes"
                             title="Jump into the diagnostic library"
-                            description="Every guide links into related codes and category hubs so you can keep narrowing the problem without returning to search."
+                            description="Open a guide to see what the code means and what to check first."
                         />
                         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                             {popularGuides.map((item) => (
