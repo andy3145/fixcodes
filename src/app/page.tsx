@@ -83,12 +83,16 @@ export default async function Home({ searchParams }: HomeProps) {
                             </h1>
 
                             <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-                                Search an error code, appliance, brand, or symptom. Get clear explanations and practical next steps—without digging through confusing manuals.
+                                Search an error code, appliance, brand, or symptom. Find clear explanations, safe first checks, and practical repair guidance.
                             </p>
                         </div>
 
-                        <div className="mx-auto mt-10 max-w-5xl rounded-[1.65rem] border border-white/15 bg-white/[0.97] p-2 shadow-[0_28px_90px_rgba(0,0,0,.28)] sm:mt-12 sm:p-3">
+                        <div className="mx-auto mt-9 max-w-4xl rounded-[1.4rem] border border-white/15 bg-white/[0.97] p-2 shadow-[0_22px_65px_rgba(0,0,0,.24)] sm:mt-10 sm:p-2.5">
                             <CodeExplorer items={toSearchableCodes(canonicalCodes)} compact initialQuery={initialQuery} syncQueryToUrl />
+                            <div className="flex flex-col gap-2 border-t border-slate-100 px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+                                <p className="text-xs leading-5 text-slate-500">Showing a quick preview of matching guides.</p>
+                                <Link href="/search" className="inline-flex items-center justify-center rounded-lg bg-slate-950 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-emerald-700">Open full code search →</Link>
+                            </div>
                         </div>
 
                         <div className="mx-auto mt-7 flex max-w-4xl flex-wrap items-center justify-center gap-x-7 gap-y-3 text-xs font-semibold text-slate-300">
