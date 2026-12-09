@@ -136,16 +136,16 @@ export default async function ErrorCodePage({ params }: PageProps) {
             </div>
 
             <main className="bg-slate-50">
-                <section className="border-b border-slate-200 bg-white">
+                <section className="hub-hero">
                     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
                         <div className="max-w-4xl">
                             <div className="flex flex-wrap items-center gap-2">
-                                <span className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-black uppercase tracking-[0.08em] text-emerald-800">{item.brand}</span>
-                                <span className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-600">{item.appliance}</span>
-                                <span className="rounded-lg border border-slate-200 bg-white px-3 py-1 font-mono text-xs font-black uppercase text-slate-800">Code {item.code}</span>
+                                <span className="rounded-lg border border-emerald-300/25 bg-emerald-300/10 px-3 py-1 text-xs font-black uppercase tracking-[0.08em] text-emerald-200">{item.brand}</span>
+                                <span className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-300">{item.appliance}</span>
+                                <span className="rounded-lg border border-white/15 bg-slate-950/30 px-3 py-1 font-mono text-xs font-black uppercase text-white">Code {item.code}</span>
                             </div>
-                            <h1 className="mt-5 text-balance text-3xl font-black tracking-[-0.035em] text-slate-950 sm:text-5xl">{item.title}</h1>
-                            <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">{item.description}</p>
+                            <h1 className="mt-5 text-balance text-3xl font-black tracking-[-0.035em] text-white sm:text-5xl">{item.title}</h1>
+                            <p className="mt-5 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">{item.description}</p>
                         </div>
                     </div>
                 </section>
