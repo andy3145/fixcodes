@@ -4,6 +4,7 @@ import CodeExplorer from '@/components/CodeExplorer';
 import { canonicalCodes, codes, getAppliances, getBrands, toSearchableCodes } from '@/lib/codes';
 import { applianceHref, brandHref, codeHref, symptomHref } from '@/lib/slug';
 import { symptoms } from '@/lib/symptoms';
+import { repairGuides } from '@/lib/repair-guides';
 
 export const metadata: Metadata = {
     title: 'Appliance Error Codes, Troubleshooting & Repair Guides',
@@ -106,6 +107,28 @@ export default async function Home({ searchParams }: HomeProps) {
                         <HowItWorks number="01" title="Find your code" text="Search the display code or describe what the appliance is doing." />
                         <HowItWorks number="02" title="Understand the fault" text="Review likely causes and work through the checks in a sensible order." />
                         <HowItWorks number="03" title="Choose your next step" text="Know when a part may be needed—and when it is safer to call a pro." />
+                    </div>
+                </section>
+
+                <section className="bg-white py-12 sm:py-16">
+                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <div className="flex flex-col gap-4 rounded-[1.6rem] border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+                            <div className="max-w-2xl">
+                                <p className="section-kicker">New repair library</p>
+                                <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950">Step-by-step guides for common appliance problems</h2>
+                                <p className="mt-2 text-sm leading-6 text-slate-600">Use interactive checklists, understand likely causes, and find model-specific video resources.</p>
+                            </div>
+                            <Link href="/guides" className="inline-flex shrink-0 items-center justify-center rounded-xl bg-slate-950 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-emerald-700">Explore all repair guides →</Link>
+                        </div>
+                        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                            {repairGuides.slice(0, 4).map((guide) => (
+                                <Link key={guide.slug} href={`/guides/${guide.slug}`} className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-emerald-300 hover:shadow-md">
+                                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700">{guide.appliance}</span>
+                                    <h3 className="mt-2 text-sm font-extrabold leading-5 text-slate-900">{guide.title}</h3>
+                                    <span className="mt-3 inline-block text-xs font-bold text-emerald-700">Read guide →</span>
+                                </Link>
+                            ))}
+                        </div>
                     </div>
                 </section>
 

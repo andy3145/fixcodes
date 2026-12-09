@@ -24,6 +24,7 @@ export default function SiteFooter() {
                         <Link href="/#browse-appliances">Browse appliances</Link>
                         <Link href="/#browse-brands">Browse brands</Link>
                         <Link href="/#common-problems">Troubleshoot by symptom</Link>
+                        <Link href="/guides">All repair guides</Link>
                         <Link href="/model-number">Find a model number</Link>
                     </div>
                 </div>
