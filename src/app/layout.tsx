@@ -29,6 +29,10 @@ export const metadata: Metadata = {
     description: siteDescription,
     applicationName: 'FixCodeDB',
     category: 'Home repair',
+    icons: {
+        icon: [{ url: '/fixcodedb-icon.svg', type: 'image/svg+xml' }],
+        shortcut: ['/fixcodedb-icon.svg'],
+    },
     keywords: [
         'appliance error codes',
         'appliance repair',

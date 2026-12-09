@@ -11,9 +11,10 @@ export default function manifest(): MetadataRoute.Manifest {
         theme_color: '#059669',
         icons: [
             {
-                src: '/favicon.ico',
+                src: '/fixcodedb-icon.svg',
                 sizes: 'any',
-                type: 'image/x-icon',
+                type: 'image/svg+xml',
+                purpose: 'any',
             },
         ],
     };
