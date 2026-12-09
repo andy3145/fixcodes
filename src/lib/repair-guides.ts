@@ -10,6 +10,12 @@ export interface RepairGuide {
     stopWhen: string;
     faqs: { question: string; answer: string }[];
     videoSearch: string;
+    /** Only populate with a manually verified video published by the appliance manufacturer. */
+    manufacturer?: string;
+    officialVideoId?: string;
+    officialVideoTitle?: string;
+    officialVideoUrl?: string;
+    manufacturerSupportUrl?: string;
     relatedSearches: string[];
     updatedAt?: string;
 }

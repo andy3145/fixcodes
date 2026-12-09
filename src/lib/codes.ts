@@ -32,6 +32,10 @@ export interface CodeItem {
     replacementPartRecommended?: boolean;
     sourceUrl?: string;
     sourceLabel?: string;
+    /** Verified manufacturer-published video metadata; never fill from generic search results. */
+    officialVideoId?: string;
+    officialVideoTitle?: string;
+    officialVideoUrl?: string;
     updatedAt?: string;
     /** Resolved by scripts/assign-symptoms.mjs — do not hand-edit. */
     symptomSlugs?: string[];
