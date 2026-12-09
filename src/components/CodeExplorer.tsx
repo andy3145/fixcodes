@@ -192,7 +192,7 @@ export default function CodeExplorer({
                             type="search"
                             value={query}
                             onChange={(event) => setQuery(event.target.value)}
-                            placeholder="Try “LG UE”, “Samsung washer not draining”, “E15”, or “flame sensor”..."
+                            placeholder="Search a code, symptom, appliance, brand, or part..."
                             autoComplete="off"
                             spellCheck={false}
                             aria-label="Search appliance error codes and symptoms"
@@ -271,6 +271,13 @@ export default function CodeExplorer({
                         </div>
                     )}
                 </div>
+
+                {compact && (
+                    <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/80 px-4 py-2.5 text-xs">
+                        <span className="font-semibold text-slate-500">Matching diagnostic guides</span>
+                        <span aria-live="polite" className="font-extrabold tabular-nums text-slate-800">{filteredItems.length.toLocaleString()} found</span>
+                    </div>
+                )}
 
                 {visibleItems.length > 0 ? (
                     <div className="divide-y divide-slate-100">

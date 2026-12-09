@@ -18,12 +18,12 @@ const geistMono = Geist_Mono({
 });
 
 const siteDescription =
-    'Search appliance error codes, understand likely causes, follow step-by-step diagnostic checks, and identify compatible replacement parts for major appliance brands.';
+    'Look up appliance error codes by brand, model, or symptom. Understand likely causes, follow safe troubleshooting steps, and verify replacement parts before ordering.';
 
 export const metadata: Metadata = {
     metadataBase: new URL('https://www.fixcodedb.com'),
     title: {
-        default: 'FixCodeDB | Appliance Error Code Diagnostics & Repair Guides',
+        default: 'FixCodeDB | Appliance Error Codes & Troubleshooting Guides',
         template: '%s | FixCodeDB',
     },
     description: siteDescription,
@@ -46,12 +46,12 @@ export const metadata: Metadata = {
         type: 'website',
         url: '/',
         siteName: 'FixCodeDB',
-        title: 'FixCodeDB | Appliance Error Code Diagnostics & Repair Guides',
+        title: 'FixCodeDB | Appliance Error Codes & Troubleshooting Guides',
         description: siteDescription,
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'FixCodeDB | Appliance Error Code Diagnostics',
+        title: 'FixCodeDB | Appliance Error Codes & Repair Help',
         description: siteDescription,
     },
     robots: {

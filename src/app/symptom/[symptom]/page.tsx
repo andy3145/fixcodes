@@ -73,19 +73,19 @@ export default async function SymptomPage({ params }: PageProps) {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
 
             <main>
-                <section className="border-b border-slate-200 bg-white">
+                <section className="hub-hero">
                     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-                        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
-                            <Link href="/" className="hover:text-emerald-700">Home</Link>
+                        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-300">
+                            <Link href="/" className="hover:text-emerald-300">Home</Link>
                             <span aria-hidden="true">/</span>
                             <span className="font-bold text-slate-900">{topic.shortTitle}</span>
                         </nav>
                         <div className="mt-7 max-w-3xl">
-                            <p className="text-xs font-black uppercase tracking-[0.16em] text-emerald-700">Symptom-first troubleshooting</p>
-                            <h1 className="mt-3 text-4xl font-black tracking-[-0.04em] text-slate-950 sm:text-5xl">{topic.title}</h1>
-                            <p className="mt-5 text-base leading-8 text-slate-600 sm:text-lg">{topic.description}</p>
-                            <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold text-slate-600">
-                                <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5">{matches.length} related code guides</span>
+                            <p className="text-xs font-black uppercase tracking-[0.16em] text-emerald-300">Symptom-first troubleshooting</p>
+                            <h1 className="mt-3 text-4xl font-black tracking-[-0.04em] text-white sm:text-5xl">{topic.title}</h1>
+                            <p className="mt-5 text-base leading-8 text-slate-300 sm:text-lg">{topic.description}</p>
+                            <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold text-slate-300">
+                                <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-slate-100">{matches.length} related code guides</span>
                                 {topic.appliance && (
                                     <Link href={applianceHref(topic.appliance)} className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-emerald-800 hover:bg-emerald-100">
                                         All {topic.appliance} codes →

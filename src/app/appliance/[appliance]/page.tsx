@@ -5,6 +5,8 @@ import CodeExplorer from '@/components/CodeExplorer';
 import { codesForAppliance, findAppliance, getAppliances, toSearchableCodes } from '@/lib/codes';
 import { applianceHref, brandApplianceHref, slugify } from '@/lib/slug';
 
+const SITE_URL = 'https://www.fixcodedb.com';
+
 interface PageProps {
     params: Promise<{ appliance: string }>;
 }
@@ -38,16 +40,27 @@ export default async function AppliancePage({ params }: PageProps) {
     const items = codesForAppliance(applianceName);
     const brands = Array.from(new Set(items.map((item) => item.brand))).sort((a, b) => a.localeCompare(b));
 
+    const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: applianceName, item: `${SITE_URL}${applianceHref(applianceName)}` },
+        ],
+    };
+
     return (
-        <main>
-            <section className="border-b border-slate-200 bg-white">
+        <>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+            <main>
+            <section className="hub-hero">
                 <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-                    <nav className="text-xs font-bold text-slate-500" aria-label="Breadcrumb">
-                        <Link href="/" className="hover:text-emerald-700">Home</Link> <span className="mx-2">/</span> {applianceName}
+                    <nav className="text-xs font-bold text-slate-300" aria-label="Breadcrumb">
+                        <Link href="/" className="hover:text-emerald-300">Home</Link> <span className="mx-2">/</span> {applianceName}
                     </nav>
-                    <p className="mt-7 text-xs font-black uppercase tracking-[0.16em] text-emerald-700">Appliance diagnostic hub</p>
-                    <h1 className="mt-2 text-4xl font-black tracking-[-0.04em] text-slate-950 sm:text-5xl">{applianceName} error codes</h1>
-                    <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600">
+                    <p className="mt-7 text-xs font-black uppercase tracking-[0.16em] text-emerald-300">Appliance diagnostic hub</p>
+                    <h1 className="mt-2 text-4xl font-black tracking-[-0.04em] text-white sm:text-5xl">{applianceName} error codes</h1>
+                    <p className="mt-4 max-w-3xl text-base leading-7 text-slate-300">
                         Search {items.length} {applianceName} diagnostic guides across {brands.length} {brands.length === 1 ? 'brand' : 'brands'}, or choose a manufacturer to narrow the database.
                     </p>
                 </div>
@@ -78,6 +91,7 @@ export default async function AppliancePage({ params }: PageProps) {
                     <CodeExplorer items={toSearchableCodes(items)} initialAppliance={applianceName} />
                 </div>
             </section>
-        </main>
+            </main>
+        </>
     );
 }
