@@ -20,7 +20,7 @@ import {
 } from '@/lib/slug';
 
 const BASE_URL = 'https://www.fixcodedb.com';
-const SITE_UPDATED = '2026-12-08';
+const SITE_UPDATED = '2026-12-09';
 const MIN_GUIDES_FOR_SITEMAP = 8;
 
 function latestUpdated(items: { updatedAt?: string }[]): string {
