@@ -102,7 +102,7 @@ export default async function Home({ searchParams }: HomeProps) {
                     </div>
                 </section>
 
-                <section className="border-b border-slate-200 bg-white">
+                <section className="home-section-wash border-b border-slate-200">
                     <div className="mx-auto grid max-w-7xl gap-5 px-4 py-7 sm:grid-cols-3 sm:px-6 lg:px-8">
                         <HowItWorks number="01" title="Find your code" text="Search the display code or describe what the appliance is doing." />
                         <HowItWorks number="02" title="Understand the fault" text="Review likely causes and work through the checks in a sensible order." />
@@ -110,7 +110,7 @@ export default async function Home({ searchParams }: HomeProps) {
                     </div>
                 </section>
 
-                <section className="bg-white py-12 sm:py-16">
+                <section className="home-section-glow bg-white py-12 sm:py-16">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="flex flex-col gap-4 rounded-[1.6rem] border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
                             <div className="max-w-2xl">
@@ -132,7 +132,7 @@ export default async function Home({ searchParams }: HomeProps) {
                     </div>
                 </section>
 
-                <section id="common-problems" className="scroll-mt-24 bg-[#f7f9fc] py-16 sm:py-20">
+                <section id="common-problems" className="home-section-pattern scroll-mt-24 bg-[#f7f9fc] py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading
                             eyebrow="Start with what you notice"
@@ -152,7 +152,7 @@ export default async function Home({ searchParams }: HomeProps) {
                     </div>
                 </section>
 
-                <section id="browse-appliances" className="scroll-mt-24 bg-white py-16 sm:py-20">
+                <section id="browse-appliances" className="home-section-glow scroll-mt-24 bg-white py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                             <SectionHeading eyebrow="Explore the library" title="Choose your appliance" description="Go straight to error codes and troubleshooting guides for your appliance type." />
@@ -173,7 +173,7 @@ export default async function Home({ searchParams }: HomeProps) {
                     </div>
                 </section>
 
-                <section id="browse-brands" className="scroll-mt-24 border-y border-slate-200 bg-[#f7f9fc] py-16 sm:py-20">
+                <section id="browse-brands" className="home-section-pattern scroll-mt-24 border-y border-slate-200 bg-[#f7f9fc] py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading eyebrow="Find your manufacturer" title="Browse appliance brands" description="Choose a brand to narrow the library to its available appliance codes and repair guides." />
                         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
@@ -197,7 +197,7 @@ export default async function Home({ searchParams }: HomeProps) {
                     </div>
                 </section>
 
-                <section className="bg-white py-16 sm:py-20">
+                <section className="home-section-glow bg-white py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="overflow-hidden rounded-[1.75rem] bg-[#101e32] shadow-[0_24px_65px_rgba(15,23,42,.15)] lg:grid lg:grid-cols-[1.05fr_.95fr]">
                             <div className="p-7 sm:p-10 lg:p-12">
@@ -226,7 +226,7 @@ export default async function Home({ searchParams }: HomeProps) {
                     </div>
                 </section>
 
-                <section className="border-t border-slate-200 bg-[#f7f9fc] py-16 sm:py-20">
+                <section className="home-section-pattern border-t border-slate-200 bg-[#f7f9fc] py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading eyebrow="Explore the database" title="Appliance error code guides" description="Open a diagnostic guide for the code on your display. Each guide covers what it means, likely causes, checks, safety notes, and part-fit considerations." />
                         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -245,7 +245,7 @@ export default async function Home({ searchParams }: HomeProps) {
                     </div>
                 </section>
 
-                <section className="bg-white py-14">
+                <section className="home-section-wash bg-white py-14">
                     <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
                         <h2 className="text-2xl font-black tracking-tight text-slate-950">A clearer place to start when an appliance stops working.</h2>
                         <p className="mx-auto mt-3 max-w-3xl text-sm leading-7 text-slate-600">FixCodeDB brings error-code lookup, symptom-based troubleshooting, appliance and brand directories, model-number help, and repair-safety guidance together in one searchable reference.</p>
