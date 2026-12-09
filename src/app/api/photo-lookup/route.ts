@@ -7,6 +7,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+const requestCounts = new Map<string, { count: number; resetAt: number }>();
 const allowedTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 type VisionResult = {
@@ -88,6 +89,20 @@ export async function POST(request: Request) {
         }
     }
 
+    const forwardedFor = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+    const now = Date.now();
+    const currentLimit = requestCounts.get(forwardedFor);
+    if (currentLimit && currentLimit.resetAt > now && currentLimit.count >= 5) {
+        return NextResponse.json({ error: 'Too many photo lookups. Please wait a few minutes and try again.' }, { status: 429 });
+    }
+    if (!currentLimit || currentLimit.resetAt <= now) {
+        requestCounts.set(forwardedFor, { count: 1, resetAt: now + 10 * 60 * 1000 });
+    } else {
+        currentLimit.count += 1;
+    }
+
+    // Per-instance only: configure a durable Vercel/edge rate limit before
+    // promoting photo lookup to high-volume use.
     const apiKey = process.env.OPENAI_API_KEY;
     if (!apiKey) {
         return NextResponse.json(
@@ -146,12 +161,19 @@ export async function POST(request: Request) {
             return NextResponse.json({ error: 'The image reader could not process this photo right now. Please try again or search by code.' }, { status: 502 });
         }
 
-        const payload = await upstream.json() as { output_text?: string };
-        if (typeof payload.output_text !== 'string') {
+        const payload = await upstream.json() as {
+            output_text?: string;
+            output?: Array<{ type?: string; content?: Array<{ type?: string; text?: string }> }>;
+        };
+        const outputText = payload.output_text ?? payload.output
+            ?.filter((item) => item.type === 'message')
+            .flatMap((item) => item.content ?? [])
+            .find((item) => item.type === 'output_text')?.text;
+        if (typeof outputText !== 'string') {
             return NextResponse.json({ error: 'We could not read the analysis result. Try a clearer photo.' }, { status: 502 });
         }
 
-        const parsed = JSON.parse(payload.output_text) as VisionResult;
+        const parsed = JSON.parse(outputText) as VisionResult;
         const appliance = cleanText(parsed.appliance, 50);
         const brand = cleanText(parsed.brand, 60);
         const modelNumber = cleanText(parsed.model_number, 80);
