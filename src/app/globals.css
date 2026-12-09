@@ -93,7 +93,9 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
     border-radius: 999px;
     box-shadow: 0 0 0 3rem rgba(167, 243, 208, .035), 0 0 0 6rem rgba(167, 243, 208, .025);
     pointer-events: none;
+    z-index: 0;
 }
+.hub-hero > .mx-auto { position: relative; z-index: 1; }
 .section-kicker {
     color: #0b967b;
     font-size: .69rem;
