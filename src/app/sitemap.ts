@@ -9,6 +9,8 @@ import {
 } from '@/lib/codes';
 import { symptoms } from '@/lib/symptoms';
 import { repairGuides } from '@/lib/repair-guides';
+import { equipmentGuides } from '@/lib/equipment-catalog';
+import { toolGuides } from '@/lib/tool-catalog';
 import {
     applianceHref,
     brandApplianceHref,
@@ -18,7 +20,7 @@ import {
 } from '@/lib/slug';
 
 const BASE_URL = 'https://www.fixcodedb.com';
-const SITE_UPDATED = '2026-12-08';
+const SITE_UPDATED = '2026-12-09';
 const MIN_GUIDES_FOR_SITEMAP = 8;
 
 function latestUpdated(items: { updatedAt?: string }[]): string {
@@ -86,12 +88,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${BASE_URL}/privacy`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/contact`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/guides`, lastModified: SITE_UPDATED },
+        { url: `${BASE_URL}/equipment`, lastModified: SITE_UPDATED },
+        { url: `${BASE_URL}/tools`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/troubleshooting/front-load-washer-not-draining`, lastModified: SITE_UPDATED },
         ...brandUrls,
         ...applianceUrls,
         ...brandApplianceUrls,
         ...symptomUrls,
         ...repairGuideUrls,
+        ...equipmentGuides.map((item) => ({ url: `${BASE_URL}/equipment/${item.slug}`, lastModified: SITE_UPDATED })),
+        ...toolGuides.map((item) => ({ url: `${BASE_URL}/tools/${item.slug}`, lastModified: SITE_UPDATED })),
         ...codeUrls,
     ];
 }

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import CodeExplorer from '@/components/CodeExplorer';
 import PhotoLookup from '@/components/PhotoLookup';
-import { canonicalCodes, codes, getAppliances, getBrands, toSearchableCodes } from '@/lib/codes';
+import { canonicalCodes, getAppliances, getBrands, toSearchableCodes } from '@/lib/codes';
 import { applianceHref, brandHref, codeHref, symptomHref } from '@/lib/slug';
 import { symptoms } from '@/lib/symptoms';
 import { repairGuides } from '@/lib/repair-guides';
@@ -92,7 +92,7 @@ export default async function Home({ searchParams }: HomeProps) {
                         </div>
 
                         <div className="mx-auto mt-7 flex max-w-4xl flex-wrap items-center justify-center gap-x-7 gap-y-3 text-xs font-semibold text-slate-300">
-                            <span><strong className="text-white">{codes.length.toLocaleString()}</strong> error codes</span>
+                            <span><strong className="text-white">{canonicalCodes.length.toLocaleString()}</strong> error codes</span>
                             <span className="hidden h-1 w-1 rounded-full bg-emerald-400 sm:block" />
                             <span><strong className="text-white">{brands.length}</strong> brands</span>
                             <span className="hidden h-1 w-1 rounded-full bg-emerald-400 sm:block" />
@@ -176,6 +176,33 @@ export default async function Home({ searchParams }: HomeProps) {
                                     <span className="text-lg text-slate-300 transition-all group-hover:translate-x-1 group-hover:text-emerald-700" aria-hidden="true">→</span>
                                 </Link>
                             ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section id="more-equipment" className="home-section-glow scroll-mt-24 bg-white py-14 sm:py-18">
+                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                            <SectionHeading eyebrow="Expanded home equipment library" title="More than error codes" description="Explore practical troubleshooting hubs for equipment that does not always use a digital fault code—from freezers and water heaters to sump pumps and garage door openers." />
+                            <Link href="/equipment" className="inline-flex shrink-0 items-center rounded-xl bg-slate-950 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-emerald-700">Browse all equipment →</Link>
+                        </div>
+                        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                            {[
+                                { title: 'Freezers & ice makers', text: 'Cooling, frost, water supply and ice production.', href: '/equipment/freezer' },
+                                { title: 'Water heaters & filters', text: 'Hot water, pressure, filtration and leaks.', href: '/equipment/water-heater' },
+                                { title: 'Garage door openers', text: 'Remotes, safety sensors and reversal symptoms.', href: '/equipment/garage-door-opener' },
+                                { title: 'Vacuum & air quality', text: 'Suction, filters, airflow and humidity.', href: '/equipment/vacuum-cleaner' },
+                            ].map((item) => (
+                                <Link key={item.href} href={item.href} className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-lg">
+                                    <h3 className="font-extrabold text-slate-950">{item.title}</h3>
+                                    <p className="mt-2 text-sm leading-6 text-slate-500">{item.text}</p>
+                                    <span className="mt-4 inline-flex text-xs font-extrabold text-emerald-700">Explore guide →</span>
+                                </Link>
+                            ))}
+                        </div>
+                        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-emerald-100 bg-emerald-50/70 p-5 sm:flex-row sm:items-center sm:justify-between">
+                            <div><p className="text-xs font-black uppercase tracking-[.14em] text-emerald-800">Repair tool buying guides</p><h3 className="mt-1 text-lg font-black text-slate-950">Meters, hand tools & inspection equipment</h3><p className="mt-1 text-sm text-slate-600">Learn what to compare, how tools are intended to be used, and their safety limitations.</p></div>
+                            <Link href="/tools" className="inline-flex shrink-0 rounded-xl border border-emerald-200 bg-white px-4 py-3 text-sm font-extrabold text-emerald-900 hover:bg-emerald-100">Browse repair tools →</Link>
                         </div>
                     </div>
                 </section>

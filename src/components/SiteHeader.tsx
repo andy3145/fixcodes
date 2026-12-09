@@ -20,6 +20,8 @@ export default function SiteHeader() {
                     <Link href="/#browse-brands" className="nav-link">Brands</Link>
                     <Link href="/#common-problems" className="nav-link">Symptoms</Link>
                     <Link href="/guides" className="nav-link">Repair guides</Link>
+                    <Link href="/equipment" className="nav-link">Equipment</Link>
+                    <Link href="/tools" className="nav-link">Tools</Link>
                     <Link href="/model-number" className="nav-link">Model lookup</Link>
                     <Link href="/about" className="nav-link">About</Link>
                 </nav>
@@ -40,6 +42,8 @@ export default function SiteHeader() {
                             <MobileLink href="/#browse-brands">Browse brands</MobileLink>
                             <MobileLink href="/#common-problems">Troubleshoot by symptom</MobileLink>
                             <MobileLink href="/guides">Repair guide library</MobileLink>
+                            <MobileLink href="/equipment">Equipment directory</MobileLink>
+                            <MobileLink href="/tools">Repair tools</MobileLink>
                             <MobileLink href="/model-number">Find model number</MobileLink>
                             <MobileLink href="/safety">Repair safety</MobileLink>
                             <MobileLink href="/about">About FixCodeDB</MobileLink>
