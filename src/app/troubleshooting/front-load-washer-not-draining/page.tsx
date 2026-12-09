@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-const PAGE_URL = 'https://www.fixcodedb.com/guides/front-load-washer-not-draining';
+const PAGE_URL = 'https://www.fixcodedb.com/troubleshooting/front-load-washer-not-draining';
 
 export const metadata: Metadata = {
     title: 'Front-Load Washer Not Draining: 6-Step Fix & Multimeter Test Guide',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
         'Samsung 5E nd error code',
         'Whirlpool F9E1 error code',
     ],
-    alternates: { canonical: '/guides/front-load-washer-not-draining' },
+    alternates: { canonical: '/troubleshooting/front-load-washer-not-draining' },
     openGraph: {
         title: 'Front-Load Washer Not Draining: 6-Step Fix & Multimeter Test Guide',
         description:
@@ -167,10 +167,6 @@ export default function FrontLoadWasherNotDrainingGuide() {
                         Home
                     </Link>{' '}
                     <span className="mx-2">/</span>
-                    <Link href="/guides" className="hover:text-emerald-700">
-                        Repair Guides
-                    </Link>{' '}
-                    <span className="mx-2">/</span>
                     <span className="text-slate-700">Front-Load Washer Not Draining</span>
                 </nav>
 
@@ -190,9 +186,41 @@ export default function FrontLoadWasherNotDrainingGuide() {
                     When a front-load washing machine stops mid-cycle with standing water in the drum, the control board has usually detected a <strong className="font-bold text-slate-900">drain timeout</strong>. In more than half of all cases, you do not need to buy replacement parts—the culprit is a clogged coin trap filter, a kinked drain hose, or excess detergent suds.
                 </p>
 
-                {/* Quick Diagnosis Cheat Sheet */}
                 <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
                     <p className="text-xs font-black uppercase tracking-[0.14em] text-slate-500">
                         30-Second Symptom Match
                     </p>
-                    <ul className
+                    <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-700">
+                        <li>
+                            <strong className="text-slate-950">Loud humming or grinding, zero water moving:</strong> Foreign object jamming the drain pump impeller (Start at <a href="#step-1" className="font-semibold text-emerald-700 underline">Step 1</a>).
+                        </li>
+                        <li>
+                            <strong className="text-slate-950">Pump runs quietly, water drains slowly or backs up:</strong> Kinked rear hose, deep standpipe airlock, or clogged tub-to-pump hose (Jump to <a href="#step-3" className="font-semibold text-emerald-700 underline">Step 3</a>).
+                        </li>
+                        <li>
+                            <strong className="text-slate-950">Complete silence during the drain cycle:</strong> Burned-out drain pump coil or broken wire harness (Jump to <a href="#step-5" className="font-semibold text-emerald-700 underline">Step 5</a>).
+                        </li>
+                    </ul>
+                </div>
+
+                <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
+                    <strong className="font-black">Safety Warning:</strong> Always unplug the washer from the 120V wall outlet before removing lower service panels or touching wiring connectors. Have bath towels and a shallow baking pan ready—a full front-load drum holds 5 to 8 gallons of water.
+                </div>
+
+                <nav aria-label="Table of contents" className="mt-8 border-y border-slate-200 py-5">
+                    <p className="text-xs font-black uppercase tracking-[0.14em] text-slate-500">
+                        In This Guide
+                    </p>
+                    <ol className="mt-3 grid gap-2 text-sm font-semibold text-emerald-700 sm:grid-cols-2">
+                        <li><a href="#brand-codes" className="hover:underline">Common Drain Error Codes by Brand</a></li>
+                        <li><a href="#step-1" className="hover:underline">1. Drain Drum &amp; Clean Coin Trap</a></li>
+                        <li><a href="#step-2" className="hover:underline">2. Inspect the Pump Impeller</a></li>
+                        <li><a href="#step-3" className="hover:underline">3. Check Drain Hose &amp; Standpipe</a></li>
+                        <li><a href="#step-4" className="hover:underline">4. Clear the Tub-to-Pump Hose</a></li>
+                        <li><a href="#step-5" className="hover:underline">5. Test Drain Pump with Multimeter</a></li>
+                        <li><a href="#step-6" className="hover:underline">6. Check Pressure Switch Air Tube</a></li>
+                        <li><a href="#faq" className="hover:underline">Frequently Asked Questions</a></li>
+                    </ol>
+                </nav>
+
+                <div className="mt-8 space-y-9 text
