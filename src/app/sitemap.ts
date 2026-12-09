@@ -78,6 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${BASE_URL}/safety`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/privacy`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/contact`, lastModified: SITE_UPDATED },
+        { url: `${BASE_URL}/troubleshooting/front-load-washer-not-draining`, lastModified: SITE_UPDATED },
         ...brandUrls,
         ...applianceUrls,
         ...brandApplianceUrls,
