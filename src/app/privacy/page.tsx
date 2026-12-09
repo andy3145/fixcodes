@@ -17,33 +17,19 @@ export default function PrivacyPage() {
 
                 <div className="mt-8 space-y-7 text-sm leading-7 text-slate-600">
                     <PolicySection title="Overview">
-                        FixCodeDB provides appliance diagnostic and repair-reference content. This policy describes common data practices associated with operating the website and the third-party services used for analytics, advertising, and affiliate links.
+                        FixCodeDB provides appliance diagnostic and repair-reference content. This policy describes the information that may be processed when you use the website, including its hosting infrastructure, optional photo lookup, outbound affiliate links, and any advertising services enabled on the site.
                     </PolicySection>
 
                     <PolicySection title="Server and usage information">
-                        Like most websites, hosting and analytics services may process technical information such as IP address, browser type, device information, referring page, requested URLs, and timestamps for security, performance, and aggregate usage measurement.
+                        The website's hosting, content-delivery, and security infrastructure may process technical information such as IP address, browser and device details, requested URLs, referring pages, timestamps, and diagnostic logs. This information is used to deliver the site, prevent abuse, maintain security, and troubleshoot service problems. The source code reviewed for this policy did not contain a separate third-party analytics tag.
                     </PolicySection>
 
-                    <PolicySection title="Advertising and Google AdSense cookies">
-                        FixCodeDB uses third-party advertising partners, including Google AdSense, to display advertisements. Third-party vendors, including Google, use cookies (such as the DoubleClick cookie) to serve ads based on a user&apos;s prior visits to FixCodeDB or other websites on the internet. Users may opt out of personalized advertising by visiting{' '}
-                        <a
-                            href="https://myadcenter.google.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-semibold text-emerald-700 underline hover:text-emerald-800"
-                        >
-                            Google My Ad Center
-                        </a>{' '}
-                        or{' '}
-                        <a
-                            href="https://www.aboutads.info/choices/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-semibold text-emerald-700 underline hover:text-emerald-800"
-                        >
-                            www.aboutads.info
-                        </a>
-                        .
+                    <PolicySection title="Advertising and cookies">
+                        The website source currently includes a Google AdSense publisher identifier and an ads.txt authorization entry, but the source reviewed for this policy does not include an AdSense ad-serving script. If advertising is enabled, Google and its advertising partners may use cookies, local storage, IP address, and other identifiers to deliver, measure, limit, and personalize ads, subject to user choices and applicable consent requirements. Visitors can review or change Google's ad personalization settings at{' '}
+                        <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-700 underline hover:text-emerald-800">Google My Ad Center</a>.
+                        {' '}If advertising is activated for visitors in the EEA, UK, or Switzerland, FixCodeDB must configure a Google-certified consent management platform that integrates with the IAB Transparency and Consent Framework when serving personalized ads. See{' '}
+                        <a href="https://support.google.com/adsense/answer/13554116" target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-700 underline hover:text-emerald-800">Google's publisher consent requirements</a>.
+                        {' '}The presence of an ads.txt entry alone does not mean ads are currently being served.
                     </PolicySection>
 
                     <PolicySection title="Photo lookup and AI image analysis">
@@ -54,7 +40,11 @@ export default function PrivacyPage() {
                     </PolicySection>
 
                     <PolicySection title="Affiliate links">
-                        Some replacement-part links are affiliate links. If you follow one and make a qualifying purchase, FixCodeDB may receive a commission. Affiliate relationships do not change the price shown to you by the third-party seller.
+                        Some replacement-part, equipment, and tool comparison links are affiliate links, including links through the eBay Partner Network. If you click an affiliate link and make a qualifying purchase, FixCodeDB may earn a commission at no additional cost to you. We identify affiliate links near the relevant link and provide a full explanation on our Affiliate Disclosure page. Search results and listings are supplied by the third-party marketplace; FixCodeDB does not guarantee listing availability, seller performance, or model compatibility.
+                    </PolicySection>
+
+                    <PolicySection title="Privacy choices and requests">
+                        Depending on where you live, applicable privacy laws may give you rights to request access to, correction of, or deletion of certain personal information, or to object to or limit certain processing. To submit a privacy-related request, use the Contact page. We may need to verify your request and will respond as required by applicable law.
                     </PolicySection>
 
                     <PolicySection title="Third-party websites">
@@ -62,7 +52,7 @@ export default function PrivacyPage() {
                     </PolicySection>
 
                     <PolicySection title="Contact and policy changes">
-                        This policy may be updated as the site or its services change. If you have questions about this policy or your data, please reach out via our{' '}
+                        This policy may be updated when the site, its data practices, or applicable requirements change. If you have questions about this policy or your data, please reach out via our{' '}
                         <a
                             href="/contact"
                             className="font-semibold text-emerald-700 underline hover:text-emerald-800"
