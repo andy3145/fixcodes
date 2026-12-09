@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import RepairChecklist from '@/components/RepairChecklist';
+import ManufacturerVideo from '@/components/ManufacturerVideo';
 import { getRepairGuide, repairGuides } from '@/lib/repair-guides';
 import { canonicalCodes } from '@/lib/codes';
 import { codeHref } from '@/lib/slug';
@@ -77,7 +78,6 @@ export default async function RepairGuidePage({ params }: { params: Promise<{ sl
             { '@type': 'ListItem', position: 3, name: guide.title, item: `${SITE_URL}/guides/${guide.slug}` },
         ],
     };
-    const videoUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(guide.videoSearch)}`;
 
     return (
         <main id="top" className="bg-[#f7f9fc]">
@@ -151,11 +151,15 @@ export default async function RepairGuidePage({ params }: { params: Promise<{ sl
                         </section>
                     )}
 
-                    <details className="surface-card p-5 sm:p-6">
-                        <summary className="cursor-pointer text-sm font-extrabold text-slate-800">Find a video walkthrough</summary>
-                        <p className="mt-3 text-sm leading-6 text-slate-600">Choose a manufacturer or qualified repair educator, and confirm the demonstration matches your exact model. Videos stay on their original channels.</p>
-                        <a href={videoUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex rounded-lg bg-slate-950 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-emerald-700">Search YouTube videos ↗</a>
-                    </details>
+                    <ManufacturerVideo
+                        brand={guide.manufacturer ?? ''}
+                        appliance={guide.appliance}
+                        videoId={guide.officialVideoId}
+                        videoTitle={guide.officialVideoTitle}
+                        videoUrl={guide.officialVideoUrl}
+                        supportUrl={guide.manufacturerSupportUrl}
+                        mode="guide"
+                    />
 
                     {relatedCodes.length > 0 && (
                         <section className="surface-card p-5 sm:p-6">
