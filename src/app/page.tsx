@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import CodeExplorer from '@/components/CodeExplorer';
 import PhotoLookup from '@/components/PhotoLookup';
-import { canonicalCodes, codes, getAppliances, getBrands, toSearchableCodes } from '@/lib/codes';
+import { canonicalCodes, getAppliances, getBrands, toSearchableCodes } from '@/lib/codes';
 import { applianceHref, brandHref, codeHref, symptomHref } from '@/lib/slug';
 import { symptoms } from '@/lib/symptoms';
 import { repairGuides } from '@/lib/repair-guides';
