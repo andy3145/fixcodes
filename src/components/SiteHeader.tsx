@@ -5,11 +5,11 @@ export default function SiteHeader() {
         <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 shadow-[0_2px_14px_rgba(15,23,42,0.035)] backdrop-blur-xl">
             <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
                 <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="FixCodeDB home">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-gradient-to-br from-emerald-500 to-teal-700 text-lg font-black text-white shadow-lg shadow-emerald-900/15 transition-transform group-hover:-rotate-3 group-hover:scale-105">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-gradient-to-br from-blue-600 to-blue-800 text-lg font-black text-white shadow-lg shadow-emerald-900/15 transition-transform group-hover:-rotate-3 group-hover:scale-105">
                         F
                     </span>
                     <span className="leading-none">
-                        <span className="block text-[1.28rem] font-black tracking-[-0.055em] text-slate-950">FixCode<span className="text-emerald-600">DB</span></span>
+                        <span className="block text-[1.28rem] font-black tracking-[-0.055em] text-slate-950">FixCode<span className="text-blue-700">DB</span></span>
                         <span className="mt-1 block text-[9px] font-extrabold uppercase tracking-[.2em] text-slate-400">Appliance diagnostics</span>
                     </span>
                 </Link>
