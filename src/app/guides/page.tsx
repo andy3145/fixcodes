@@ -18,6 +18,7 @@ export default function GuidesPage() {
             description: topic.description,
             href: `/symptom/${topic.slug}`,
             kind: 'Symptom guide' as const,
+            searchTerms: [topic.title, topic.shortTitle],
         })),
         ...repairGuides.map((guide) => ({
             title: guide.title,
@@ -25,6 +26,7 @@ export default function GuidesPage() {
             description: guide.summary,
             href: `/guides/${guide.slug}`,
             kind: 'Repair guide' as const,
+            searchTerms: guide.relatedSearches,
         })),
     ];
 
