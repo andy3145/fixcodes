@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CodeExplorer from '@/components/CodeExplorer';
+import PhotoLookup from '@/components/PhotoLookup';
 import { canonicalCodes, codes, getAppliances, getBrands, toSearchableCodes } from '@/lib/codes';
 import { applianceHref, brandHref, codeHref, symptomHref } from '@/lib/slug';
 import { symptoms } from '@/lib/symptoms';
@@ -102,6 +103,12 @@ export default async function Home({ searchParams }: HomeProps) {
                     </div>
                 </section>
 
+                <section id="photo-lookup" className="home-section-glow scroll-mt-24 bg-white py-12 sm:py-16">
+                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <PhotoLookup />
+                    </div>
+                </section>
+
                 <section className="home-section-wash border-b border-slate-200">
                     <div className="mx-auto grid max-w-7xl gap-5 px-4 py-7 sm:grid-cols-3 sm:px-6 lg:px-8">
                         <HowItWorks number="01" title="Find your code" text="Search the display code or describe what the appliance is doing." />
@@ -197,35 +204,6 @@ export default async function Home({ searchParams }: HomeProps) {
                     </div>
                 </section>
 
-                <section className="home-section-glow bg-white py-16 sm:py-20">
-                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <div className="overflow-hidden rounded-[1.75rem] bg-[#101e32] shadow-[0_24px_65px_rgba(15,23,42,.15)] lg:grid lg:grid-cols-[1.05fr_.95fr]">
-                            <div className="p-7 sm:p-10 lg:p-12">
-                                <p className="section-kicker eyebrow-light">A quick check that saves headaches</p>
-                                <h2 className="mt-4 max-w-xl text-3xl font-black tracking-[-.04em] text-white sm:text-4xl">Confirm the model before ordering a part.</h2>
-                                <p className="mt-4 max-w-lg text-sm leading-7 text-slate-300">The same error code can point to different components across model families. Use the full model number to verify fit before you buy.</p>
-                                <Link href="/model-number" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-950/20 transition-all hover:-translate-y-0.5 hover:bg-emerald-300">
-                                    Find your model number <span aria-hidden="true">→</span>
-                                </Link>
-                            </div>
-                            <div className="soft-grid flex min-h-64 items-center justify-center border-t border-white/10 bg-gradient-to-br from-slate-800 to-teal-950 p-8 lg:border-l lg:border-t-0">
-                                <div className="w-full max-w-sm rounded-2xl border border-white/15 bg-slate-950/80 p-5 shadow-2xl backdrop-blur">
-                                    <div className="flex items-center justify-between">
-                                        <p className="text-[10px] font-black uppercase tracking-[.17em] text-slate-400">Example rating plate</p>
-                                        <span className="rounded-full bg-emerald-400/10 px-2 py-1 text-[9px] font-extrabold uppercase tracking-wider text-emerald-300">Model ID</span>
-                                    </div>
-                                    <div className="mt-5 space-y-3 font-mono text-sm">
-                                        <LabelRow label="MODEL" value="WM4000HWA" />
-                                        <LabelRow label="SERIAL" value="••••••••••" />
-                                        <LabelRow label="TYPE" value="Washer" />
-                                    </div>
-                                    <p className="mt-5 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-3 text-xs leading-5 text-emerald-200">Include every letter and number shown on the model label.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
                 <section className="home-section-pattern border-t border-slate-200 bg-[#f7f9fc] py-16 sm:py-20">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading eyebrow="Explore the database" title="Appliance error code guides" description="Open a diagnostic guide for the code on your display. Each guide covers what it means, likely causes, checks, safety notes, and part-fit considerations." />
@@ -275,15 +253,6 @@ function SectionHeading({ eyebrow, title, description }: { eyebrow: string; titl
             <p className="section-kicker">{eyebrow}</p>
             <h2 className="mt-2 text-3xl font-black tracking-[-.04em] text-slate-950 sm:text-4xl">{title}</h2>
             <p className="mt-3 text-sm leading-7 text-slate-500 sm:text-base">{description}</p>
-        </div>
-    );
-}
-
-function LabelRow({ label, value }: { label: string; value: string }) {
-    return (
-        <div className="flex items-center justify-between gap-6 border-b border-slate-800 pb-2">
-            <span className="text-slate-500">{label}</span>
-            <span className="font-bold text-white">{value}</span>
         </div>
     );
 }
