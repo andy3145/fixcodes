@@ -5,6 +5,8 @@ import CodeExplorer from '@/components/CodeExplorer';
 import { codesForBrand, codesForBrandAppliance, findBrand, getBrands, toSearchableCodes } from '@/lib/codes';
 import { brandApplianceHref, brandHref, slugify } from '@/lib/slug';
 
+const SITE_URL = 'https://www.fixcodedb.com';
+
 interface PageProps {
     params: Promise<{ brand: string; appliance: string }>;
 }
@@ -48,20 +50,33 @@ export default async function BrandAppliancePage({ params }: PageProps) {
 
     const items = codesForBrandAppliance(brandName, applianceName);
 
+    const canonical = brandApplianceHref(brandName, applianceName);
+    const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: brandName, item: `${SITE_URL}${brandHref(brandName)}` },
+            { '@type': 'ListItem', position: 3, name: applianceName, item: `${SITE_URL}${canonical}` },
+        ],
+    };
+
     return (
-        <main>
-            <section className="border-b border-slate-200 bg-white">
+        <>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+            <main>
+            <section className="hub-hero">
                 <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-                    <nav className="text-xs font-bold text-slate-500" aria-label="Breadcrumb">
-                        <Link href="/" className="hover:text-emerald-700">Home</Link>
+                    <nav className="text-xs font-bold text-slate-300" aria-label="Breadcrumb">
+                        <Link href="/" className="hover:text-emerald-300">Home</Link>
                         <span className="mx-2">/</span>
-                        <Link href={brandHref(brandName)} className="hover:text-emerald-700">{brandName}</Link>
+                        <Link href={brandHref(brandName)} className="hover:text-emerald-300">{brandName}</Link>
                         <span className="mx-2">/</span>
                         {applianceName}
                     </nav>
-                    <p className="mt-7 text-xs font-black uppercase tracking-[0.16em] text-emerald-700">Error code library</p>
-                    <h1 className="mt-2 text-4xl font-black tracking-[-0.04em] text-slate-950 sm:text-5xl">{brandName} {applianceName} error codes</h1>
-                    <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600">
+                    <p className="mt-7 text-xs font-black uppercase tracking-[0.16em] text-emerald-300">Error code library</p>
+                    <h1 className="mt-2 text-4xl font-black tracking-[-0.04em] text-white sm:text-5xl">{brandName} {applianceName} error codes</h1>
+                    <p className="mt-4 max-w-3xl text-base leading-7 text-slate-300">
                         Search {items.length} diagnostic {items.length === 1 ? 'guide' : 'guides'} for {brandName} {applianceName} faults. Each guide explains what the code means, what to check, and which part may be involved.
                     </p>
                 </div>
@@ -72,6 +87,7 @@ export default async function BrandAppliancePage({ params }: PageProps) {
                     <CodeExplorer items={toSearchableCodes(items)} initialBrand={brandName} initialAppliance={applianceName} />
                 </div>
             </section>
-        </main>
+            </main>
+        </>
     );
 }
