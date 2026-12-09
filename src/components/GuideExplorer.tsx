@@ -12,8 +12,8 @@ export interface GuideCardItem {
     searchTerms?: string[];
 }
 
-export default function GuideExplorer({ items }: { items: GuideCardItem[] }) {
-    const [query, setQuery] = useState('');
+export default function GuideExplorer({ items, initialQuery = '' }: { items: GuideCardItem[]; initialQuery?: string }) {
+    const [query, setQuery] = useState(initialQuery);
     const [appliance, setAppliance] = useState('All appliances');
     const appliances = useMemo(
         () => ['All appliances', ...Array.from(new Set(items.map((item) => item.appliance))).sort()],
@@ -58,14 +58,14 @@ export default function GuideExplorer({ items }: { items: GuideCardItem[] }) {
             {filtered.length > 0 ? (
                 <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {filtered.map((item) => (
-                        <Link key={item.href} href={item.href} className="group flex min-h-52 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_3px_14px_rgba(15,23,42,.025)] transition-all hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl hover:shadow-slate-900/5">
+                        <Link key={item.href} href={item.href} className="group flex min-h-40 flex-col rounded-xl border border-slate-200 bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md">
                             <div className="flex items-center justify-between gap-2">
                                 <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-emerald-800">{item.kind}</span>
                                 <span className="text-[11px] font-bold text-slate-400">{item.appliance}</span>
                             </div>
-                            <h2 className="mt-4 text-lg font-black leading-6 tracking-tight text-slate-950 group-hover:text-emerald-700">{item.title}</h2>
-                            <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{item.description}</p>
-                            <span className="mt-auto inline-flex items-center gap-2 pt-5 text-xs font-extrabold text-emerald-700">Open guide <span aria-hidden="true">→</span></span>
+                            <h2 className="mt-3 text-base font-extrabold leading-6 tracking-tight text-slate-950 group-hover:text-emerald-700">{item.title}</h2>
+                            <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-600">{item.description}</p>
+                            <span className="mt-auto inline-flex items-center gap-2 pt-3 text-xs font-extrabold text-emerald-700">Open guide <span aria-hidden="true">→</span></span>
                         </Link>
                     ))}
                 </div>
