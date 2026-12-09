@@ -278,8 +278,95 @@ export const repairGuides: RepairGuide[] = [
         videoSearch: 'refrigerator freezer frost buildup door seal defrost official manufacturer support',
         relatedSearches: ['freezer icing up quickly', 'ice on back wall of refrigerator', 'refrigerator frost around vents'],
     },
-];
 
-export function getRepairGuide(slug: string): RepairGuide | undefined {
+    {
+        slug: 'air-conditioner-not-cooling',
+        title: 'Air Conditioner Not Cooling: Thermostat, Filter & Airflow Checks',
+        appliance: 'Air Conditioner',
+        summary: 'Start with thermostat settings, a dirty filter, blocked vents, and outdoor-unit airflow before assuming the AC needs refrigerant.',
+        intro: 'An air conditioner that runs without cooling can have a simple airflow or control issue, but it can also have a frozen coil, electrical fault, or sealed-system problem. Check the easy external conditions first and avoid opening electrical compartments or refrigerant lines.',
+        quickAnswer: 'Set the thermostat to Cool, confirm the set temperature is below the room temperature, replace or clean the filter as directed, and make sure supply and return vents are open. If the outdoor unit is not running, the coil is icing, or the breaker trips, stop and arrange HVAC service.',
+        checks: [
+            { title: 'Verify thermostat mode and setpoint', detail: 'Confirm the thermostat is set to Cool rather than Fan or Heat, the fan setting is appropriate, and the setpoint is below the current room temperature. Check batteries if the display is blank.', result: 'A setting or thermostat issue can prevent a normal cooling call.' },
+            { title: 'Inspect the air filter', detail: 'Check the filter and replace it if dirty, using the size and type specified for the system. A heavily restricted filter can reduce airflow and contribute to coil icing.', result: 'If airflow improves after a filter change, monitor cooling and check whether ice returns.' },
+            { title: 'Open registers and clear return-air paths', detail: 'Make sure supply registers and return grilles are not blocked by furniture, rugs, or stored items. Do not close many vents to force more air into other rooms.', result: 'Restricted airflow can make rooms warm and reduce system performance.' },
+            { title: 'Look at the outdoor unit from a safe distance', detail: 'Check that leaves, grass, or stored items are not blocking the outdoor cabinet. Do not remove panels, reach through the grille, or spray electrical components.', result: 'Blocked airflow around the condenser can reduce heat rejection.' },
+        ],
+        causes: ['Incorrect thermostat mode or setpoint', 'Dirty air filter or blocked airflow', 'Frozen indoor coil or condensate issue', 'Outdoor fan, capacitor, or electrical fault', 'Refrigerant leak or compressor problem'],
+        stopWhen: 'Turn cooling off and arrange HVAC service if ice forms on refrigerant lines or the indoor coil, the breaker trips, there is a burning smell, or the outdoor unit makes unusual electrical noises. Do not handle refrigerant or test live HVAC components.',
+        faqs: [
+            { question: 'Should I add refrigerant if my AC is not cooling?', answer: 'No. Low refrigerant usually indicates a leak, and refrigerant handling requires appropriate certification and equipment. Have the system inspected rather than adding refrigerant as a guess.' },
+            { question: 'Why is my AC running but the house is still warm?', answer: 'A dirty filter, blocked return, thermostat setting, frozen coil, outdoor-unit issue, or sealed-system fault can all cause this. Check external airflow first and stop if ice or electrical symptoms appear.' },
+        ],
+        videoSearch: 'air conditioner not cooling thermostat filter airflow official HVAC manufacturer support',
+        relatedSearches: ['AC running but not cooling', 'air conditioner blowing warm air', 'central AC not cooling house'],
+    },
+    {
+        slug: 'furnace-not-heating',
+        title: 'Furnace Not Heating: Thermostat, Filter & Safe First Checks',
+        appliance: 'Furnace',
+        summary: 'Check thermostat settings, airflow, the furnace power switch, and a tripped breaker before calling for heat-system service.',
+        intro: 'A furnace that does not produce heat may not be receiving a call from the thermostat, may be shutting down on a safety condition, or may have an ignition, airflow, or control fault. The sequence differs between gas, electric, and heat-pump systems, so use the model manual and avoid bypassing safety devices.',
+        quickAnswer: 'Confirm Heat mode and the thermostat setpoint, check the air filter, and verify the furnace switch and breaker are on. If the furnace repeatedly shuts down, the breaker trips, or you smell gas, stop troubleshooting and contact a qualified professional.',
+        checks: [
+            { title: 'Check thermostat mode and batteries', detail: 'Set the thermostat to Heat and raise the setpoint a few degrees above room temperature. Replace batteries if needed and check any schedule or hold setting.', result: 'If the thermostat is not calling for heat, the furnace may be operating normally.' },
+            { title: 'Inspect the air filter and supply vents', detail: 'Replace a dirty filter with the specified size and type. Make sure supply registers are open and not blocked.', result: 'Restricted airflow can cause some furnaces to overheat and shut down on a safety limit.' },
+            { title: 'Check the furnace switch and breaker once', detail: 'If accessible without removing a panel, confirm the service switch is on and inspect the breaker. If it trips again after one reset, leave it off and arrange service.', result: 'A repeated trip indicates an electrical fault and should not be reset repeatedly.' },
+            { title: 'Record the indicator light or displayed fault', detail: 'If your furnace has a user-visible status light or display, note the flash pattern or code and look it up in the exact model manual. Do not remove sealed burner or electrical panels to view it.', result: 'The diagnostic code can help a technician identify the safety or ignition sequence that stopped.' },
+        ],
+        causes: ['Thermostat setting, schedule, or battery issue', 'Dirty filter or restricted airflow', 'Power supply or service-switch issue', 'Ignition, flame-sensing, or limit-switch fault', 'Blower, control board, or fuel-supply issue'],
+        stopWhen: 'If you smell gas, leave the building without operating switches and call the gas utility or emergency services from outside. Stop for repeated breaker trips, soot, unusual combustion odors, or repeated ignition attempts. Do not bypass furnace safeties or open burner compartments.',
+        faqs: [
+            { question: 'Why does my furnace start and then shut off?', answer: 'Restricted airflow, a dirty filter, a flame-sensing or ignition problem, or a safety-limit condition can interrupt the heating cycle. Record the visible fault code and arrange service if it repeats.' },
+            { question: 'Can I reset my furnace by turning the power off?', answer: 'A power cycle may clear a temporary control state, but it will not repair an underlying safety or ignition fault. Follow the manufacturer instructions and do not repeatedly reset a furnace that keeps shutting down.' },
+        ],
+        videoSearch: 'furnace not heating thermostat filter troubleshooting official manufacturer support',
+        relatedSearches: ['furnace blowing cold air', 'heater not turning on', 'gas furnace starts then shuts off'],
+    },
+    {
+        slug: 'garbage-disposal-humming',
+        title: 'Garbage Disposal Humming but Not Spinning: Safe Jam Checks',
+        appliance: 'Garbage Disposal',
+        summary: 'A humming disposal may have a jammed grinding plate or a motor fault. Learn the safe power-off checks before using the manufacturer’s clearing tool.',
+        intro: 'A disposal that hums but does not grind is often stalled by an object or jam in the grinding chamber. Leaving it powered while stalled can overheat the motor. Never put your hand into the disposal, even when the wall switch is off.',
+        quickAnswer: 'Turn the wall switch off immediately. If the unit has a dedicated breaker, switch it off before inspecting anything. Use only the manufacturer-provided or specified jam-clearing wrench from the bottom socket if your model has one; never reach into the chamber.',
+        checks: [
+            { title: 'Switch the disposal off and isolate power', detail: 'Turn off the wall switch and, when accessible, switch off the dedicated breaker before clearing a jam. Verify the switch cannot be turned on accidentally.', result: 'A stalled disposal should not remain energized while you troubleshoot.' },
+            { title: 'Use the model-approved jam-clearing method', detail: 'If the owner manual specifies a hex wrench or clearing tool, insert it into the bottom socket and work it as directed until the grinding plate moves freely. Not all models have this feature.', result: 'A plate that frees up may have been mechanically jammed.' },
+            { title: 'Remove visible debris without using your hand', detail: 'With power isolated, use long pliers or tongs to remove visible foreign objects from the opening. Keep fingers and hands out of the chamber and do not force the grinding components.', result: 'Glass, bones, utensils, and other objects can prevent the plate from turning.' },
+            { title: 'Reset only after the jam is cleared', detail: 'If your model has a reset button, follow the manual after the unit is clear and cool. Restore power and test briefly with cold running water; stop if it only hums again.', result: 'A repeat stall can indicate a remaining obstruction or motor fault.' },
+        ],
+        causes: ['Foreign object wedged in grinding chamber', 'Grinding plate or impeller jam', 'Motor thermal overload after stalling', 'Failed motor or internal electrical fault'],
+        stopWhen: 'Never put your hand inside the disposal. Stop if the unit leaks, trips the breaker, smells burnt, or remains jammed after the approved clearing procedure. Do not use chemical drain cleaners in the disposal.',
+        faqs: [
+            { question: 'Can I put my hand in the disposal if the switch is off?', answer: 'No. Isolate power and use long-handled tools for visible debris. Hands should never enter the grinding chamber.' },
+            { question: 'Why does the disposal hum and then stop?', answer: 'The motor may be stalled by a jam and then protected by its thermal overload. Clear the obstruction using the manufacturer-approved method before resetting.' },
+        ],
+        videoSearch: 'garbage disposal humming jam clearing manufacturer official support',
+        relatedSearches: ['garbage disposal humming not spinning', 'garbage disposal jammed', 'garbage disposal reset button'],
+    },
+    {
+        slug: 'washer-dryer-combo-not-drying',
+        title: 'Washer-Dryer Combo Not Drying: Load Size, Filters & Condenser Care',
+        appliance: 'Combination Washer / Dryer',
+        summary: 'Troubleshoot a combo unit that washes normally but leaves clothes damp, taking account of vented and ventless designs.',
+        intro: 'Washer-dryer combination units can use different drying systems. Many are ventless and rely on a condenser or heat-exchanger path, so advice for a conventional vented tumble dryer may not apply. Start with the model manual, load size, and user-maintenance filters.',
+        quickAnswer: 'Reduce the load to the manufacturer’s drying capacity, select the correct dry cycle, and clean the user-serviceable lint, drain, or condenser filters exactly as the manual describes. Do not assume the unit has a conventional exterior dryer vent.',
+        checks: [
+            { title: 'Check the drying capacity separately from wash capacity', detail: 'Many combo units can wash a larger load than they can dry. Remove part of the load and run the recommended dry cycle for the smaller amount.', result: 'If a smaller load dries normally, overloading may be the main issue.' },
+            { title: 'Confirm the selected drying program', detail: 'Check that the cycle includes drying rather than wash-only or a low-temperature option. Sensor-dry and timed-dry settings behave differently across models.', result: 'A cycle setting can leave laundry damp without a component failure.' },
+            { title: 'Clean the user-serviceable filters and condenser path', detail: 'Follow the exact manual for lint filters, drain filters, and condenser or heat-exchanger cleaning. Some designs have a self-cleaning system; do not remove sealed panels.', result: 'Restricted lint or condenser airflow can lengthen drying time.' },
+            { title: 'Check drainage and spin performance', detail: 'If clothes come out unusually wet at the end of the wash, check for a drain or spin problem first. The dryer stage cannot compensate for a load that retains excess water.', result: 'A washer-side drain or spin fault may be the real reason drying takes too long.' },
+        ],
+        causes: ['Drying load exceeds the combo unit’s rated capacity', 'Incorrect cycle or low-temperature setting', 'Blocked user-serviceable lint or condenser filter', 'Poor drain or spin performance', 'Heating, fan, sensor, or control fault'],
+        stopWhen: 'Stop if you smell burning, see water near electrical components, or need to access internal heating, wiring, or sealed panels. Follow the manufacturer service guidance for the exact combo model.',
+        faqs: [
+            { question: 'Why does my washer-dryer combo wash well but not dry?', answer: 'Drying capacity is often lower than wash capacity, and lint or condenser maintenance may be required. Check the load size and maintenance steps for your exact model.' },
+            { question: 'Does a ventless washer-dryer combo need an outside vent?', answer: 'Many combos are ventless, but designs vary. Do not install or troubleshoot it like a conventional dryer unless the manufacturer specifies an exhaust vent.' },
+        ],
+        videoSearch: 'washer dryer combo not drying condenser filter official manufacturer support',
+        relatedSearches: ['washer dryer combo clothes still wet', 'all in one washer dryer not drying', 'ventless washer dryer drying slowly'],
+    },
+];\n\nexport function getRepairGuide(slug: string): RepairGuide | undefined {
     return repairGuides.find((guide) => guide.slug === slug);
 }
