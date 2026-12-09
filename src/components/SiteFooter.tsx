@@ -29,6 +29,7 @@ export default function SiteFooter() {
                         <Link href="/about">About</Link>
                         <Link href="/safety">Safety disclaimer</Link>
                         <Link href="/privacy">Privacy policy</Link>
+                        <Link href="/contact">Contact</Link>
                     </div>
                 </div>
 
