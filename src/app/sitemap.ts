@@ -75,6 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const repairGuideUrls: MetadataRoute.Sitemap = repairGuides.map((guide) => ({
         url: `${BASE_URL}/guides/${guide.slug}`,
         lastModified: guide.updatedAt || SITE_UPDATED,
+        images: [`${BASE_URL}/guides/${guide.slug}/image`],
     }));
 
     return [

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import RepairChecklist from '@/components/RepairChecklist';
@@ -8,6 +9,10 @@ import { codeHref } from '@/lib/slug';
 
 const SITE_URL = 'https://www.fixcodedb.com';
 
+function guideImageUrl(slug: string) {
+    return `${SITE_URL}/guides/${slug}/image`;
+}
+
 export function generateStaticParams() {
     return repairGuides.map((guide) => ({ slug: guide.slug }));
 }
@@ -16,11 +21,26 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const { slug } = await params;
     const guide = getRepairGuide(slug);
     if (!guide) return { title: 'Repair guide not found', robots: { index: false, follow: true } };
+
+    const image = { url: guideImageUrl(guide.slug), width: 1200, height: 630, alt: `Illustration for ${guide.title}` };
     return {
         title: guide.title,
         description: guide.summary,
         alternates: { canonical: `/guides/${guide.slug}` },
-        openGraph: { type: 'article', title: guide.title, description: guide.summary, url: `${SITE_URL}/guides/${guide.slug}`, siteName: 'FixCodeDB' },
+        openGraph: {
+            type: 'article',
+            title: guide.title,
+            description: guide.summary,
+            url: `${SITE_URL}/guides/${guide.slug}`,
+            siteName: 'FixCodeDB',
+            images: [image],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: guide.title,
+            description: guide.summary,
+            images: [image],
+        },
     };
 }
 
@@ -29,6 +49,7 @@ export default async function RepairGuidePage({ params }: { params: Promise<{ sl
     const guide = getRepairGuide(slug);
     if (!guide) notFound();
 
+    const imageUrl = guideImageUrl(guide.slug);
     const relatedCodes = canonicalCodes
         .filter((item) => item.appliance.toLowerCase().includes(guide.appliance.split(/[ &]/)[0].toLowerCase()))
         .slice(0, 4);
@@ -40,10 +61,12 @@ export default async function RepairGuidePage({ params }: { params: Promise<{ sl
         '@type': 'Article',
         headline: guide.title,
         description: guide.summary,
+        image: imageUrl,
         mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/guides/${guide.slug}` },
         author: { '@type': 'Organization', name: 'FixCodeDB', url: `${SITE_URL}/about` },
         publisher: { '@type': 'Organization', name: 'FixCodeDB', url: SITE_URL },
         about: [guide.appliance, ...guide.relatedSearches],
+        ...(guide.updatedAt ? { dateModified: guide.updatedAt } : {}),
     };
     const breadcrumbSchema = {
         '@context': 'https://schema.org',
@@ -76,6 +99,21 @@ export default async function RepairGuidePage({ params }: { params: Promise<{ sl
 
             <div className="mx-auto max-w-5xl space-y-5 px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
                 <article className="space-y-5">
+                    <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                        <Image
+                            src={imageUrl}
+                            alt={`Illustration for ${guide.title}`}
+                            width={1200}
+                            height={630}
+                            priority
+                            unoptimized
+                            className="h-auto w-full"
+                        />
+                        <figcaption className="px-4 py-2 text-xs text-slate-500">
+                            Original FixCodeDB illustration for this troubleshooting topic.
+                        </figcaption>
+                    </figure>
+
                     <section className="surface-card border-l-4 border-l-emerald-500 p-5 sm:p-6">
                         <p className="text-xs font-black uppercase tracking-[0.14em] text-emerald-700">Start here</p>
                         <h2 className="mt-1 text-xl font-black tracking-tight text-slate-950">Quick answer</h2>
