@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-    --background: #f7f9fc;
-    --foreground: #101b2d;
-    --ink: #101b2d;
-    --muted: #607086;
-    --brand: #0f9f83;
-    --brand-dark: #087b68;
-    --line: #e4eaf1;
+    --background: #faf9f6;
+    --foreground: #192638;
+    --ink: #192638;
+    --muted: #657184;
+    --brand: #c6531f;
+    --brand-dark: #9a3412;
+    --line: #e7e2da;
 }
 
 @theme inline {
@@ -34,7 +34,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: #b8f3e2; color: #062b27; }
+::selection { background: #fed7aa; color: #431407; }
 
 button, a, input, select { -webkit-tap-highlight-color: transparent; }
 button, a { outline-offset: 3px; }
@@ -48,7 +48,7 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
     color: #536276;
     transition: color 160ms ease, background-color 160ms ease;
 }
-.nav-link:hover, .nav-link:focus-visible { background: #effaf6; color: #087b68; }
+.nav-link:hover, .nav-link:focus-visible { background: #fff7ed; color: #9a3412; }
 
 .footer-heading {
     margin-bottom: .9rem;
@@ -60,13 +60,13 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 }
 .footer-links { display: flex; flex-direction: column; gap: .7rem; font-size: .875rem; }
 .footer-links a { color: #c6d2df; transition: color 160ms ease; }
-.footer-links a:hover { color: #6ee7c4; }
+.footer-links a:hover { color: #fdba74; }
 
 .surface-card {
     border: 1px solid var(--line);
     border-radius: 1.15rem;
     background: white;
-    box-shadow: 0 5px 22px rgba(16, 27, 45, .035);
+    box-shadow: 0 5px 22px rgba(25, 38, 56, .035);
 }
 .soft-grid {
     background-image:
@@ -79,8 +79,8 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
     overflow: hidden;
     color: white;
     background:
-        radial-gradient(ellipse at 82% 0%, rgba(16, 185, 129, .23), transparent 38%),
-        linear-gradient(125deg, #0b1729 0%, #12253a 58%, #123c42 100%);
+        radial-gradient(ellipse at 84% 0%, rgba(249, 115, 22, .26), transparent 38%),
+        linear-gradient(125deg, #111c2c 0%, #192638 58%, #3b2b27 100%);
 }
 .hub-hero::after {
     content: "";
@@ -89,21 +89,21 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
     height: 28rem;
     right: -13rem;
     bottom: -21rem;
-    border: 1px solid rgba(167, 243, 208, .18);
+    border: 1px solid rgba(253, 186, 116, .2);
     border-radius: 999px;
-    box-shadow: 0 0 0 3rem rgba(167, 243, 208, .035), 0 0 0 6rem rgba(167, 243, 208, .025);
+    box-shadow: 0 0 0 3rem rgba(253, 186, 116, .045), 0 0 0 6rem rgba(253, 186, 116, .025);
     pointer-events: none;
     z-index: 0;
 }
 .hub-hero > .mx-auto { position: relative; z-index: 1; }
 .section-kicker {
-    color: #0b967b;
+    color: #b45309;
     font-size: .69rem;
     font-weight: 900;
     letter-spacing: .16em;
     text-transform: uppercase;
 }
-.eyebrow-light { color: #7ce4c2; }
+.eyebrow-light { color: #fdba74; }
 
 @keyframes fade-up {
     from { opacity: 0; transform: translateY(8px); }
@@ -121,9 +121,9 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
     }
 }
 
-
-/* Homepage section treatments: quiet texture and soft lighting to create
-   visual rhythm without competing with the content or affecting readability. */
+/* Warm workshop palette: charcoal, burnt orange, and soft ivory.
+   Existing emerald utility names are mapped here so older page components
+   inherit the same accessible accent without needing scattered overrides. */
 .home-section-pattern,
 .home-section-wash,
 .home-section-glow {
@@ -136,12 +136,12 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: .52;
+    opacity: .5;
     background-image:
-        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, .09), transparent 24rem),
-        radial-gradient(circle at 90% 78%, rgba(14, 165, 233, .07), transparent 27rem),
-        linear-gradient(rgba(148, 163, 184, .075) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, .075) 1px, transparent 1px);
+        radial-gradient(circle at 12% 18%, rgba(249, 115, 22, .075), transparent 24rem),
+        radial-gradient(circle at 90% 78%, rgba(180, 83, 9, .045), transparent 27rem),
+        linear-gradient(rgba(148, 163, 184, .065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, .065) 1px, transparent 1px);
     background-size: auto, auto, 42px 42px, 42px 42px;
     mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
 }
@@ -152,8 +152,8 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(ellipse at 8% 50%, rgba(16, 185, 129, .055), transparent 34rem),
-        radial-gradient(ellipse at 92% 45%, rgba(14, 165, 233, .045), transparent 32rem);
+        radial-gradient(ellipse at 8% 50%, rgba(249, 115, 22, .045), transparent 34rem),
+        radial-gradient(ellipse at 92% 45%, rgba(180, 83, 9, .035), transparent 32rem);
 }
 .home-section-glow::before {
     content: "";
@@ -162,90 +162,48 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(ellipse at 100% 0%, rgba(16, 185, 129, .045), transparent 30rem),
-        radial-gradient(ellipse at 0% 100%, rgba(14, 165, 233, .035), transparent 28rem);
-}
-@media (prefers-reduced-motion: reduce) {
-    .home-section-pattern::before,
-    .home-section-wash::before,
-    .home-section-glow::before {
-        transition: none;
-    }
+        radial-gradient(ellipse at 100% 0%, rgba(249, 115, 22, .045), transparent 30rem),
+        radial-gradient(ellipse at 0% 100%, rgba(180, 83, 9, .03), transparent 28rem);
 }
 
+/* Keep the current Tailwind class names working while shifting every accent
+   to one palette. Dark-background accent text uses lighter orange for contrast. */
+[class*="text-emerald-200"] { color: #fed7aa !important; }
+[class*="text-emerald-300"] { color: #fdba74 !important; }
+[class*="text-emerald-400"] { color: #fb923c !important; }
+[class*="text-emerald-"] { color: #b45309 !important; }
 
-/* FixCodeDB high-contrast blue accent system.
-   Replace low-contrast green-on-white accents with accessible blue tones while
-   retaining the existing dark navy surfaces and familiar logo gradient. */
-:root {
-    --brand: #1d4ed8;
-    --brand-dark: #1e40af;
-    --line: #dbe4f0;
-}
+[class*="bg-emerald-50"], [class*="bg-emerald-100"] { background-color: #fff7ed !important; }
+[class*="bg-emerald-200"] { background-color: #fed7aa !important; }
+[class*="bg-emerald-400/"] { background-color: rgb(249 115 22 / .12) !important; }
+[class*="bg-emerald-500"], [class*="bg-emerald-600"] { background-color: #c2410c !important; }
+[class*="bg-emerald-700"], [class*="bg-emerald-800"] { background-color: #9a3412 !important; }
 
-.nav-link:hover, .nav-link:focus-visible {
-    background: #eff6ff;
-    color: #1e40af;
-}
+[class*="border-emerald-"] { border-color: #fed7aa !important; }
+[class*="hover:bg-emerald-"]:hover { background-color: #9a3412 !important; }
+[class*="hover:text-emerald-"]:hover { color: #9a3412 !important; }
+.group:hover [class*="group-hover:bg-emerald-"] { background-color: #c2410c !important; }
+.group:hover [class*="group-hover:text-emerald-"] { color: #9a3412 !important; }
+[class*="focus:border-emerald-"]:focus { border-color: #c2410c !important; }
+[class*="focus:ring-emerald-"]:focus { --tw-ring-color: rgb(194 65 12 / .16) !important; }
+[class*="focus-visible:outline-emerald-"]:focus-visible { outline-color: #c2410c !important; }
 
-.section-kicker { color: #1d4ed8; }
-::selection { background: #bfdbfe; color: #172554; }
-
-/* Text accents: darker blue on white for readable labels and links. */
-[class*="text-emerald-"]:not([class*="text-emerald-200"]):not([class*="text-emerald-300"]):not([class*="text-emerald-400"]) {
-    color: #1d4ed8 !important;
-}
-[class*="text-emerald-200"] { color: #bfdbfe !important; }
-[class*="text-emerald-300"] { color: #93c5fd !important; }
-[class*="text-emerald-400"] { color: #60a5fa !important; }
-
-/* Light accent surfaces and borders. */
-[class*="bg-emerald-50"], [class*="bg-emerald-100"] {
-    background-color: #eff6ff !important;
-}
-[class*="bg-emerald-200"] { background-color: #dbeafe !important; }
-[class*="border-emerald-"] { border-color: #bfdbfe !important; }
-
-/* Primary green buttons become saturated blue with clear white text. */
-[class*="bg-emerald-500"], [class*="bg-emerald-600"] {
-    background-color: #1d4ed8 !important;
-}
-[class*="bg-emerald-700"], [class*="bg-emerald-800"] {
-    background-color: #1e40af !important;
-}
-[class*="hover:bg-emerald-"]:hover {
-    background-color: #1e40af !important;
-}
-[class*="hover:text-emerald-"]:hover {
-    color: #1e40af !important;
-}
-.group:hover [class*="group-hover:bg-emerald-"] {
-    background-color: #1d4ed8 !important;
-}
-.group:hover [class*="group-hover:text-emerald-"] {
-    color: #1e40af !important;
-}
-[class*="focus:border-emerald-"]:focus {
-    border-color: #2563eb !important;
-}
-[class*="focus:ring-emerald-"]:focus {
-    --tw-ring-color: rgb(37 99 235 / .16) !important;
-}
-[class*="focus-visible:outline-emerald-"]:focus-visible {
-    outline-color: #2563eb !important;
-}
-
-/* Update green-tinted decorative gradients without changing the navy layout. */
 [class*="from-emerald-"] {
-    --tw-gradient-from: #2563eb var(--tw-gradient-from-position) !important;
-    --tw-gradient-to: rgb(37 99 235 / 0) var(--tw-gradient-to-position) !important;
+    --tw-gradient-from: #f97316 var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: rgb(249 115 22 / 0) var(--tw-gradient-to-position) !important;
 }
-[class*="via-teal-"] { --tw-gradient-via: #60a5fa var(--tw-gradient-via-position) !important; }
-[class*="to-teal-"] { --tw-gradient-to: #1e40af var(--tw-gradient-to-position) !important; }
-[class*="to-cyan-"] { --tw-gradient-to: #bae6fd var(--tw-gradient-to-position) !important; }
+[class*="via-teal-"] { --tw-gradient-via: #fbbf24 var(--tw-gradient-via-position) !important; }
+[class*="to-teal-"] { --tw-gradient-to: #c2410c var(--tw-gradient-to-position) !important; }
+[class*="to-cyan-"] { --tw-gradient-to: #fed7aa var(--tw-gradient-to-position) !important; }
 
 .hub-hero {
     background:
-        radial-gradient(ellipse at 82% 0%, rgba(59, 130, 246, .24), transparent 38%),
-        linear-gradient(125deg, #0b1729 0%, #12253a 58%, #173b63 100%);
+        radial-gradient(ellipse at 84% 0%, rgba(249, 115, 22, .26), transparent 38%),
+        linear-gradient(125deg, #111c2c 0%, #192638 58%, #3b2b27 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-section-pattern::before,
+    .home-section-wash::before,
+    .home-section-glow::before { transition: none; }
 }
