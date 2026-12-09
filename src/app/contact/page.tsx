@@ -29,7 +29,7 @@ export default function ContactPage() {
                             </a>
                         </p>
                         <p className="mt-2 text-xs text-slate-500">
-                            We typically review feedback and guide update requests within 24 to 48 hours.
+                            We review feedback and guide update requests as promptly as we can.
                         </p>
                     </section>
                 </div>
