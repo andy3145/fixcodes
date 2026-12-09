@@ -34,10 +34,11 @@ export default function PhotoLookup() {
 
     const chooseFile = (next: File | undefined) => {
         if (!next) return;
-        if (!next.type.startsWith('image/')) { setError('Choose an image file, such as a JPG, PNG, or WebP.'); return; }
-        if (next.size > 12 * 1024 * 1024) { setError('That image is larger than 12 MB. Choose a smaller photo.'); return; }
+        if (!next.type.startsWith('image/')) { setFile(null); setPreview(''); setConsented(false); setError('Choose an image file, such as a JPG, PNG, or WebP.'); return; }
+        if (next.size > 12 * 1024 * 1024) { setFile(null); setPreview(''); setConsented(false); setError('That image is larger than 12 MB. Choose a smaller photo.'); return; }
         setFile(next);
         setPreview(URL.createObjectURL(next));
+        setConsented(false);
         setError('');
         setResult(null);
     };
