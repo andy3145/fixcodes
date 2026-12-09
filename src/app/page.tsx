@@ -103,6 +103,12 @@ export default async function Home({ searchParams }: HomeProps) {
                     </div>
                 </section>
 
+                <section id="photo-lookup" className="home-section-glow scroll-mt-24 bg-white py-12 sm:py-16">
+                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <PhotoLookup />
+                    </div>
+                </section>
+
                 <section className="home-section-wash border-b border-slate-200">
                     <div className="mx-auto grid max-w-7xl gap-5 px-4 py-7 sm:grid-cols-3 sm:px-6 lg:px-8">
                         <HowItWorks number="01" title="Find your code" text="Search the display code or describe what the appliance is doing." />
@@ -195,12 +201,6 @@ export default async function Home({ searchParams }: HomeProps) {
                             ))}
                         </div>
                         <p className="mt-5 text-xs leading-5 text-slate-500">FixCodeDB is an independent informational resource and is not affiliated with or endorsed by the appliance manufacturers listed.</p>
-                    </div>
-                </section>
-
-                <section id="photo-lookup" className="home-section-glow scroll-mt-24 bg-white py-16 sm:py-20">
-                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <PhotoLookup />
                     </div>
                 </section>
 
