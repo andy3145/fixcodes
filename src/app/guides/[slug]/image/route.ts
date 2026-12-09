@@ -3,13 +3,14 @@ import { getRepairGuide } from '@/lib/repair-guides';
 export const revalidate = 86400;
 
 function escapeXml(value: string) {
-    return value.replace(/[<>&"']/g, (character) => ({
+    const entities: Record<string, string> = {
         '<': '&lt;',
         '>': '&gt;',
         '&': '&amp;',
         '"': '&quot;',
         "'": '&apos;',
-    })[character] || character);
+    };
+    return value.replace(/[<>&"']/g, (character) => entities[character] ?? character);
 }
 
 function wrapTitle(value: string, maxLength = 34) {
