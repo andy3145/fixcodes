@@ -9,7 +9,7 @@ export default function SiteHeader() {
                         F
                     </span>
                     <span className="leading-none">
-                        <span className="block text-[1.28rem] font-black tracking-[-0.055em] text-slate-950">FixCode<span className="text-blue-700">DB</span></span>
+                        <span className="block text-[1.28rem] font-black tracking-[-0.055em] text-slate-950">FixCode<span className="text-orange-700">DB</span></span>
                         <span className="mt-1 block text-[9px] font-extrabold uppercase tracking-[.2em] text-slate-400">Appliance diagnostics</span>
                     </span>
                 </Link>
