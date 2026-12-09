@@ -86,6 +86,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${BASE_URL}/model-number`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/safety`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/privacy`, lastModified: SITE_UPDATED },
+        { url: `${BASE_URL}/affiliate-disclosure`, lastModified: SITE_UPDATED },
+        { url: `${BASE_URL}/terms`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/contact`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/guides`, lastModified: SITE_UPDATED },
         { url: `${BASE_URL}/equipment`, lastModified: SITE_UPDATED },
